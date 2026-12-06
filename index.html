@@ -1,0 +1,1272 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e7a70">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22%D9%85%D8%B9%D9%84%D9%85%20%D9%87%D9%88%D8%B4%D9%85%D9%86%D8%AF%20%D9%87%D9%85%D9%87%E2%80%8C%DA%A9%D8%A7%D8%B1%D9%87%22%2C%20%22short_name%22%3A%20%22%D9%85%D8%B9%D9%84%D9%85%20%D9%87%D9%88%D8%B4%D9%85%D9%86%D8%AF%22%2C%20%22lang%22%3A%20%22fa%22%2C%20%22dir%22%3A%20%22rtl%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22start_url%22%3A%20%22.%22%2C%20%22background_color%22%3A%20%22%230e7a70%22%2C%20%22theme_color%22%3A%20%22%230e7a70%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%2C%253Csvg%2520xmlns%253D%2522http%253A//www.w3.org/2000/svg%2522%2520viewBox%253D%25220%25200%2520512%2520512%2522%253E%253Crect%2520width%253D%2522512%2522%2520height%253D%2522512%2522%2520rx%253D%2522110%2522%2520fill%253D%2522%25230e7a70%2522/%253E%253Cpath%2520d%253D%2522M256%2520130%252076%2520215l180%252085%2520140-66v94h30V215z%2522%2520fill%253D%2522%2523fff%2522/%253E%253Cpath%2520d%253D%2522M146%2520285v70c0%252025%252050%252050%2520110%252050s110-25%2520110-50v-70l-110%252052z%2522%2520fill%253D%2522%2523fff%2522/%253E%253C/svg%253E%22%2C%20%22sizes%22%3A%20%22any%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%2C%20%22purpose%22%3A%20%22any%22%7D%5D%7D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22110%22%20fill%3D%22%230e7a70%22/%3E%3Cpath%20d%3D%22M256%20130%2076%20215l180%2085%20140-66v94h30V215z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M146%20285v70c0%2025%2050%2050%20110%2050s110-25%20110-50v-70l-110%2052z%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22110%22%20fill%3D%22%230e7a70%22/%3E%3Cpath%20d%3D%22M256%20130%2076%20215l180%2085%20140-66v94h30V215z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M146%20285v70c0%2025%2050%2050%20110%2050s110-25%20110-50v-70l-110%2052z%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E">
+<title>معلم هوشمند همه‌کاره</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&family=Lalezar&display=swap">
+<style>
+:root{
+  /* پالت شاد: بنفش، صورتی، نارنجی، فیروزه‌ای روی زمینه‌ی کرم گرم */
+  --bg:#fff7ec;--surface:#ffffff;--ink:#2a2150;--muted:#6f6a90;--line:#f1e4d2;
+  --brand:#7c3aed;--brand2:#ff4f9a;--brand-ink:#ffffff;--soft:#f4ecff;
+  --accent:#ff8a00;--good:#16a34a;--bad:#e11d48;--warn:#d97706;
+  --s0:#16a34a;--s1:#2563eb;--s2:#7c3aed;--s3:#f59e0b;--s4:#e11d48;
+  --shadow:0 2px 0 rgba(124,58,237,.06),0 10px 24px rgba(124,58,237,.10);
+  --hero:linear-gradient(135deg,#7c3aed 0%,#ec4899 55%,#ff9f1c 100%);
+  --font:"Vazirmatn",Tahoma,"Segoe UI",system-ui,sans-serif;--fontH:"Lalezar","Vazirmatn",Tahoma,system-ui,sans-serif;
+  --chip-l:62%;--chip-s:90%;--chip-t:100%;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#150f2e;--surface:#211a45;--ink:#f3eeff;--muted:#b3a9d9;--line:#372d6b;
+  --brand:#a78bfa;--brand2:#ff7ab8;--brand-ink:#190f3d;--soft:#2c2358;
+  --accent:#ffb347;--good:#4ade80;--bad:#fb7185;--warn:#fbbf24;
+  --s0:#4ade80;--s1:#7cb2ff;--s2:#c4b5fd;--s3:#fbbf24;--s4:#fb7185;
+  --shadow:0 8px 20px rgba(0,0,0,.25);--hero:linear-gradient(135deg,#6d28d9 0%,#db2777 55%,#f59e0b 100%);
+  --chip-l:55%;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#150f2e;--surface:#211a45;--ink:#f3eeff;--muted:#b3a9d9;--line:#372d6b;
+  --brand:#a78bfa;--brand2:#ff7ab8;--brand-ink:#190f3d;--soft:#2c2358;
+  --accent:#ffb347;--good:#4ade80;--bad:#fb7185;--warn:#fbbf24;
+  --s0:#4ade80;--s1:#7cb2ff;--s2:#c4b5fd;--s3:#fbbf24;--s4:#fb7185;
+  --shadow:0 8px 20px rgba(0,0,0,.25);--hero:linear-gradient(135deg,#6d28d9 0%,#db2777 55%,#f59e0b 100%);
+  --chip-l:55%;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.9;direction:rtl;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#app{height:100%;display:flex;flex-direction:column;max-width:780px;margin:0 auto;background:var(--bg)}
+.pad{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* بالای صفحه */
+header.top{background:var(--surface);border-bottom:1px solid var(--line);padding-block:10px 10px;display:flex;flex-direction:column;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;display:grid;place-items:center;flex:none}
+.logo svg{width:24px;height:24px}
+.bt{display:flex;flex-direction:column;min-width:0;line-height:1.5}
+.bt strong{font-size:17px;font-weight:800}
+.bt small{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+.bt small b{color:var(--ink);font-weight:700}
+.bt a{color:inherit;text-decoration:none;unicode-bidi:isolate}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
+.seg button{display:flex;align-items:center;justify-content:center;gap:8px;border:0;background:transparent;border-radius:10px;padding:7px 8px;font-weight:700;color:var(--muted);min-width:0}
+.seg button svg{width:18px;height:18px}
+.seg button.on{background:var(--surface);color:var(--brand);box-shadow:var(--shadow)}
+.statusline{display:flex;align-items:center;gap:8px;padding-block:6px;font-size:13px;line-height:1.6;background:var(--soft);border-bottom:1px solid var(--line);color:var(--ink)}
+.statusline .dot{width:9px;height:9px;border-radius:50%;background:var(--muted);flex:none}
+.statusline.on .dot{background:var(--good);box-shadow:0 0 0 4px color-mix(in srgb,var(--good) 25%,transparent)}
+.statusline.warn .dot{background:var(--warn)}
+.statusline.off .dot{background:var(--muted)}
+
+main{flex:1;min-height:0;overflow-y:auto;padding-block:14px 18px;overflow-x:hidden}
+h1{font-size:22px;margin:4px 0;line-height:1.5}
+h2{font-size:18px;margin:0 0 8px;font-weight:800}
+h3{font-size:15px;margin:10px 0 6px;color:var(--muted)}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+.sec-h h2{margin:0}
+.muted{color:var(--muted)}.sm{font-size:13px}
+.note{font-size:13px;color:var(--muted);margin-top:18px}
+.block{margin:16px 0}
+
+/* کارت‌ها و دکمه‌ها */
+.card{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:12px;text-align:right;box-shadow:var(--shadow)}
+.card.wide{width:100%;display:flex;flex-direction:column;gap:0;margin:12px 0}
+.card.wide small{color:var(--accent);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tile{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-width:0;overflow-wrap:anywhere;line-height:1.5}
+.tile.sm{font-size:14px;padding:10px 8px;min-height:56px;justify-content:center}
+.chipico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:20px;font-weight:800;direction:ltr;background:hsl(var(--h,170) var(--chip-s) var(--chip-l));color:hsl(var(--h,170) 55% var(--chip-t))}
+.chipico.sm{width:36px;height:36px;border-radius:11px;font-size:16px}
+.ico{font-size:22px;font-weight:700;color:var(--brand);direction:ltr}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{flex:1;min-width:130px;border:0;border-radius:14px;background:var(--brand);color:var(--brand-ink);padding:11px 14px;font-weight:800}
+.btn.alt{background:var(--soft);color:var(--ink)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:500}
+.link{border:0;background:transparent;color:var(--brand);padding:0;margin-bottom:6px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.scroller{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity;scrollbar-width:none}
+.scroller::-webkit-scrollbar{display:none}
+.scroller .chip{scroll-snap-align:center}
+.chip{border:1px solid var(--line);background:var(--surface);padding:4px 14px;border-radius:999px;font-size:14px;white-space:nowrap}
+.chip.on{background:var(--brand);color:var(--brand-ink);border-color:var(--brand);font-weight:700}
+.chips .chip{white-space:normal}
+
+/* خانه */
+.herocard{position:relative;overflow:hidden;border-radius:22px;padding:16px;color:#fff;background:linear-gradient(135deg,var(--brand) 0%,var(--brand2) 100%)}
+.herocard::before{content:"";position:absolute;inset:-40% auto auto -20%;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 65%)}
+.herocard>*{position:relative}
+.herocard small{opacity:.9}
+.herocard h1{font-size:23px;font-weight:800;margin:0 0 2px}
+.herocard p{margin:0 0 12px;opacity:.92;font-size:14.5px}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat-row div{background:rgba(255,255,255,.16);border-radius:14px;padding:6px 4px;text-align:center;display:flex;flex-direction:column;line-height:1.5}
+.stat-row b{font-size:20px}.stat-row span{font-size:12px;opacity:.92}
+.ladder{display:flex;gap:6px;margin:6px 0}
+.rung{flex:1;border-radius:12px;padding:6px 2px;text-align:center;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;font-size:12.5px;line-height:1.5}
+.rung b{font-size:17px}
+.rung.s0 b{color:var(--s0)}.rung.s1 b{color:var(--s1)}.rung.s2 b{color:var(--s2)}.rung.s3 b{color:var(--s3)}.rung.s4 b{color:var(--s4)}
+
+/* لیست و رشته‌ها */
+details.cat{border:1px solid var(--line);background:var(--surface);border-radius:16px;margin:8px 0;padding:2px 12px;box-shadow:var(--shadow)}
+details.cat summary{cursor:pointer;padding:9px 0;font-weight:800}
+.list{display:flex;flex-direction:column;padding-bottom:8px}
+.row-item{display:flex;align-items:center;gap:10px;width:100%;border:0;border-top:1px solid var(--line);background:transparent;padding:9px 2px;text-align:right}
+.row-item:first-child{border-top:0}
+.grow{flex:1;min-width:0;overflow-wrap:anywhere}
+.ph{display:flex;align-items:center;gap:8px}
+.prog{margin:4px 0 10px}
+.bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2));border-radius:99px}
+.stage{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 12px;border-radius:99px;margin:10px 0 4px;border:1px solid currentColor}
+.stage.s0{color:var(--s0)}.stage.s1{color:var(--s1)}.stage.s2{color:var(--s2)}.stage.s3{color:var(--s3)}.stage.s4{color:var(--s4)}
+.step{display:flex;align-items:center;gap:10px;width:100%;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:8px 10px;margin:5px 0;text-align:right}
+.step .mark{width:28px;height:28px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:13px;flex:none}
+.step.done .mark{background:var(--good);color:#fff}
+
+/* درس */
+.prose{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:6px 16px;overflow-wrap:anywhere;box-shadow:var(--shadow)}
+.prose p,.bubble p{margin:.5em 0}
+.prose pre,.bubble pre{background:#0d1b18;color:#d6f5ef;padding:10px;border-radius:10px;overflow-x:auto;direction:ltr;text-align:left;font-size:14px;line-height:1.6}
+code{unicode-bidi:isolate;direction:ltr;display:inline-block;background:var(--soft);padding:1px 6px;border-radius:6px;font-size:.92em}
+pre code{background:transparent;padding:0;color:inherit}
+ul,ol{margin:.3em 0;padding-inline-start:1.4em}
+blockquote{margin:.5em 0;padding:2px 12px;border-inline-start:3px solid var(--brand);color:var(--muted)}
+.tw{overflow-x:auto;margin:.5em 0}
+table{border-collapse:collapse;min-width:60%}
+th,td{border:1px solid var(--line);padding:4px 10px;white-space:nowrap;text-align:right}
+th{background:var(--soft)}
+.prose h3,.bubble h3{color:var(--ink);font-size:16px}
+.quiz{margin:14px 0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:6px 14px 14px;box-shadow:var(--shadow)}
+.opt{display:block;width:100%;text-align:right;margin:6px 0;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:9px 12px}
+.opt.good{border-color:var(--good);background:var(--soft)}
+.opt.bad{border-color:var(--bad);opacity:.7}
+.fb{min-height:1.5em;margin:6px 0 0;font-weight:700}.fb.good{color:var(--good)}.fb.bad{color:var(--bad)}
+
+/* گفتگو */
+.chatbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-size:13px;color:var(--muted)}
+.chatbar .ctx{min-width:0;overflow-wrap:anywhere}
+.chatbar .ctx b{color:var(--ink)}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.mini{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:2px 10px;font-size:13px;white-space:nowrap}
+.mini.on{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.msgs{display:flex;flex-direction:column;gap:12px}
+.msg{display:flex;gap:8px;align-items:flex-start}
+.msg.user{justify-content:flex-start}
+.av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;display:grid;place-items:center;flex:none;margin-top:2px}
+.av svg{width:18px;height:18px}
+.bubble{max-width:100%;padding:8px 14px;border-radius:18px;overflow-wrap:anywhere;min-width:0}
+.msg.user .bubble{background:var(--brand);color:var(--brand-ink);border-bottom-right-radius:5px;max-width:88%}
+.msg.bot .bubble{background:var(--surface);border:1px solid var(--line);border-top-right-radius:5px;flex:1;box-shadow:var(--shadow)}
+.bubble .chips{margin:8px 0}
+.say{border:0;background:transparent;color:var(--muted);font-size:13px;padding:0;margin-top:4px;display:block}
+.dots{display:inline-flex;gap:4px;padding:6px 0}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:bnc 1.2s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bnc{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.empty{text-align:center;padding:20px 0}
+.composer{display:flex;gap:8px;align-items:flex-end;padding-block:8px;background:var(--surface);border-top:1px solid var(--line)}
+.composer textarea{flex:1;min-width:0;resize:none;max-height:130px;border:1px solid var(--line);background:var(--bg);border-radius:20px;padding:8px 14px;line-height:1.7;outline:none}
+.composer textarea:focus-visible,.ans:focus-visible{outline:2px solid var(--brand)}
+.round{width:44px;height:44px;border-radius:50%;border:0;background:var(--brand);color:var(--brand-ink);flex:none;display:grid;place-items:center}
+.round svg{width:20px;height:20px}
+.round.sec{background:var(--soft);color:var(--ink)}
+.round.live{background:var(--bad);color:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.6}}
+#send svg{transform:scaleX(-1)}
+
+/* تمرین و من */
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:var(--shadow)}
+.expr{font-size:28px;text-align:center;padding:10px 0;unicode-bidi:plaintext;overflow-wrap:anywhere}
+.ans{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 12px;margin:6px 0}
+.pfb{min-height:1.6em;margin:6px 0 10px;font-weight:700}.pfb.good{color:var(--good)}.pfb.bad{color:var(--bad)}
+.pfb p{font-weight:400}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:8px;margin:12px 0}
+.stats div{background:var(--surface);border:1px solid var(--line);border-radius:14px;text-align:center;padding:6px 4px;display:flex;flex-direction:column;line-height:1.5}
+.stats b{font-size:20px;color:var(--brand)}.stats span{font-size:12px;color:var(--muted)}
+.about p{margin:.4em 0}
+.lbl{display:block;font-size:13px;color:var(--muted);margin-top:8px}
+.warn{color:var(--bad)}
+select.ans{appearance:auto}
+.owner{border-top:1px dashed var(--line);padding-top:8px}
+.toast{position:fixed;inset-inline:0;bottom:calc(84px + env(safe-area-inset-bottom,0px));margin:auto;width:max-content;max-width:86%;background:var(--ink);color:var(--bg);padding:6px 16px;border-radius:99px;font-size:14px;z-index:5}
+
+/* پایین */
+.nav{display:flex;background:var(--surface);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
+.nav button{flex:1;border:0;background:transparent;padding:4px 2px;color:var(--muted);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.4;min-width:0}
+.nav button span.pill{display:grid;place-items:center;width:52px;height:30px;border-radius:15px}
+.nav button.on{color:var(--brand);font-weight:700}
+.nav button.on span.pill{background:var(--soft)}
+@media (prefers-reduced-motion:reduce){.round.live,.dots i{animation:none}}
+@media (prefers-reduced-motion:no-preference){main{scroll-behavior:smooth}}
+button:focus-visible,a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+/* ===== لایه‌ی شادی و زیبایی ===== */
+body{background:var(--bg) radial-gradient(900px 380px at 100% -10%,rgba(236,72,153,.13),transparent 60%),radial-gradient(700px 360px at 0% 0%,rgba(124,58,237,.12),transparent 60%) no-repeat fixed}
+#app{background:transparent}
+header.top{background:var(--surface);border-bottom:0;position:relative;box-shadow:0 8px 22px rgba(124,58,237,.10)}
+header.top::after{content:"";position:absolute;inset:auto 0 0 0;height:4px;background:linear-gradient(90deg,#7c3aed,#ec4899,#ff9f1c,#22c55e,#2563eb)}
+.logo{width:46px;height:46px;border-radius:16px;background:var(--hero);box-shadow:0 6px 14px rgba(236,72,153,.35);transform:rotate(-6deg)}
+.bt strong{font-family:var(--fontH);font-weight:400;font-size:21px;background:var(--hero);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.4}
+.bt small b{color:var(--brand2)}
+.seg{background:var(--soft);border:0;border-radius:18px;padding:5px}
+.seg button{border-radius:14px;padding:9px 8px;font-size:15px;transition:transform .15s,background .2s}
+.seg button:active{transform:scale(.96)}
+.seg #mOn.on{background:linear-gradient(135deg,#22c55e,#14b8a6);color:#fff;box-shadow:0 6px 14px rgba(34,197,94,.35)}
+.seg #mOff.on{background:linear-gradient(135deg,#ff9f1c,#ff4f9a);color:#fff;box-shadow:0 6px 14px rgba(255,79,154,.35)}
+.statusline{border-bottom:0;background:var(--soft);font-weight:500}
+.statusline.on{background:color-mix(in srgb,#22c55e 14%,var(--surface))}
+.statusline.warn{background:color-mix(in srgb,#ff9f1c 18%,var(--surface))}
+h1,h2{font-family:var(--fontH);font-weight:400}
+h1{font-size:26px}h2{font-size:21px}
+.card,.prose,.quiz,.pcard,details.cat,.stats div{border:0;border-radius:22px;box-shadow:var(--shadow)}
+.card{transition:transform .15s,box-shadow .2s}
+.card:active,.tile:active,.row-item:active{transform:scale(.97)}
+.tile{padding:14px 8px;gap:8px;font-weight:700}
+.tile.sm{padding:12px 8px}
+.chipico{width:54px;height:54px;border-radius:18px;font-size:26px;color:#fff;background:linear-gradient(135deg,hsl(var(--h,170) var(--chip-s) var(--chip-l)),hsl(calc(var(--h,170) + 38) var(--chip-s) calc(var(--chip-l) - 8%)));box-shadow:0 8px 16px hsl(var(--h,170) 80% 55%/.32),inset 0 -3px 0 rgba(0,0,0,.10);text-shadow:0 1px 2px rgba(0,0,0,.18)}
+.chipico.sm{width:42px;height:42px;border-radius:14px;font-size:19px}
+.btn{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-radius:18px;padding:13px 16px;font-size:16px;box-shadow:0 8px 18px rgba(236,72,153,.30);transition:transform .12s,filter .2s}
+.btn:active{transform:translateY(2px) scale(.98);filter:brightness(.95)}
+.btn.alt{background:var(--soft);color:var(--brand);box-shadow:none}
+.btn.ghost{background:transparent;border:2px solid var(--line);box-shadow:none;color:var(--ink)}
+.chip{border:0;background:var(--surface);box-shadow:0 2px 6px rgba(124,58,237,.10);padding:7px 16px;font-weight:500}
+.chip.on{background:var(--hero);color:#fff;box-shadow:0 6px 14px rgba(236,72,153,.32)}
+.herocard{border-radius:28px;padding:20px 18px;background:var(--hero);box-shadow:0 14px 30px rgba(236,72,153,.32)}
+.herocard::after{content:"✨";position:absolute;left:14px;top:10px;font-size:34px;opacity:.9;animation:fl 3.2s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-6px) rotate(8deg)}}
+.herocard h1{font-size:28px;margin:2px 0 4px}
+.herocard p{font-size:15.5px}
+.stat-row div{background:rgba(255,255,255,.22);border-radius:18px;padding:9px 4px;backdrop-filter:blur(2px)}
+.stat-row b{font-size:24px;font-weight:800}
+.rung{border:0;border-radius:16px;box-shadow:var(--shadow);padding:8px 2px}
+.rung b{font-size:19px}
+.stage{border:0;color:#fff!important;padding:3px 14px}
+.stage.s0{background:var(--s0)}.stage.s1{background:var(--s1)}.stage.s2{background:var(--s2)}.stage.s3{background:var(--s3)}.stage.s4{background:var(--s4)}
+.bar{height:12px;background:var(--soft)}
+.bar i{background:linear-gradient(90deg,#22c55e,#14b8a6,#2563eb)}
+details.cat summary{font-size:17px;padding:12px 0}
+.row-item{border-top:1px dashed var(--line);padding:11px 2px;transition:transform .12s}
+.step{border:0;box-shadow:var(--shadow);border-radius:18px;padding:10px 12px}
+.step.done .mark{background:linear-gradient(135deg,#22c55e,#14b8a6)}
+.opt{border:2px solid var(--line);background:var(--surface);border-radius:16px;padding:11px 14px;transition:transform .12s,border-color .2s}
+.opt:active{transform:scale(.98)}.opt:hover{border-color:var(--brand)}
+.opt.good{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--surface))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--surface))}
+.av{width:38px;height:38px;background:var(--hero);box-shadow:0 5px 12px rgba(236,72,153,.35)}
+.msg.user .bubble{background:linear-gradient(135deg,var(--brand),var(--brand2));border-radius:22px;border-bottom-right-radius:6px;box-shadow:0 6px 14px rgba(124,58,237,.25);color:#fff}
+.msg.bot .bubble{border:0;border-radius:22px;border-top-right-radius:6px}
+.mini{border:0;background:var(--soft);color:var(--brand);font-weight:700;padding:5px 12px;border-radius:12px}
+.mini.on{background:var(--hero);color:#fff}
+.composer{background:var(--surface);border-top:0;box-shadow:0 -8px 22px rgba(124,58,237,.10);padding-block:10px}
+.composer textarea{border:2px solid var(--line);border-radius:22px}
+.composer textarea:focus{border-color:var(--brand)}
+.round{width:48px;height:48px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;box-shadow:0 6px 14px rgba(236,72,153,.32)}
+.round.sec{background:var(--soft);color:var(--brand);box-shadow:none}
+.ans{border:2px solid var(--line);background:var(--surface);border-radius:16px}
+.expr{font-family:var(--fontH);font-size:34px;color:var(--brand)}
+.nav{background:var(--surface);border-top:0;box-shadow:0 -8px 22px rgba(124,58,237,.10);border-radius:24px 24px 0 0;padding-top:6px}
+.nav button{font-size:12.5px;font-weight:500}
+.nav button.on{color:var(--brand2);font-weight:800}
+.nav button.on span.pill{background:var(--hero);color:#fff;box-shadow:0 6px 12px rgba(236,72,153,.35);transform:translateY(-3px)}
+.nav button span.pill{transition:transform .2s;width:56px;height:32px}
+.toast{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(124,58,237,.4)}
+.stats b{font-size:22px;color:var(--brand2)}
+@media (prefers-reduced-motion:reduce){.herocard::after{animation:none}}
+.uimg{display:block;max-width:100%;width:220px;border-radius:14px;margin:2px 0 8px;background:#fff}
+
+/* ===== نوار نوشتن مثل Claude: کادر، سطر دکمه‌ها، برگه‌ی افزودن ===== */
+.composer{display:block;padding-block:8px 10px}
+.cbox{background:var(--surface);border-radius:26px;box-shadow:0 6px 22px rgba(124,58,237,.18);border:2px solid var(--line);padding:8px 10px 8px;display:flex;flex-direction:column;gap:4px}
+.cbox:focus-within{border-color:var(--brand)}
+.composer textarea{flex:none;width:100%;border:0!important;background:transparent!important;border-radius:0!important;padding:6px 8px;max-height:130px;outline:none}
+.crow{display:flex;align-items:center;gap:8px}
+.crow .grow{flex:1}
+.crow .round{width:44px;height:44px}
+.imgprev{display:block;background:transparent;padding:2px 0 4px;border-radius:0}
+.prow{display:flex;gap:8px;overflow-x:auto;padding:4px 2px}
+.pitem{position:relative;flex:none}
+.pitem img{width:64px;height:64px;object-fit:cover;border-radius:14px;box-shadow:var(--shadow);display:block}
+.pdoc{display:inline-flex;align-items:center;height:64px;padding:0 12px;border-radius:14px;background:var(--soft);color:var(--brand);font-size:13px;font-weight:700}
+.prm{position:absolute;top:-6px;left:-6px;width:24px;height:24px;border-radius:50%;border:0;background:var(--bad);color:#fff;font-size:12px;line-height:1;box-shadow:var(--shadow)}
+.qp{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 2px;scrollbar-width:none}
+.qp .mini{flex:none}
+.uatt{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.uatt .uimg{margin:0;width:150px}
+.uatt .pdoc{height:40px;background:rgba(255,255,255,.22);color:#fff}
+.sheetwrap{position:fixed;inset:0;z-index:20}
+.scrim{position:absolute;inset:0;background:rgba(20,10,50,.55)}
+.sheet{position:absolute;inset-inline:0;bottom:0;max-width:780px;margin:0 auto;background:var(--surface);border-radius:28px 28px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -12px 40px rgba(0,0,0,.3);animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 8px}
+.shead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.shead b{font-family:var(--fontH);font-weight:400;font-size:21px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.optc{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--soft);border-radius:22px;padding:14px 6px;font-weight:800;text-align:center;cursor:pointer;line-height:1.4}
+.optc small{font-weight:400;font-size:12px;color:var(--muted)}
+.optc:active{transform:scale(.97)}
+.oi{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 8px 16px rgba(0,0,0,.18)}
+.oi svg{width:26px;height:26px}
+.o1{background:linear-gradient(135deg,#2563eb,#06b6d4)}.o2{background:linear-gradient(135deg,#7c3aed,#ec4899)}.o3{background:linear-gradient(135deg,#ff9f1c,#ef4444)}
+.sh-note{font-size:13px;color:var(--muted);margin:12px 4px 0;text-align:center}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none}}
+.filein{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+.composer textarea:focus,.composer textarea:focus-visible{outline:none!important;box-shadow:none}
+.warn2{background:color-mix(in srgb,#ff9f1c 18%,var(--surface));border-radius:14px;padding:8px 10px;color:var(--ink)}
+
+/* ===== حالت کودک ===== */
+.kidrow{display:flex;justify-content:center;margin:2px 0 10px}
+.kidbtn{border:0;border-radius:999px;padding:9px 20px;font-weight:800;background:var(--surface);color:var(--brand);box-shadow:var(--shadow);font-size:15px}
+.kidbtn.on{background:linear-gradient(135deg,#ff9f1c,#ff4f9a);color:#fff;box-shadow:0 8px 18px rgba(255,79,154,.35)}
+body.kid{font-size:18px}
+body.kid h1{font-size:32px}body.kid h2{font-size:25px}
+body.kid .herocard{background:linear-gradient(135deg,#ff9f1c 0%,#ff4f9a 45%,#7c3aed 100%);border-radius:34px}
+body.kid .herocard::after{content:"🎈";font-size:44px}
+body.kid .tile{padding:20px 8px;border-radius:28px;font-size:17px}
+body.kid .chipico{width:72px;height:72px;font-size:36px;border-radius:26px}
+body.kid .btn{padding:16px 18px;font-size:19px;border-radius:24px}
+body.kid .chip{padding:10px 20px;font-size:16px}
+body.kid .nav button{font-size:14px}
+body.kid .opt{padding:16px 16px;font-size:18px;border-radius:20px}
+body.kid .msg .bubble{font-size:18px;line-height:2}
+body.kid .composer textarea{font-size:18px}
+.pbar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 12px}.pbar i{display:block;height:100%;background:var(--hero);border-radius:99px;transition:width .3s}
+.exambox{background:var(--hero);color:#fff}.exambox h3,.exambox p{color:#fff}.exambox .btn{background:#fff;color:#6d28d9;font-weight:800}
+.examres{text-align:center}.examres .big{font:700 3.2rem Lalezar,Vazirmatn,sans-serif;background:var(--hero);-webkit-background-clip:text;background-clip:text;color:transparent}
+</style>
+<style>[hidden]{display:none!important}body{margin:0}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<script id="cfg">window.APP_CONFIG={"API_KEY":"","MODEL":"claude-sonnet-5-5","DAILY_LIMIT":40,"PROXY_URL":""};</script>
+</head>
+<body>
+<div id="app">
+  <header class="top pad">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v6"/></svg></span>
+      <div class="bt"><strong>معلم هوشمند همه‌کاره</strong><small>طراح: <b>محمد محمدپور</b> · <a href="tel:09159963713" dir="ltr">۰۹۱۵۹۹۶۳۷۱۳</a></small></div>
+    </div>
+    <div class="seg" role="group" aria-label="حالت اتصال">
+      <button id="mOn" type="button" aria-pressed="true"><svg class="i" viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0 1 20 0M5.5 12.3a10 10 0 0 1 13 0M9 15.8a5 5 0 0 1 6 0"/><circle cx="12" cy="19.2" r=".8"/></svg>آنلاین</button>
+      <button id="mOff" type="button" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>آفلاین</button>
+    </div>
+  </header>
+  <div id="statusline" class="statusline pad off"><i class="dot"></i><span>در حال آماده‌سازی…</span></div>
+  <main id="main" class="pad" aria-live="polite"></main>
+  <form id="composer" class="composer pad" hidden>
+    <div class="cbox">
+      <div id="imgprev" class="imgprev" hidden></div>
+      <textarea id="input" rows="1" dir="auto" aria-label="پیام"></textarea>
+      <div class="crow">
+        <button type="button" id="plus" class="round sec" aria-label="افزودن عکس، دوربین یا فایل" title="افزودن"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button type="button" id="mic" class="round sec" aria-label="صحبت با میکروفون"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+        <span class="grow"></span>
+        <button type="button" id="stop" class="round" aria-label="توقف" hidden><svg class="i" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>
+        <button type="submit" id="send" class="round" aria-label="ارسال"><svg class="i" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-7z"/></svg></button>
+      </div>
+    </div>
+  </form>
+  <input id="fFiles" class="filein" type="file" accept="image/*,application/pdf,.pdf,.txt,.md,.csv,.json,.py,.js,.html,.css,.java,.c,.cpp,.tex" multiple aria-label="انتخاب فایل">
+  <input id="fPhotos" class="filein" type="file" accept="image/*" multiple aria-label="انتخاب عکس از گالری">
+  <input id="fCam" class="filein" type="file" accept="image/*" capture="environment" aria-label="گرفتن عکس با دوربین">
+  <div id="sheet" class="sheetwrap" hidden>
+    <div id="scrim" class="scrim"></div>
+    <div class="sheet" role="dialog" aria-label="افزودن به گفتگو">
+      <div class="grab"></div>
+      <div class="shead"><b>افزودن به گفتگو</b><button type="button" id="sclose" class="round sec" aria-label="بستن">✕</button></div>
+      <div class="opts">
+        <label for="fFiles" class="optc"><span class="oi o1"><svg class="i" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 17v-5m0 0l-2 2m2-2l2 2"/></svg></span>فایل‌ها<small>PDF، متن</small></label>
+        <label for="fPhotos" class="optc"><span class="oi o2"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg></span>عکس‌ها<small>از گالری</small></label>
+        <label for="fCam" class="optc"><span class="oi o3"><svg class="i" viewBox="0 0 24 24"><path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.5"/></svg></span>دوربین<small>عکس بگیر</small></label>
+      </div>
+      <p id="wvnote" class="sh-note warn2" hidden>اگر با لمس این گزینه‌ها صفحه‌ی انتخاب عکس باز نشد، دلیلش این است که این صفحه داخل اپ باز شده و اپ اجازه‌ی انتخاب فایل نمی‌دهد. همین برنامه را در مرورگر Chrome باز کن.</p>
+      <p class="sh-note">معلم عکس را می‌خواند، ترجمه و توضیح می‌دهد و مسئله را گام‌به‌گام حل می‌کند.</p>
+    </div>
+  </div>
+  <nav class="nav">
+    <button data-v="home" class="on"><span class="pill"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>خانه</button>
+    <button data-v="teachers"><span class="pill"><svg class="i" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></svg></span>معلمان</button>
+    <button data-v="chat"><span class="pill"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4V6a1 1 0 0 1 1-1z"/></svg></span>گفتگو</button>
+    <button data-v="practice"><span class="pill"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l1-4L17 4l3 3L8 19z"/><path d="M14 7l3 3"/></svg></span>تمرین</button>
+    <button data-v="me"><span class="pill"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>من</button>
+  </nav>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script>
+/* ===== موتور آفلاین: ریاضی، تولید تمرین، جست‌وجو، نمایش متن ===== */
+const FA_DIG='۰۱۲۳۴۵۶۷۸۹', AR_DIG='٠١٢٣٤٥٦٧٨٩';
+function toEn(s){return String(s).replace(/[۰-۹]/g,d=>FA_DIG.indexOf(d)).replace(/[٠-٩]/g,d=>AR_DIG.indexOf(d)).replace(/٫/g,'.').replace(/[−–—]/g,'-').replace(/[×·]/g,'*').replace(/÷/g,'/').replace(/٪/g,'%');}
+function toFa(s){return String(s).replace(/\d/g,d=>FA_DIG[d]);}
+function fmt(n){if(!isFinite(n))return String(n);let r=Math.round(n*1e6)/1e6;if(Object.is(r,-0))r=0;let s=String(r).replace('-','−').replace('.','٫');return toFa(s);}
+function frac(n){if(Number.isInteger(n))return null;let h1=1,h0=0,k1=0,k0=1,b=n;for(let i=0;i<20;i++){const a=Math.floor(b);const h2=a*h1+h0,k2=a*k1+k0;h0=h1;h1=h2;k0=k1;k1=k2;if(k1>1000)return null;if(Math.abs(n-h1/k1)<1e-9)return [h1,k1];if(b-a<1e-12)break;b=1/(b-a);}return null;}
+function fmtF(n){n=Math.round(n*1e9)/1e9;const f=frac(n);return f?`${fmt(f[0])}/${fmt(f[1])} = ${fmt(n)}`:fmt(n);}
+function normFa(s){return toEn(String(s)).replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[ً-ٰٟـ]/g,'').replace(/[‌‏‎]/g,' ').toLowerCase();}
+
+/* --- چندجمله‌ای --- */
+const pAdd=(a,b)=>{const n=Math.max(a.length,b.length),r=[];for(let i=0;i<n;i++)r.push((a[i]||0)+(b[i]||0));return r;};
+const pNeg=a=>a.map(x=>-x);
+const pMul=(a,b)=>{const r=new Array(a.length+b.length-1).fill(0);for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)r[i+j]+=a[i]*b[j];return r;};
+const pTrim=a=>{const r=a.slice();while(r.length>1&&Math.abs(r[r.length-1])<1e-12)r.pop();return r;};
+const isConst=a=>pTrim(a).length===1;
+function tokenize(src){
+  const s=toEn(src).toLowerCase().replace(/\s+/g,'').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\*\*/g,'^').replace(/[\[{]/g,'(').replace(/[\]}]/g,')').replace(/√/g,'sqrt').replace(/π/g,'pi');
+  const out=[];let i=0;
+  while(i<s.length){
+    const c=s[i];
+    if(/[0-9.]/.test(c)){let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;const t=s.slice(i,j);if(isNaN(Number(t)))throw new Error('عدد نامعتبر');out.push({t:'n',v:Number(t)});i=j;}
+    else if(s.startsWith('sqrt',i)){out.push({t:'f'});i+=4;}
+    else if(s.startsWith('pi',i)){out.push({t:'n',v:Math.PI});i+=2;}
+    else if(c==='x'){out.push({t:'x'});i++;}
+    else if('+-*/^()'.includes(c)){out.push({t:c});i++;}
+    else throw new Error('کاراکتر نامعتبر: '+c);
+  }
+  const r=[];
+  for(let k=0;k<out.length;k++){const a=out[k-1],b=out[k];if(a&&(a.t==='n'||a.t==='x'||a.t===')')&&(b.t==='n'||b.t==='x'||b.t==='('||b.t==='f'))r.push({t:'*'});r.push(b);}
+  return r;
+}
+function parsePoly(src){
+  const T=tokenize(src);let p=0;
+  const peek=()=>T[p]&&T[p].t,next=()=>T[p++];
+  function expr(){let v=term();while(peek()==='+'||peek()==='-'){const o=next().t;const w=term();v=o==='+'?pAdd(v,w):pAdd(v,pNeg(w));}return v;}
+  function term(){let v=unary();while(peek()==='*'||peek()==='/'){const o=next().t;const w=unary();if(o==='*')v=pMul(v,w);else{if(!isConst(w)||Math.abs(w[0])<1e-12)throw new Error('تقسیم فقط بر یک عدد غیرصفر ممکن است');v=v.map(x=>x/w[0]);}}return v;}
+  function unary(){if(peek()==='-'){next();return pNeg(unary());}if(peek()==='+'){next();return unary();}return power();}
+  function power(){const b=atom();if(peek()==='^'){next();const e=unary();if(!isConst(e))throw new Error('توان باید یک عدد باشد');const n=e[0];if(isConst(b))return [Math.pow(b[0],n)];if(!Number.isInteger(n)||n<0||n>4)throw new Error('توان x باید عدد صحیح ۰ تا ۴ باشد');let r=[1];for(let i=0;i<n;i++)r=pMul(r,b);return r;}return b;}
+  function atom(){const t=next();if(!t)throw new Error('عبارت ناقص است');if(t.t==='n')return [t.v];if(t.t==='x')return [0,1];if(t.t==='('){const v=expr();const c=next();if(!c||c.t!==')')throw new Error('پرانتز بسته نشده است');return v;}if(t.t==='f'){const a=atom();if(!isConst(a))throw new Error('ریشه فقط برای عدد پشتیبانی می‌شود');const r=Math.sqrt(a[0]);if(!isFinite(r))throw new Error('ریشه‌ی دوم عدد منفی تعریف نشده است');return [r];}throw new Error('عبارت نامعتبر');}
+  const v=expr();if(p<T.length)throw new Error('عبارت نامعتبر است');
+  v.forEach(c=>{if(!isFinite(c))throw new Error('نتیجه تعریف‌نشده است');});
+  return pTrim(v);
+}
+const SUP={2:'²',3:'³',4:'⁴'};
+function polyStr(c){
+  const parts=[];
+  for(let i=c.length-1;i>=0;i--){
+    const k=c[i];if(Math.abs(k)<1e-12)continue;
+    const neg=k<0,a=Math.abs(k);
+    let body;
+    if(i===0)body=fmt(a);else{const x='x'+(i>1?SUP[i]:'');body=(Math.abs(a-1)<1e-12?'':fmt(a))+x;}
+    parts.push({neg,body});
+  }
+  if(!parts.length)return '۰';
+  return parts.map((p,i)=>i===0?(p.neg?'−':'')+p.body:(p.neg?' − ':' + ')+p.body).join('');
+}
+function solveMath(q){
+  const s=toEn(q);
+  const pm=s.match(/(\d+(?:\.\d+)?)\s*(?:%|درصد)\s*(?:از|of)\s*(\d+(?:\.\d+)?)/i);
+  if(pm){const a=+pm[1],b=+pm[2];return `**${fmt(a)}٪ از ${fmt(b)}**\n\n${fmt(b)} × ${fmt(a)} ÷ ۱۰۰ = **${fmt(a*b/100)}**`;}
+  const cands=(s.match(/(?:sqrt|[0-9x+\-*\/^().=²³√π\s]){3,}/gi)||[]).map(t=>t.trim()).filter(t=>/[0-9x]/i.test(t)&&/[+\-*\/^=]/.test(t.replace(/^[-+]/,'')));
+  if(!cands.length)return null;
+  const e=cands.sort((a,b)=>b.length-a.length)[0];
+  try{
+    const eqs=e.split('=');
+    if(eqs.length>2)return null;
+    if(eqs.length===2){
+      const L=parsePoly(eqs[0]),R=parsePoly(eqs[1]);
+      const D=pTrim(pAdd(L,pNeg(R)));const deg=D.length-1;
+      let md=`**معادله:** \`${polyStr(L)} = ${polyStr(R)}\`\n\nانتقال همه‌ی جمله‌ها به یک طرف: \`${polyStr(D)} = ۰\`\n\n`;
+      if(deg===0)return md+(Math.abs(D[0])<1e-12?'این تساوی همیشه درست است (بی‌نهایت جواب).':'این معادله جواب ندارد.');
+      if(deg===1){const x=-D[0]/D[1];return md+`x = ${fmt(-D[0])} ÷ ${fmt(D[1])}\n\n**x = ${fmtF(x)}**\n\nبررسی: جواب را در معادله‌ی اصلی بگذارید؛ دو طرف باید برابر شوند.`;}
+      if(deg===2){const [c,b,a]=D;const d=b*b-4*a*c;md+=`ضرایب: a = ${fmt(a)}، b = ${fmt(b)}، c = ${fmt(c)}\n\nΔ = b² − 4ac = ${fmt(d)}\n\n`;
+        if(d<0)return md+'چون Δ منفی است، ریشه‌ی حقیقی ندارد.';
+        if(Math.abs(d)<1e-12)return md+`Δ = ۰ پس یک ریشه‌ی مضاعف دارد:\n\n**x = ${fmtF(-b/(2*a))}**`;
+        const r1=(-b+Math.sqrt(d))/(2*a),r2=(-b-Math.sqrt(d))/(2*a);
+        return md+`x = (−b ± √Δ) ÷ (۲a)\n\n**x₁ = ${fmtF(r1)}**\n\n**x₂ = ${fmtF(r2)}**`;}
+      return md+'فعلاً حل معادله فقط تا درجه‌ی ۲ پشتیبانی می‌شود.';
+    }
+    const P=parsePoly(e);
+    if(P.length===1)return `**نتیجه:** ${fmtF(P[0])}`;
+    return `**ساده‌شده:** \`${polyStr(P)}\``;
+  }catch(err){return '⚠️ '+err.message;}
+}
+
+/* --- تولید تمرین --- */
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[rnd(0,a.length-1)];
+const sg=n=>n<0?'−':'+';
+function nz(a,b){let v=0;while(v===0)v=rnd(a,b);return v;}
+function gen(level){
+  const L=Math.max(0,Math.min(4,level));
+  const F=toFa,N=n=>fmt(n);
+  let k;
+  if(L===0){k=pick(['add','sub','mul']);
+    if(k==='add'){const a=rnd(5,40),b=rnd(3,30);return {q:'حاصل جمع را بنویسید',e:`${F(a)} + ${F(b)}`,a:a+b,s:`یکان‌ها را جمع کنید، بعد دهگان‌ها. ${F(a)} + ${F(b)} = **${F(a+b)}**`};}
+    if(k==='sub'){const a=rnd(10,50),b=rnd(1,a-1);return {q:'حاصل تفریق را بنویسید',e:`${F(a)} − ${F(b)}`,a:a-b,s:`${F(a)} − ${F(b)} = **${F(a-b)}**. برای بررسی: ${F(a-b)} + ${F(b)} باید ${F(a)} شود.`};}
+    const a=rnd(2,10),b=rnd(2,10);return {q:'حاصل ضرب را بنویسید',e:`${F(a)} × ${F(b)}`,a:a*b,s:`${F(a)} × ${F(b)} یعنی ${F(b)} را ${F(a)} بار جمع کنید: **${F(a*b)}**`};}
+  if(L===1){k=pick(['mul','div','frac','pct']);
+    if(k==='mul'){const a=rnd(12,49),b=rnd(3,9),t=a-a%10,u=a%10;return {q:'حاصل ضرب را بنویسید',e:`${F(a)} × ${F(b)}`,a:a*b,s:`${F(a)} = ${F(t)} + ${F(u)}\n\n${F(t)} × ${F(b)} = ${F(t*b)} و ${F(u)} × ${F(b)} = ${F(u*b)}\n\nجمع: **${F(a*b)}**`};}
+    if(k==='div'){const b=rnd(3,9),q=rnd(6,25);return {q:'حاصل تقسیم را بنویسید',e:`${F(b*q)} ÷ ${F(b)}`,a:q,s:`چه عددی ضربدر ${F(b)} می‌شود ${F(b*q)}؟ **${F(q)}**`};}
+    if(k==='frac'){const d=rnd(5,12),p=rnd(1,d-2),q=rnd(1,d-p-1);return {q:'حاصل را به صورت کسر (مثلاً ۳/۷) بنویسید',e:`${F(p)}/${F(d)} + ${F(q)}/${F(d)}`,a:(p+q)/d,s:`مخرج‌ها برابرند؛ فقط شمارنده‌ها جمع می‌شوند: (${F(p)} + ${F(q)})/${F(d)} = **${F(p+q)}/${F(d)}**`};}
+    const pc=pick([10,20,25,50]),base=pick([40,60,80,120,200]);return {q:'مقدار را بنویسید',e:`${F(pc)}٪ از ${F(base)}`,a:base*pc/100,s:`${F(base)} × ${F(pc)} ÷ ۱۰۰ = **${N(base*pc/100)}**`};}
+  if(L===2){k=pick(['lin','ord','sqrt','pow']);
+    if(k==='lin'){const x=nz(-9,12),a=rnd(2,9),b=rnd(-12,12),c=a*x+b;const left=`${F(a)}x`+(b===0?'':` ${sg(b)} ${F(Math.abs(b))}`);return {q:'مقدار x را بنویسید',e:`${left} = ${N(c)}`,a:x,s:`${F(a)}x = ${N(c)} ${b>=0?'−':'+'} ${F(Math.abs(b))} = ${N(c-b)}\n\nx = ${N(c-b)} ÷ ${F(a)} = **${N(x)}**`};}
+    if(k==='ord'){const a=rnd(2,9),b=rnd(2,6),c=rnd(2,6),d=rnd(1,9);const v=a+b*c-d;return {q:'حاصل را بنویسید (اول ضرب)',e:`${F(a)} + ${F(b)} × ${F(c)} − ${F(d)}`,a:v,s:`اول ضرب: ${F(b)} × ${F(c)} = ${F(b*c)}\n\nبعد جمع و تفریق از چپ: ${F(a)} + ${F(b*c)} − ${F(d)} = **${N(v)}**`};}
+    if(k==='sqrt'){const n=rnd(2,15);return {q:'حاصل را بنویسید',e:`√${F(n*n)}`,a:n,s:`چه عددی در خودش ضرب شود ${F(n*n)} می‌شود؟ **${F(n)}**`};}
+    const b=rnd(2,5),e=rnd(2,4);return {q:'حاصل توان را بنویسید',e:`${F(b)}^${F(e)}`,a:Math.pow(b,e),s:`${F(b)} را ${F(e)} بار در خودش ضرب کنید: **${F(Math.pow(b,e))}**`};}
+  if(L===3){k=pick(['quad','sys','der','log']);
+    if(k==='quad'){let r1=rnd(-6,6),r2=rnd(-6,6);while(r1===r2)r2=rnd(-6,6);const b=-(r1+r2),c=r1*r2;const eq=polyStr([c,b,1]);const d=b*b-4*c;return {q:'ریشه‌ی بزرگ‌تر را بنویسید',e:`${eq} = ۰`,a:Math.max(r1,r2),s:`a = ۱، b = ${N(b)}، c = ${N(c)}\n\nΔ = b² − 4ac = ${N(d)} و √Δ = ${N(Math.sqrt(d))}\n\nریشه‌ها: ${N(r1)} و ${N(r2)} ← بزرگ‌تر: **${N(Math.max(r1,r2))}**`};}
+    if(k==='sys'){const x=rnd(1,9),y=rnd(1,9);return {q:'مقدار x را بنویسید',e:`x + y = ${F(x+y)}  ،  x − y = ${N(x-y)}`,a:x,s:`دو معادله را جمع کنید: ۲x = ${N(2*x)}\n\nپس **x = ${N(x)}** و y = ${N(y)}`};}
+    if(k==='der'){const a=rnd(1,5),b=rnd(-6,6),c=rnd(-8,8),kk=rnd(1,3);const f=polyStr([0,c,b,a]);const v=3*a*kk*kk+2*b*kk+c;return {q:`مشتق را در نقطه‌ی x = ${F(kk)} بنویسید`,e:`f(x) = ${f}`,a:v,s:`f′(x) = ${polyStr([c,2*b,3*a])}\n\nجایگذاری x = ${F(kk)}: **${N(v)}**`};}
+    const n=rnd(2,8);return {q:'حاصل لگاریتم را بنویسید',e:`log₂(${F(Math.pow(2,n))})`,a:n,s:`۲ به چه توانی ${F(Math.pow(2,n))} می‌شود؟ **${F(n)}**`};}
+  k=pick(['det','int','dot','lim']);
+  if(k==='det'){const a=rnd(-5,6),b=rnd(-5,6),c=rnd(-5,6),d=rnd(-5,6);return {q:'دترمینان ماتریس ۲×۲ را بنویسید',e:`det [ ${N(a)}  ${N(b)} ; ${N(c)}  ${N(d)} ]`,a:a*d-b*c,s:`ad − bc = (${N(a)})(${N(d)}) − (${N(b)})(${N(c)}) = **${N(a*d-b*c)}**`};}
+  if(k==='int'){const a=pick([3,6,9]),b=pick([2,4,6]),kk=rnd(1,3);const v=a*Math.pow(kk,3)/3+b*kk*kk/2;return {q:'مقدار انتگرال معین را بنویسید',e:`∫₀^${F(kk)} (${F(a)}x² + ${F(b)}x) dx`,a:v,s:`انتگرال: ${F(a/3)}x³ + ${F(b/2)}x²\n\nدر ${F(kk)} منهای ۰: **${N(v)}**`};}
+  if(k==='dot'){const v=[rnd(-4,5),rnd(-4,5),rnd(-4,5)],w=[rnd(-4,5),rnd(-4,5),rnd(-4,5)];const r=v[0]*w[0]+v[1]*w[1]+v[2]*w[2];return {q:'ضرب داخلی را بنویسید',e:`(${v.map(N).join(' ، ')}) · (${w.map(N).join(' ، ')})`,a:r,s:`مؤلفه‌ها را دو‌به‌دو ضرب و جمع کنید: **${N(r)}**`};}
+  const kk=nz(-5,6);return {q:'حد را بنویسید',e:`lim x→${N(kk)}  (x² − ${F(kk*kk)}) / (x − ${N(kk)})`,a:2*kk,s:`صورت را تجزیه کنید: (x − ${N(kk)})(x + ${N(kk)})\n\nساده می‌شود و حد برابر ۲k است: **${N(2*kk)}**`};
+}
+function parseAns(t){const s=toEn(t).trim().replace(/\s+/g,'');if(!s)return null;if(/^-?\d+(\.\d+)?\/-?\d+(\.\d+)?$/.test(s)){const [a,b]=s.split('/').map(Number);return b===0?null:a/b;}if(/^-?\d+(\.\d+)?$/.test(s))return Number(s);return null;}
+
+/* --- نمایش متن (markdown ساده و امن) --- */
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function inl(s){s=esc(s);s=s.replace(/`([^`]+)`/g,'<code dir="ltr">$1</code>');s=s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');s=s.replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<em>$2</em>');return s;}
+function md(text){
+  const lines=String(text).replace(/\r/g,'').split('\n');let out='',i=0,list=null;
+  const close=()=>{if(list){out+=`</${list}>`;list=null;}};
+  while(i<lines.length){
+    const l=lines[i];
+    if(/^```/.test(l)){close();let c='';i++;while(i<lines.length&&!/^```/.test(lines[i]))c+=lines[i++]+'\n';i++;out+=`<pre><code>${esc(c)}</code></pre>`;continue;}
+    if(/^\s*\|.*\|\s*$/.test(l)&&i+1<lines.length&&/^\s*\|[\s:|-]+\|\s*$/.test(lines[i+1])){close();const cells=r=>r.trim().replace(/^\||\|$/g,'').split('|').map(c=>inl(c.trim()));let t='<div class="tw"><table><thead><tr>'+cells(l).map(c=>`<th>${c}</th>`).join('')+'</tr></thead><tbody>';i+=2;while(i<lines.length&&/^\s*\|.*\|\s*$/.test(lines[i])){t+='<tr>'+cells(lines[i]).map(c=>`<td>${c}</td>`).join('')+'</tr>';i++;}out+=t+'</tbody></table></div>';continue;}
+    let m;
+    if((m=l.match(/^(#{1,4})\s+(.*)/))){close();const n=m[1].length<3?3:4;out+=`<h${n}>${inl(m[2])}</h${n}>`;}
+    else if((m=l.match(/^\s*[-*•]\s+(.*)/))){if(list!=='ul'){close();out+='<ul>';list='ul';}out+=`<li>${inl(m[1])}</li>`;}
+    else if((m=l.match(/^\s*\d+[.)]\s+(.*)/))){if(list!=='ol'){close();out+='<ol>';list='ol';}out+=`<li>${inl(m[1])}</li>`;}
+    else if((m=l.match(/^>\s?(.*)/))){close();out+=`<blockquote>${inl(m[1])}</blockquote>`;}
+    else if(/^\s*([-*_])\1{2,}\s*$/.test(l)){close();out+='<hr>';}
+    else if(!l.trim())close();
+    else{close();out+=`<p>${inl(l)}</p>`;}
+    i++;
+  }
+  close();return out;
+}
+
+/* --- جست‌وجو در درس‌ها --- */
+function searchLessons(q,lessons){
+  const toks=normFa(q).split(/[^a-z0-9؀-ۿ]+/).filter(t=>t.length>=2&&!['چیست','چی','است','را','از','به','در','که','با','برای','یک','این','آن','می','کن','کنید','بگو','توضیح','بده','درباره','چطور','چگونه','چرا','what','is','the','of','how','گام','صفر','شروع','درس','مثال','مرحله','مسیر','تمرین','آزمون','کامل','حرفه','مبتدی','سطح','ارزیابی','سنجش'].includes(t));
+  if(!toks.length)return [];
+  return lessons.map(l=>{const T=normFa(l.t+' '+l.subj),B=normFa(l.b);let sc=0;toks.forEach(t=>{if(T.includes(t))sc+=4;const re=B.split(t).length-1;if(re)sc+=Math.min(re,3);});return {l,sc};}).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc).slice(0,3).map(x=>x.l);
+}
+
+const LESSONS=[{"id": 0, "s": "ریاضی", "lv": [0, 1], "t": "جمع و تفریق ذهنی", "b": "**جمع با تجزیه:** عدد را به دهگان و یکان بشکن.\n- ۴۷ + ۲۸ ← ۴۰ + ۲۰ = ۶۰ و ۷ + ۸ = ۱۵ ← **۷۵**\n- ۴۷ + ۲۸ را می‌شود این‌طور هم حساب کرد: ۴۷ + ۳۰ − ۲ = **۷۵**\n\n**تفریق:** تفریق عکس جمع است. برای بررسی جواب، آن را با عدد کوچک‌تر جمع کن.\n- ۸۲ − ۳۵ = ۴۷ ← بررسی: ۴۷ + ۳۵ = ۸۲ ✔\n\n**نکته‌ی تمرینی:** هر روز ۵ مسئله‌ی ذهنی حل کن؛ سرعتت به‌سرعت بیشتر می‌شود.", "quiz": {"q": "۳۶ + ۴۹ چند می‌شود؟", "o": ["۸۵", "۷۵", "۸۳"], "a": 0}}, {"id": 1, "s": "ریاضی", "lv": [0, 1], "t": "جدول ضرب و ترفندهایش", "b": "ضرب یعنی جمع تکراری: ۴ × ۳ یعنی ۴ + ۴ + ۴ = ۱۲.\n\n**ترفندها**\n- ضرب در ۹: ضرب در ۱۰ بگیر، یک بار خود عدد را کم کن. ۹ × ۷ = ۷۰ − ۷ = **۶۳**\n- ضرب در ۵: نصف عدد را در ۱۰ ضرب کن. ۵ × ۸ = ۴ × ۱۰ = **۴۰**\n- ضرب در ۱۱ (عدد دو رقمی): دو رقم را جمع کن و وسط بگذار. ۱۱ × ۲۳ = ۲ (۲+۳) ۳ = **۲۵۳**\n- ترتیب مهم نیست: ۶ × ۷ = ۷ × ۶.", "quiz": {"q": "۹ × ۸ چند می‌شود؟", "o": ["۷۲", "۷۱", "۸۱"], "a": 0}}, {"id": 2, "s": "ریاضی", "lv": [1, 2], "t": "کسرها", "b": "کسر یعنی چند قسمت از یک کل. در a/b عدد بالا **شمارنده** و عدد پایین **مخرج** است.\n\n**جمع با مخرج مشترک:** a/b + c/d = (ad + bc) / bd\n- ۱/۲ + ۱/۳ = (۳ + ۲)/۶ = **۵/۶**\n\n**ساده کردن:** صورت و مخرج را بر بزرگ‌ترین مقسوم‌علیه مشترک تقسیم کن. ۶/۸ = ۳/۴.\n\n**ضرب:** شمارنده در شمارنده، مخرج در مخرج. ۲/۳ × ۳/۴ = ۶/۱۲ = ۱/۲.\n**تقسیم:** کسر دوم را وارونه کن و ضرب کن.", "quiz": {"q": "۱/۴ + ۱/۲ برابر است با", "o": ["۳/۴", "۲/۶", "۱/۶"], "a": 0}}, {"id": 3, "s": "ریاضی", "lv": [1, 2, 3], "t": "درصد", "b": "**درصد** یعنی «از هر صد». p٪ از n برابر است با n × p ÷ ۱۰۰.\n- ۲۰٪ از ۵۰ = ۵۰ × ۲۰ ÷ ۱۰۰ = **۱۰**\n\n**افزایش درصدی:** ۲۰٪ گران‌تر شدن یعنی ضرب در ۱٫۲. قیمت ۵۰ می‌شود ۶۰.\n**کاهش درصدی:** ۲۰٪ تخفیف یعنی ضرب در ۰٫۸. قیمت ۵۰ می‌شود ۴۰.\n\n**تغییر درصدی** = (مقدار جدید − مقدار قدیم) ÷ مقدار قدیم × ۱۰۰\n\n**دام رایج:** ۱۰٪ افزایش و بعد ۱۰٪ کاهش، به قیمت اول برنمی‌گردد (۱٫۱ × ۰٫۹ = ۰٫۹۹).", "quiz": {"q": "۲۵٪ از ۸۰ چند است؟", "o": ["۲۰", "۲۵", "۳۲"], "a": 0}}, {"id": 4, "s": "ریاضی", "lv": [2, 3], "t": "معادله‌ی خطی", "b": "هدف: تنها کردن x. هر کاری به یک طرف می‌کنی، به طرف دیگر هم بکن.\n\n**مثال:** ۳x + ۵ = ۲۰\n1. ۵ را از دو طرف کم کن: ۳x = ۱۵\n2. دو طرف را بر ۳ تقسیم کن: **x = ۵**\n3. بررسی: ۳ × ۵ + ۵ = ۲۰ ✔\n\n**اگر x در دو طرف بود:** ۲x + ۱ = x + ۶ ← x = ۵ (جمله‌های x را به یک طرف ببر).\n**حالت‌های ویژه:** اگر به ۰ = ۰ رسیدی بی‌نهایت جواب، و اگر به ۰ = عددی ناصفر رسیدی بدون جواب.", "quiz": {"q": "جواب ۲x − ۴ = ۱۰ کدام است؟", "o": ["x = ۷", "x = ۳", "x = ۵"], "a": 0}}, {"id": 5, "s": "ریاضی", "lv": [2, 3], "t": "اتحادهای جبری", "b": "- (a + b)² = a² + ۲ab + b²\n- (a − b)² = a² − ۲ab + b²\n- a² − b² = (a − b)(a + b)\n- (x + a)(x + b) = x² + (a + b)x + ab\n\n**مثال:** ۱۰۱² = (۱۰۰ + ۱)² = ۱۰۰۰۰ + ۲۰۰ + ۱ = **۱۰۲۰۱**\n**مثال:** ۹۹ × ۱۰۱ = (۱۰۰ − ۱)(۱۰۰ + ۱) = ۱۰۰۰۰ − ۱ = **۹۹۹۹**\n\n**اشتباه رایج:** (a + b)² برابر a² + b² نیست؛ جمله‌ی ۲ab را فراموش نکن.", "quiz": {"q": "(x + ۳)² برابر است با", "o": ["x² + ۶x + ۹", "x² + ۹", "x² + ۳x + ۹"], "a": 0}}, {"id": 6, "s": "ریاضی", "lv": [3, 4], "t": "معادله‌ی درجه‌ی دوم", "b": "شکل کلی: ax² + bx + c = ۰ (a ≠ ۰)\n\n**دلتا:** Δ = b² − ۴ac\n- اگر Δ > ۰: دو ریشه‌ی حقیقی متمایز\n- اگر Δ = ۰: یک ریشه‌ی مضاعف\n- اگر Δ < ۰: ریشه‌ی حقیقی ندارد\n\n**ریشه‌ها:** x = (−b ± √Δ) ÷ ۲a\n\n**مثال:** x² − ۵x + ۶ = ۰ ← Δ = ۲۵ − ۲۴ = ۱ ← x = (۵ ± ۱)/۲ ← **x = ۳ یا x = ۲**\n\n**مجموع و حاصل‌ضرب ریشه‌ها:** S = −b/a و P = c/a (برای مثال بالا S = ۵ و P = ۶).", "quiz": {"q": "اگر Δ منفی باشد، معادله چند ریشه‌ی حقیقی دارد؟", "o": ["صفر", "یک", "دو"], "a": 0}}, {"id": 7, "s": "ریاضی", "lv": [3, 4], "t": "مثلثات پایه", "b": "در مثلث قائم‌الزاویه برای زاویه‌ی θ:\n- sin θ = ضلع مقابل ÷ وتر\n- cos θ = ضلع مجاور ÷ وتر\n- tan θ = ضلع مقابل ÷ ضلع مجاور\n\n**رابطه‌ی اصلی:** sin²θ + cos²θ = ۱\n\n| زاویه | sin | cos |\n|---|---|---|\n| ۳۰° | ۱/۲ | √۳/۲ |\n| ۴۵° | √۲/۲ | √۲/۲ |\n| ۶۰° | √۳/۲ | ۱/۲ |\n\n**مثال:** مثلث با وتر ۱۰ و زاویه‌ی ۳۰°: ضلع مقابل = ۱۰ × ۱/۲ = **۵**", "quiz": {"q": "sin ۳۰° برابر است با", "o": ["۱/۲", "√۳/۲", "۱"], "a": 0}}, {"id": 8, "s": "ریاضی", "lv": [4, 5], "t": "حد", "b": "حد یعنی مقدار نزدیک‌شونده‌ی تابع وقتی x به عددی نزدیک می‌شود، حتی اگر در خود آن نقطه تعریف نشده باشد.\n\n**گام‌ها:** اول جایگذاری کن. اگر به ۰/۰ رسیدی (ابهام)، تجزیه یا ساده کن.\n\n**مثال:** lim (x² − ۴)/(x − ۲) وقتی x → ۲\n- جایگذاری: ۰/۰\n- تجزیه: (x − ۲)(x + ۲)/(x − ۲) = x + ۲\n- جایگذاری: **۴**\n\n**حد در بی‌نهایت:** از بزرگ‌ترین توان صورت و مخرج فاکتور بگیر.", "quiz": {"q": "lim (x² − ۹)/(x − ۳) وقتی x → ۳ چند است؟", "o": ["۶", "۳", "۰"], "a": 0}}, {"id": 9, "s": "ریاضی", "lv": [4, 5, 6], "t": "مشتق", "b": "مشتق، شیب خط مماس و آهنگ تغییر لحظه‌ای است.\n\n**قواعد**\n- (c)′ = ۰\n- (xⁿ)′ = n·xⁿ⁻¹\n- (u + v)′ = u′ + v′\n- (u·v)′ = u′v + uv′\n\n**مثال:** f(x) = ۳x² + ۲x ← f′(x) = **۶x + ۲**\nدر x = ۱ شیب مماس = ۸.\n\n**نقطه‌ی اکسترمم:** جایی که f′(x) = ۰ را پیدا کن؛ با علامت f′ بررسی کن مینیمم است یا ماکزیمم.", "quiz": {"q": "مشتق x³ کدام است؟", "o": ["۳x²", "x²", "۳x"], "a": 0}}, {"id": 10, "s": "ریاضی", "lv": [4, 5, 6], "t": "انتگرال", "b": "انتگرال، عکس مشتق و مساحت زیر منحنی است.\n\n**قاعده:** ∫ xⁿ dx = xⁿ⁺¹/(n+۱) + C (برای n ≠ −۱)\n\n**انتگرال معین:** ∫ₐᵇ f(x) dx = F(b) − F(a)\n\n**مثال:** ∫₀² x² dx = [x³/۳]₀² = ۸/۳ − ۰ = **۸/۳**\n\n**فراموش نکن:** در انتگرال نامعین «+C» را بنویس.", "quiz": {"q": "انتگرال ۲x برابر است با", "o": ["x² + C", "۲ + C", "x + C"], "a": 0}}, {"id": 11, "s": "ریاضی", "lv": [5, 6], "t": "ماتریس و دترمینان", "b": "ماتریس جدولی از اعداد است. ضرب ماتریس‌ها: سطر در ستون.\n\n**دترمینان ۲×۲:** det [a b ; c d] = ad − bc\n- det [۲ ۳ ; ۱ ۴] = ۸ − ۳ = **۵**\n\n**وارون‌پذیری:** ماتریس مربعی وقتی وارون دارد که det ≠ ۰.\n\n**ضرب:** (AB)ᵢⱼ = مجموع aᵢₖ·bₖⱼ. توجه: AB معمولاً با BA برابر نیست.", "quiz": {"q": "det [۱ ۲ ; ۳ ۴] چند است؟", "o": ["−۲", "۱۰", "۲"], "a": 0}}, {"id": 12, "s": "ریاضی", "lv": [2, 3, 4], "t": "احتمال", "b": "**P(A) = تعداد حالت‌های مطلوب ÷ کل حالت‌ها** (وقتی حالت‌ها هم‌شانس باشند)\n\n- پرتاب یک تاس، آمدن عدد زوج: ۳/۶ = ۱/۲\n- مجموع ۷ در پرتاب دو تاس: ۶ حالت از ۳۶ = **۱/۶**\n\n**متمم:** P(A′) = ۱ − P(A)\n**مستقل:** P(A و B) = P(A) × P(B). دو بار شیر آمدن سکه: ۱/۲ × ۱/۲ = ۱/۴.", "quiz": {"q": "احتمال آمدن عدد ۶ در پرتاب یک تاس", "o": ["۱/۶", "۱/۳", "۱/۲"], "a": 0}}, {"id": 13, "s": "آمار و احتمال", "lv": [2, 3, 4, 5], "t": "میانگین، میانه، مد و انحراف معیار", "b": "داده‌ها: ۲، ۴، ۴، ۶، ۹\n- **میانگین** = ۲۵ ÷ ۵ = ۵\n- **میانه** (عدد وسط بعد از مرتب‌سازی) = ۴\n- **مد** (پرتکرارترین) = ۴\n- **واریانس جامعه** = مجموع مربع فاصله‌ها از میانگین ÷ تعداد = (۹+۱+۱+۱+۱۶)/۵ = ۵٫۶\n- **انحراف معیار** = √۵٫۶ ≈ ۲٫۳۷\n\n**نکته:** میانه در برابر داده‌ی پرت مقاوم‌تر از میانگین است. برای نمونه (نه جامعه) بر n − ۱ تقسیم می‌شود.", "quiz": {"q": "میانه‌ی ۱، ۳، ۵، ۷، ۹ کدام است؟", "o": ["۵", "۳", "۷"], "a": 0}}, {"id": 14, "s": "فیزیک", "lv": [2, 3], "t": "سرعت و شتاب", "b": "- **سرعت متوسط** = جابه‌جایی ÷ زمان (v = Δx/Δt) با یکای متر بر ثانیه\n- **شتاب** = تغییر سرعت ÷ زمان (a = Δv/Δt) با یکای متر بر مجذور ثانیه\n\n**مثال:** ماشینی در ۵ ثانیه از ۰ به ۲۰ متر بر ثانیه می‌رسد: a = ۲۰/۵ = **۴ m/s²**\n\n**تبدیل:** ۳٫۶ km/h = ۱ m/s. پس ۷۲ km/h = ۲۰ m/s.", "quiz": {"q": "سرعت ۳۶ کیلومتر بر ساعت چند متر بر ثانیه است؟", "o": ["۱۰", "۳٫۶", "۱۰۰"], "a": 0}}, {"id": 15, "s": "فیزیک", "lv": [3, 4], "t": "قوانین نیوتون", "b": "1. **اینرسی:** جسم بدون نیروی خالص، حالت حرکتش را حفظ می‌کند.\n2. **F = ma:** نیروی خالص برابر جرم × شتاب است.\n3. **کنش و واکنش:** نیروها دو‌به‌دو، هم‌اندازه و در خلاف جهت‌اند و روی دو جسم **متفاوت** اثر می‌کنند.\n\n**مثال:** جرم ۵ kg و نیروی خالص ۲۰ N ← a = ۲۰/۵ = **۴ m/s²**\n**وزن:** W = mg (g ≈ ۹٫۸ و در مسئله‌های ساده ≈ ۱۰ m/s²). وزن ۵ kg حدود ۵۰ N است.", "quiz": {"q": "نیروی خالص ۱۰ N بر جرم ۲ kg چه شتابی می‌دهد؟", "o": ["۵ m/s²", "۲۰ m/s²", "۰٫۲ m/s²"], "a": 0}}, {"id": 16, "s": "فیزیک", "lv": [3, 4], "t": "کار، انرژی و توان", "b": "- **انرژی جنبشی:** K = ½mv²\n- **انرژی پتانسیل گرانشی:** U = mgh\n- **کار:** W = F·d·cosθ\n- **توان:** P = W/t (وات)\n\n**پایستگی انرژی:** در نبود اتلاف، K + U ثابت می‌ماند.\n\n**مثال:** جرم ۲ kg با سرعت ۳ m/s ← K = ½ × ۲ × ۹ = **۹ J**\n**مثال:** سقوط از ارتفاع ۵ متر (g = ۱۰): v = √(۲gh) = √۱۰۰ = **۱۰ m/s**", "quiz": {"q": "انرژی جنبشی جرم ۲ kg با سرعت ۴ m/s چند ژول است؟", "o": ["۱۶", "۸", "۳۲"], "a": 0}}, {"id": 17, "s": "فیزیک", "lv": [4, 5], "t": "حرکت با شتاب ثابت", "b": "- v = v₀ + at\n- x = x₀ + v₀t + ½at²\n- v² − v₀² = ۲aΔx\n\n**مثال:** از حال سکون با a = ۲ m/s² به مدت ۵ ثانیه\n- v = ۰ + ۲ × ۵ = **۱۰ m/s**\n- Δx = ½ × ۲ × ۲۵ = **۲۵ m**\n\n**راه حل مسئله:** معلوم‌ها را بنویس، یکاها را یکسان کن، فرمولی را بردار که مجهول را شامل شود.", "quiz": {"q": "با a = ۴ و از سکون، سرعت بعد از ۳ ثانیه؟", "o": ["۱۲ m/s", "۷ m/s", "۶ m/s"], "a": 0}}, {"id": 18, "s": "فیزیک", "lv": [3, 4], "t": "قانون اهم و مدارهای ساده", "b": "**V = IR** (ولتاژ = جریان × مقاومت)\n\n- **متوالی (سری):** R = R₁ + R₂ و جریان در همه یکی است.\n- **موازی:** ۱/R = ۱/R₁ + ۱/R₂ و ولتاژ در همه یکی است.\n- **توان:** P = VI = I²R\n\n**مثال:** ولتاژ ۱۲ V و مقاومت ۴ Ω ← I = ۳ A و P = ۳۶ W\n**مثال:** دو مقاومت ۶ Ω موازی ← R = **۳ Ω**", "quiz": {"q": "جریان در مقاومت ۵ اهم با ولتاژ ۱۰ ولت", "o": ["۲ A", "۵۰ A", "۰٫۵ A"], "a": 0}}, {"id": 19, "s": "شیمی", "lv": [2, 3], "t": "اتم و جدول تناوبی", "b": "- **پروتون (+)** و **نوترون (بدون بار)** در هسته‌اند، **الکترون (−)** دور هسته.\n- **عدد اتمی (Z)** = تعداد پروتون‌ها\n- **عدد جرمی (A)** = پروتون + نوترون\n- **ایزوتوپ‌ها:** اتم‌های هم‌عنصر با تعداد نوترون متفاوت\n\n**مثال:** کربن‑۱۲ دارای ۶ پروتون و ۶ نوترون است؛ کربن‑۱۴ دارای ۶ پروتون و ۸ نوترون.\n\n**جدول تناوبی:** عنصرها بر حسب عدد اتمی مرتب‌اند؛ ستون‌ها «گروه» و ردیف‌ها «دوره» نام دارند.", "quiz": {"q": "عدد اتمی نشان‌دهنده‌ی تعداد چیست؟", "o": ["پروتون", "نوترون", "مجموع پروتون و نوترون"], "a": 0}}, {"id": 20, "s": "شیمی", "lv": [3, 4], "t": "موازنه‌ی معادله‌ی شیمیایی", "b": "تعداد هر نوع اتم در دو طرف واکنش باید برابر باشد. فقط **ضریب‌ها** را عوض کن، نه زیروندها را.\n\n**گام‌ها:** اتم‌های فلز، بعد نافلز، آخر هیدروژن و اکسیژن را موازنه کن.\n\n**مثال:** H₂ + O₂ → H₂O\n- ضریب ۲ برای آب: H₂ + O₂ → ۲H₂O\n- ضریب ۲ برای هیدروژن: **۲H₂ + O₂ → ۲H₂O**\n\n**مثال:** **۴Fe + ۳O₂ → ۲Fe₂O₃**", "quiz": {"q": "ضریب O₂ در «۴Fe + ؟O₂ → ۲Fe₂O₃» چند است؟", "o": ["۳", "۲", "۴"], "a": 0}}, {"id": 21, "s": "شیمی", "lv": [4, 5], "t": "مول و جرم مولی", "b": "- **n = m / M** (مول = جرم ÷ جرم مولی)\n- **تعداد ذرات** N = n × ۶٫۰۲۲ × ۱۰²³\n- **گاز در شرایط STP** (۰ درجه و ۱ اتمسفر): ۱ مول ≈ ۲۲٫۴ لیتر\n\n**مثال:** ۱۸ گرم آب (M = ۱۸ g/mol) برابر **۱ مول**\n**مثال:** ۴۴ گرم CO₂ (M = ۴۴) برابر ۱ مول و حدود ۲۲٫۴ لیتر در STP\n\n**نکته:** یکاها را بنویس و بازبینی کن.", "quiz": {"q": "۳۶ گرم آب (M = ۱۸) چند مول است؟", "o": ["۲", "۰٫۵", "۱۸"], "a": 0}}, {"id": 22, "s": "شیمی", "lv": [4, 5], "t": "pH و اسید و باز", "b": "**pH = −log[H⁺]**\n\n- در دمای ۲۵ درجه: pH کمتر از ۷ اسیدی، برابر ۷ خنثی و بیشتر از ۷ بازی است.\n- [H⁺] = ۱۰⁻³ ← **pH = ۳**\n- pH + pOH = ۱۴ (در ۲۵ درجه)\n\n**نکته:** هر یک واحد pH یعنی ده برابر تغییر غلظت H⁺. محلول با pH = ۳ ده برابر اسیدی‌تر از pH = ۴ است.", "quiz": {"q": "اگر [H⁺] = ۱۰⁻⁵ باشد pH کدام است؟", "o": ["۵", "۹", "−۵"], "a": 0}}, {"id": 23, "s": "زیست‌شناسی", "lv": [2, 3], "t": "سلول و اندامک‌ها", "b": "| اندامک | کار |\n|---|---|\n| هسته | نگهداری DNA و مرکز فرمان |\n| میتوکندری | تولید انرژی (ATP) |\n| ریبوزوم | پروتئین‌سازی |\n| کلروپلاست | فتوسنتز (در گیاهان) |\n| دیواره‌ی سلولی | استحکام (در گیاهان) |\n| غشای سلولی | کنترل ورود و خروج مواد |\n\n**تفاوت:** سلول پروکاریوت هسته‌ی مشخص ندارد (باکتری‌ها)؛ سلول یوکاریوت دارد.", "quiz": {"q": "انرژی سلول بیشتر در کدام اندامک تولید می‌شود؟", "o": ["میتوکندری", "ریبوزوم", "هسته"], "a": 0}}, {"id": 24, "s": "زیست‌شناسی", "lv": [2, 3, 4], "t": "فتوسنتز", "b": "گیاهان با نور، آب و دی‌اکسیدکربن، قند و اکسیژن می‌سازند.\n\n**۶CO₂ + ۶H₂O + نور → C₆H₁₂O₆ + ۶O₂**\n\n- جایگاه: **کلروپلاست** (رنگیزه‌ی کلروفیل)\n- دو بخش: واکنش‌های نوری و چرخه‌ی کالوین\n\n**تنفس سلولی** تقریباً برعکس آن است: قند و اکسیژن به انرژی، آب و CO₂ تبدیل می‌شوند.", "quiz": {"q": "گاز آزادشده در فتوسنتز کدام است؟", "o": ["اکسیژن", "دی‌اکسیدکربن", "نیتروژن"], "a": 0}}, {"id": 25, "s": "زیست‌شناسی", "lv": [3, 4, 5], "t": "DNA، ژن و پروتئین", "b": "- DNA از نوکلئوتیدهایی با بازهای **A، T، G، C** ساخته شده است.\n- جفت‌شدن: **A با T** و **G با C**\n- در RNA به‌جای T بازِ **U** وجود دارد.\n\n**جریان اطلاعات:** DNA ← (رونویسی) ← mRNA ← (ترجمه) ← پروتئین\n\nهر سه‌تایی از mRNA (کدون) یک آمینواسید را مشخص می‌کند.", "quiz": {"q": "در RNA به‌جای تیمین چه باز آلی‌ای وجود دارد؟", "o": ["اوراسیل", "آدنین", "سیتوزین"], "a": 0}}, {"id": 26, "s": "ادبیات فارسی", "lv": [2, 3, 4], "t": "آرایه‌های ادبی پرکاربرد", "b": "- **تشبیه:** مانند کردن چیزی به چیز دیگر (مشبه، مشبه‌به، ادات، وجه شبه). «او مثل شیر شجاع است.»\n- **استعاره:** تشبیه بدون ادات که فقط مشبه‌به می‌ماند. «شیر به میدان آمد» (منظور مرد شجاع).\n- **کنایه:** معنای دور از ظاهر. «دست‌به‌جیب بودن» یعنی بخیلی.\n- **جناس:** شباهت لفظی دو واژه با معنای متفاوت.\n- **تضاد:** آوردن واژه‌های متضاد. «روز و شب».\n- **اغراق:** بزرگ‌نمایی بیش از حد.\n- **تشخیص:** انسان‌انگاری. «باد با برگ‌ها حرف می‌زد.»\n\n**ترفند:** اگر ادات تشبیه (مثل، چون، همچو) نیست و مشبه‌به به‌جای مشبه آمده، احتمالاً استعاره است.", "quiz": {"q": "«او مثل شیر شجاع است» چه آرایه‌ای دارد؟", "o": ["تشبیه", "استعاره", "جناس"], "a": 0}}, {"id": 27, "s": "ادبیات فارسی", "lv": [2, 3], "t": "اجزای جمله", "b": "- **نهاد:** انجام‌دهنده‌ی کار\n- **گزاره:** بقیه‌ی جمله با فعل\n- **مفعول:** کار بر آن واقع می‌شود (نشانه‌ی «را»)\n- **متمم:** با حرف اضافه می‌آید (به، از، در...)\n- **مسند:** در جمله‌ی اسنادی، ویژگی نهاد (با فعل «است، بود، شد»)\n\n**مثال:** «علی کتاب را به مریم داد.»\nنهاد: علی، مفعول: کتاب، متمم: مریم، فعل: داد.", "quiz": {"q": "در «سارا نان را خرید» مفعول کدام است؟", "o": ["نان", "سارا", "خرید"], "a": 0}}, {"id": 28, "s": "نگارش و ویراستاری", "lv": [1, 2, 3], "t": "ساختار نوشتن انشا", "b": "1. **موضوع و هدف** را در یک جمله بنویس.\n2. **مقدمه:** معرفی موضوع و جذب خواننده (۲–۳ جمله).\n3. **بدنه:** هر پاراگراف یک ایده + مثال یا دلیل.\n4. **نتیجه:** جمع‌بندی و پیام نهایی.\n5. **بازخوانی:** غلط‌های املایی، تکرار واژه‌ها و جمله‌های بلند را اصلاح کن.\n\n**نکته:** پاراگراف‌ها را با واژه‌های ربط به هم وصل کن (اما، بنابراین، همچنین).", "quiz": {"q": "هر پاراگراف بدنه باید چه داشته باشد؟", "o": ["یک ایده‌ی اصلی", "چند موضوع نامرتبط", "فقط شعر"], "a": 0}}, {"id": 29, "s": "عربی", "lv": [3, 4], "t": "ضمایر منفصل", "b": "| فارسی | عربی |\n|---|---|\n| او (مذکر) | هو |\n| او (مؤنث) | هي |\n| تو (مذکر) | أنتَ |\n| تو (مؤنث) | أنتِ |\n| من | أنا |\n| ما | نحن |\n| آنان (مذکر) | هم |\n| آنان (مؤنث) | هنّ |\n| شما (مذکر) | أنتم |\n\n**مثال:** «هو طالبٌ» یعنی او دانش‌آموز است.", "quiz": {"q": "ضمیر «او» (مؤنث) کدام است؟", "o": ["هي", "هو", "هم"], "a": 0}}, {"id": 30, "s": "انگلیسی", "lv": [2, 3, 4], "t": "Present Simple و Present Continuous", "b": "**Present Simple:** عادت‌ها و حقایق\n- She **plays** tennis every Sunday.\n- Water **boils** at 100 °C.\n- منفی و سؤالی با do/does: He **doesn't** like tea. **Does** he like tea؟\n\n**Present Continuous:** کاری که الان در حال انجام است\n- I **am studying** now.\n- They **are** not **watching** TV.\n\n**نشانه‌ها:** always, usually, every day (ساده)؛ now, at the moment (استمراری).", "quiz": {"q": "Choose: \"She ___ to school every day.\"", "o": ["goes", "is going", "go"], "a": 0}}, {"id": 31, "s": "انگلیسی", "lv": [3, 4, 5], "t": "Past Simple و Present Perfect", "b": "**Past Simple:** کاری که در زمان مشخص گذشته تمام شده\n- I **visited** Tehran **last year**.\n\n**Present Perfect (have/has + p.p.):** ارتباط گذشته با حال یا تجربه\n- I **have visited** Tehran **three times**.\n- She **has lived** here **since** 2020.\n\n**قاعده:** اگر زمان دقیق گذشته آمده (yesterday, in 2019) از Past Simple استفاده کن.", "quiz": {"q": "Choose: \"I ___ him yesterday.\"", "o": ["saw", "have seen", "see"], "a": 0}}, {"id": 32, "s": "انگلیسی", "lv": [4, 5], "t": "جمله‌های شرطی", "b": "- **Zero:** If you heat ice, it melts. (حقیقت کلی)\n- **Type 1:** If it rains, I **will stay** home. (احتمال واقعی در آینده)\n- **Type 2:** If I **had** money, I **would buy** a car. (حالت غیرواقعی حال)\n- **Type 3:** If I **had studied**, I **would have passed**. (حسرت گذشته)\n\n**نکته:** بعد از if معمولاً will نمی‌آید.", "quiz": {"q": "If I ___ rich, I would travel the world.", "o": ["were", "am", "will be"], "a": 0}}, {"id": 33, "s": "انگلیسی", "lv": [5, 6], "t": "ساختار IELTS Writing Task 2", "b": "زمان پیشنهادی: حدود ۴۰ دقیقه و حداقل ۲۵۰ کلمه.\n\n1. **مقدمه (۲ جمله):** بازگویی سؤال با واژه‌های خودت + موضع کلی\n2. **بدنه‌ی ۱:** ایده + توضیح + مثال\n3. **بدنه‌ی ۲:** ایده‌ی دوم یا نظر مخالف + مثال\n4. **نتیجه (۲ جمله):** جمع‌بندی بدون ایده‌ی جدید\n\n**معیارها:** پاسخ به سؤال، انسجام، دامنه‌ی واژگان، دستور. به نوع سؤال (نظر، مقایسه، راه‌حل) دقت کن.", "quiz": {"q": "نتیجه‌ی مقاله باید چه باشد؟", "o": ["جمع‌بندی بدون ایده‌ی جدید", "شروع بحث تازه", "کپی مقدمه"], "a": 0}}, {"id": 34, "s": "قرآن و تجوید", "lv": [2, 3, 4, 5], "t": "احکام نون ساکن و تنوین", "b": "چهار حکم دارد:\n1. **اظهار:** پیش از حروف حلقی ( ء ه ع ح غ خ ) واضح خوانده می‌شود.\n2. **ادغام:** پیش از حروف «یرملون» (ی ر م ل و ن)\n   - با غنه: ی ن م و\n   - بدون غنه: ل ر\n3. **اقلاب:** پیش از حرف «ب»؛ نون به میم تبدیل می‌شود و با غنه خوانده می‌شود.\n4. **اخفاء:** پیش از ۱۵ حرف باقی‌مانده (ت ث ج د ذ ز س ش ص ض ط ظ ف ق ک)\n\n**استثنا:** اگر نون ساکن و حرف ادغام در یک کلمه باشند (مثل «دنیا») ادغام نمی‌شود.\n\n**توصیه:** برای تمرین دقیق، قرائت یک قاری معتبر را بشنو و تکرار کن و با استاد تمرین کن.", "quiz": {"q": "اقلاب پیش از کدام حرف است؟", "o": ["ب", "م", "ر"], "a": 0}}, {"id": 35, "s": "قرآن و تجوید", "lv": [3, 4, 5], "t": "مدّها", "b": "- **مد طبیعی (اصلی):** ۲ حرکت (حدود دو برابر زمان حرف بدون مد)\n- **مد متصل (واجب):** بعد از حرف مد، همزه در **همان کلمه** بیاید؛ ۴ یا ۵ حرکت\n- **مد منفصل (جایز):** حرف مد آخر کلمه و همزه ابتدای **کلمه‌ی بعد**؛ ۴ یا ۵ حرکت\n- **مد لازم:** بعد از حرف مد، حرف ساکن اصلی در همان کلمه؛ ۶ حرکت\n\n**حروف مد:** الف (بعد از فتحه)، واو ساکن (بعد از ضمه)، یاء ساکن (بعد از کسره).\n\n**تمرین:** ابتدا هر مد را روی کلمه‌های کوتاه تمرین کن، بعد روی آیات. شیوه‌ی دقیق‌تر را از استاد قرائت بگیر.", "quiz": {"q": "مد لازم چند حرکت کشیده می‌شود؟", "o": ["۶", "۲", "۳"], "a": 0}}, {"id": 36, "s": "قرآن و تجوید", "lv": [1, 2, 3, 4, 5, 6], "t": "روش حفظ قرآن", "b": "1. **قسمت‌های کوچک:** هر روز ۳ تا ۵ سطر (برای مبتدی کمتر).\n2. **گوش‌دادن:** چند بار قرائت یک قاری معتبر را بشنو.\n3. **تکرار با صدای بلند:** هر قسمت ۱۰ تا ۲۰ بار، با دقت به تلفظ.\n4. **فهم معنا:** ترجمه را بخوان؛ فهم معنا حفظ را تثبیت می‌کند.\n5. **مرور فاصله‌دار:** فردا، سه روز بعد، یک هفته بعد، یک ماه بعد.\n6. **ثبات:** ساعت ثابت در روز (مثلاً بعد از نماز صبح).\n\n**هشدار:** اشتباه‌های تلفظی را زود اصلاح کن؛ با استاد تمرین کنید.", "quiz": {"q": "کدام کار حفظ را تثبیت می‌کند؟", "o": ["مرور فاصله‌دار", "یک بار خواندن", "حفظ حجم زیاد در یک شب"], "a": 0}}, {"id": 37, "s": "تاریخ", "lv": [2, 3, 4], "t": "منابع تاریخی", "b": "- **منبع دست اول (اولیه):** سند یا شاهد همان زمان (نامه، کتیبه، سکه، خاطرات).\n- **منبع دست دوم (ثانویه):** تحلیل بعدی تاریخ‌نگاران بر پایه‌ی منابع اولیه.\n\n**ارزیابی منبع:** چه کسی نوشته؟ کِی؟ برای چه هدفی؟ چقدر به رویداد نزدیک بوده؟ آیا با منابع دیگر هم‌خوان است؟\n\n**نکته:** هیچ منبعی کاملاً بی‌طرف نیست؛ چند منبع را با هم مقایسه کن.", "quiz": {"q": "سکه‌ی یک دوره جزو کدام منبع است؟", "o": ["دست اول", "دست دوم", "افسانه"], "a": 0}}, {"id": 38, "s": "جغرافیا", "lv": [2, 3], "t": "طول و عرض جغرافیایی", "b": "- **عرض جغرافیایی:** فاصله‌ی زاویه‌ای از استوا (۰ تا ۹۰ درجه، شمالی یا جنوبی)\n- **طول جغرافیایی:** فاصله‌ی زاویه‌ای از نصف‌النهار مبدأ (گرینویچ) (۰ تا ۱۸۰ درجه، شرقی یا غربی)\n\n**مثال:** ایران تقریباً بین ۲۵ تا ۴۰ درجه‌ی شمالی و ۴۴ تا ۶۴ درجه‌ی شرقی قرار دارد.\n\n**کاربرد:** با این دو عدد، هر نقطه‌ی زمین به‌طور یکتا مشخص می‌شود.", "quiz": {"q": "استوا در چه عرضی است؟", "o": ["۰ درجه", "۹۰ درجه", "۴۵ درجه"], "a": 0}}, {"id": 39, "s": "برنامه‌نویسی", "lv": [3, 4, 5], "t": "پایتون: متغیر، شرط و حلقه", "b": "```\nage = 17\nif age >= 18:\n    print(\"بزرگسال\")\nelse:\n    print(\"نوجوان\")\n\ntotal = 0\nfor i in range(1, 6):   # ۱ تا ۵\n    total += i\nprint(total)            # ۱۵\n```\n- **متغیر:** نامی برای نگهداری مقدار\n- **if/else:** تصمیم‌گیری\n- **for:** تکرار با شمارنده\n- **while:** تکرار تا زمانی که شرط برقرار است\n\n**نکته:** تورفتگی (indent) در پایتون معنا دارد.", "quiz": {"q": "range(1, 6) کدام اعداد را می‌دهد؟", "o": ["۱ تا ۵", "۱ تا ۶", "۰ تا ۵"], "a": 0}}, {"id": 40, "s": "برنامه‌نویسی", "lv": [3, 4, 5], "t": "پایتون: تابع و لیست", "b": "```\ndef average(nums):\n    return sum(nums) / len(nums)\n\nscores = [14, 18, 20, 16]\nprint(average(scores))   # 17.0\n\nscores.append(15)\nbest = max(scores)\nsquares = [x * x for x in range(5)]\n```\n- **تابع:** کد قابل استفاده‌ی مجدد با ورودی و خروجی\n- **لیست:** مجموعه‌ی مرتب و تغییرپذیر\n- **فهرست‌سازی (comprehension):** ساخت لیست کوتاه و خوانا\n\n**عادت خوب:** نام‌های معنادار برای متغیرها و تابع‌ها.", "quiz": {"q": "کدام دستور یک عضو به لیست اضافه می‌کند؟", "o": ["append", "add_all", "push_back"], "a": 0}}, {"id": 41, "s": "برنامه‌نویسی", "lv": [5, 6], "t": "جست‌وجوی دودویی", "b": "در **آرایه‌ی مرتب** هر بار وسط را بررسی کن و نیمی از آرایه را حذف کن. زمان: O(log n).\n```\ndef binary_search(a, target):\n    lo, hi = 0, len(a) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if a[mid] == target:\n            return mid\n        if a[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n```\n**شرط لازم:** آرایه مرتب باشد. جست‌وجوی خطی O(n) است.", "quiz": {"q": "پیچیدگی زمانی جست‌وجوی دودویی", "o": ["O(log n)", "O(n)", "O(n²)"], "a": 0}}, {"id": 42, "s": "شبکه و امنیت", "lv": [5, 6], "t": "مدل هفت‌لایه‌ی OSI", "b": "۱. فیزیکی ۲. پیوند داده ۳. شبکه ۴. انتقال ۵. نشست ۶. ارائه ۷. کاربرد\n\n- **شبکه:** آدرس‌دهی و مسیریابی (IP)\n- **انتقال:** TCP (قابل‌اعتماد) و UDP (سریع‌تر)\n- **کاربرد:** HTTP، DNS، SMTP\n\n**امنیت پایه:** رمز قوی و یکتا، تأیید دومرحله‌ای، به‌روزرسانی نرم‌افزار، و باز نکردن لینک‌های مشکوک.", "quiz": {"q": "مسیریابی و آدرس IP به کدام لایه مربوط است؟", "o": ["شبکه", "فیزیکی", "ارائه"], "a": 0}}, {"id": 43, "s": "روش مطالعه و یادگیری", "lv": [1, 2, 3, 4, 5, 6], "t": "پومودورو و مرور فاصله‌دار", "b": "- **پومودورو:** ۲۵ دقیقه تمرکز کامل، ۵ دقیقه استراحت؛ بعد از چهار دور استراحت بلندتر.\n- **یادآوری فعال:** کتاب را ببند و آنچه یادت مانده را بنویس یا بگو.\n- **مرور فاصله‌دار:** مرور بعد از ۱ روز، ۳ روز، ۷ روز و ۳۰ روز.\n- **تمرین ترکیبی:** مسئله‌های مبحث‌های مختلف را با هم حل کن.\n\n**نکته:** خوابِ کافی و حرکت، به تثبیت یادگیری کمک می‌کند.", "quiz": {"q": "یادآوری فعال یعنی", "o": ["تلاش برای به‌خاطر آوردن بدون نگاه", "فقط خواندن دوباره", "رنگی کردن متن"], "a": 0}}, {"id": 44, "s": "روش مطالعه و یادگیری", "lv": [1, 2, 3, 4, 5, 6], "t": "تکنیک فاینمن", "b": "۱. موضوع را انتخاب کن.\n۲. آن را به زبان ساده طوری توضیح بده که یک کودک بفهمد.\n۳. جاهایی که گیر کردی را پیدا کن و دوباره بخوان.\n۴. توضیحت را ساده‌تر و با مثال بازنویسی کن.\n\n**چرا اثر دارد:** توضیح‌دادن، حفره‌های فهم را نشان می‌دهد.", "quiz": {"q": "گام دوم فاینمن چیست؟", "o": ["توضیح ساده", "حفظ کردن", "فقط خواندن"], "a": 0}}, {"id": 45, "s": "مهارت‌های زندگی", "lv": [3, 4, 5, 6], "t": "مدیریت زمان با ماتریس آیزنهاور", "b": "| | فوری | غیرفوری |\n|---|---|---|\n| **مهم** | انجام بده | برنامه‌ریزی کن |\n| **غیرمهم** | واگذار کن | حذف کن |\n\n- بیشترین ارزش در بخش «مهم و غیرفوری» (درس منظم، ورزش، یادگیری مهارت) است.\n- هر شب فهرست ۳ کار مهم فردا را بنویس.\n- کارهای بزرگ را به قدم‌های کوچک تقسیم کن.", "quiz": {"q": "کار «مهم و غیرفوری» را چه کنیم؟", "o": ["برنامه‌ریزی کنیم", "حذف کنیم", "رها کنیم"], "a": 0}}, {"id": 46, "s": "نگارش مقاله و پایان‌نامه", "lv": [5, 6], "t": "ساختار IMRaD", "b": "- **Introduction:** مسئله، شکاف پژوهشی، هدف و سؤال\n- **Methods:** روش، نمونه، ابزار، تحلیل (طوری که دیگری بتواند تکرار کند)\n- **Results:** یافته‌ها با جدول و نمودار، بدون تفسیر زیاد\n- **and Discussion:** تفسیر، مقایسه با پیشینه، محدودیت‌ها، پیشنهاد\n\n**قواعد صداقت:** هیچ منبع، آمار یا یافته‌ی ساختگی ننویس. هر ادعا را با منبع واقعی ثابت کن و استفاده از ابزار هوش مصنوعی را طبق قوانین مجله یا دانشگاه اعلام کن.", "quiz": {"q": "بخش M در IMRaD یعنی", "o": ["روش پژوهش", "نتیجه", "چکیده"], "a": 0}}, {"id": 47, "s": "نگارش مقاله و پایان‌نامه", "lv": [5, 6], "t": "سؤال و فرضیه‌ی پژوهش", "b": "- **شکاف پژوهشی:** چیزی که در پیشینه بررسی نشده یا نتیجه‌ی متناقض دارد.\n- **سؤال پژوهش:** روشن، قابل بررسی و محدود. «چه رابطه‌ای میان X و Y وجود دارد؟»\n- **فرضیه:** پاسخ آزمون‌پذیر. «افزایش X با افزایش Y همراه است.»\n\n**آزمون خوب بودن سؤال:** آیا می‌توان با داده به آن پاسخ داد؟ آیا زمان و منابع کافی داری؟ آیا برای رشته‌ات اهمیت دارد؟", "quiz": {"q": "فرضیه باید چگونه باشد؟", "o": ["آزمون‌پذیر", "مبهم", "غیرقابل سنجش"], "a": 0}}, {"id": 48, "s": "اقتصاد", "lv": [3, 4, 5, 6], "t": "عرضه و تقاضا", "b": "- **تقاضا:** وقتی قیمت بالا می‌رود، مقدار تقاضا معمولاً کم می‌شود.\n- **عرضه:** وقتی قیمت بالا می‌رود، مقدار عرضه معمولاً زیاد می‌شود.\n- **تعادل:** نقطه‌ای که عرضه و تقاضا برابرند.\n- **کمبود:** تقاضا بیشتر از عرضه (قیمت بالا می‌رود).\n- **مازاد:** عرضه بیشتر از تقاضا (قیمت پایین می‌آید).\n\n**توجه:** «سایر شرایط ثابت» فرض می‌شود.", "quiz": {"q": "اگر قیمت بالا برود، مقدار تقاضا معمولاً", "o": ["کم می‌شود", "زیاد می‌شود", "ثابت می‌ماند"], "a": 0}}, {"id": 49, "s": "اقتصاد", "lv": [3, 4, 5], "t": "بهره‌ی ساده و مرکب", "b": "- **ساده:** A = P(1 + rn)\n- **مرکب:** A = P(1 + r)ⁿ\n\n**مثال:** ۱۰۰ واحد با ۱۰٪ سالانه به مدت ۲ سال\n- ساده: ۱۰۰ × (۱ + ۰٫۲) = **۱۲۰**\n- مرکب: ۱۰۰ × ۱٫۱² = **۱۲۱**\n\n**نتیجه:** با گذشت زمان، تفاوت مرکب با ساده بیشتر می‌شود. اطلاعات آموزشی است و توصیه‌ی مالی نیست.", "quiz": {"q": "۱۰۰ با ۱۰٪ مرکب پس از ۲ سال چند می‌شود؟", "o": ["۱۲۱", "۱۲۰", "۱۱۰"], "a": 0}}, {"id": 50, "s": "روان‌شناسی", "lv": [4, 5, 6], "t": "شرطی‌سازی کلاسیک و عامل", "b": "- **کلاسیک (پاولف):** محرک خنثی با محرک طبیعی همراه می‌شود تا پاسخ ایجاد کند (زنگ ← بزاق).\n- **عامل (اسکینر):** رفتار با پیامد تقویت یا تنبیه می‌شود.\n  - تقویت مثبت: افزودن چیز خوشایند\n  - تقویت منفی: برداشتن چیز ناخوشایند\n  - تنبیه: کاهش رفتار\n\n**کاربرد:** در آموزش، تقویت فوری و مشخص اثر بیشتری دارد.", "quiz": {"q": "پاولف به کدام نوع شرطی‌سازی مربوط است؟", "o": ["کلاسیک", "عامل", "هیچ‌کدام"], "a": 0}}, {"id": 51, "s": "تغذیه", "lv": [3, 4, 5], "t": "درشت‌مغذی‌ها و انرژی", "b": "- **کربوهیدرات:** حدود ۴ کیلوکالری در هر گرم\n- **پروتئین:** حدود ۴ کیلوکالری در هر گرم\n- **چربی:** حدود ۹ کیلوکالری در هر گرم\n- **آب، فیبر، ویتامین‌ها و املاح** هم لازم‌اند.\n\n**مثال:** ۱۰ گرم چربی حدود ۹۰ کیلوکالری انرژی دارد.\n\n*این اطلاعات آموزشی است و جایگزین مشاوره‌ی پزشک یا متخصص تغذیه نیست.*", "quiz": {"q": "هر گرم چربی تقریباً چند کیلوکالری دارد؟", "o": ["۹", "۴", "۲"], "a": 0}}, {"id": 52, "s": "موسیقی", "lv": [2, 3, 4], "t": "گام ماژور", "b": "الگوی فاصله‌ها (تن و نیم‌تن): **تن، تن، نیم‌تن، تن، تن، تن، نیم‌تن**\n\nگام دو ماژور: دو ـ ر ـ می ـ فا ـ سل ـ لا ـ سی ـ دو\n(بدون دیز و بمل، فقط نت‌های سفید پیانو)\n\n**نیم‌تن‌ها** بین می و فا و بین سی و دو هستند.", "quiz": {"q": "بین کدام نت‌ها نیم‌تن است؟", "o": ["می و فا", "دو و ر", "سل و لا"], "a": 0}}, {"id": 53, "s": "علوم قرآنی و تفسیر", "lv": [4, 5, 6], "t": "تفاوت متن، ترجمه و تفسیر", "b": "- **متن قرآن:** آیات به زبان عربی\n- **ترجمه:** برگرداندن معنا به زبان دیگر؛ هر مترجم انتخاب‌های خودش را دارد.\n- **تفسیر:** شرح و توضیح معنا و پیام آیات بر پایه‌ی روش و منابع مفسر\n\n**روش درست مطالعه:** هنگام نقل، نام ترجمه یا تفسیر را بنویس و چند منبع را با هم مقایسه کن. برای متن دقیق آیه، به مصحف معتبر مراجعه کن.", "quiz": {"q": "ترجمه و تفسیر یکسان‌اند؟", "o": ["خیر", "بله", "همیشه"], "a": 0}}, {"id": 54, "s": "فلسفه و منطق", "lv": [3, 4, 5], "t": "قیاس و مغالطه‌های رایج", "b": "**قیاس** استدلالی است که از مقدمه‌ها به نتیجه می‌رسد.\n- همه‌ی انسان‌ها فانی‌اند. سقراط انسان است. پس سقراط فانی است.\n- قیاس وقتی معتبر است که نتیجه از مقدمه‌ها لازم بیاید، و وقتی «درست» است که مقدمه‌هایش هم درست باشند.\n\n**مغالطه‌های رایج**\n- **حمله به شخص:** به‌جای نقد ادعا، گوینده را بد جلوه می‌دهند.\n- **مغالطه‌ی پهلوان‌پنبه:** ادعای حریف را تحریف می‌کنند تا رد کردنش آسان شود.\n- **شیب لغزنده:** بدون دلیل می‌گویند اگر این رخ دهد، فاجعه‌های زنجیره‌ای می‌آید.\n- **توسل به جمعیت:** «همه این کار را می‌کنند، پس درست است.»\n\n**تمرین:** در بحث‌های روزمره دنبال این الگوها بگرد.", "quiz": {"q": "حمله به شخص به جای نقد ادعا، کدام مغالطه است؟", "o": ["حمله به شخص", "شیب لغزنده", "توسل به جمعیت"], "a": 0}}, {"id": 55, "s": "هوش مصنوعی و داده", "lv": [4, 5, 6], "t": "یادگیری ماشین: آموزش، آزمون و بیش‌برازش", "b": "- **داده‌ی آموزش:** مدل با آن یاد می‌گیرد.\n- **داده‌ی آزمون:** داده‌ای که مدل ندیده؛ برای سنجش واقعی.\n- **بیش‌برازش (Overfitting):** مدل داده‌ی آموزش را «حفظ» می‌کند و روی داده‌ی تازه ضعیف عمل می‌کند.\n- **کم‌برازش (Underfitting):** مدل آن‌قدر ساده است که الگو را نمی‌گیرد.\n\n**راه‌های مقابله با بیش‌برازش:** داده‌ی بیشتر، مدل ساده‌تر، تنظیم‌گر (regularization)، اعتبارسنجی متقابل.\n\n**قاعده‌ی طلایی:** هرگز مدل را با همان داده‌ای که آموزشش داده‌ای ارزیابی نکن.", "quiz": {"q": "بیش‌برازش یعنی", "o": ["حفظ‌کردن داده‌ی آموزش و ضعف روی داده‌ی تازه", "ساده بودن بیش از حد مدل", "سریع بودن آموزش"], "a": 0}}, {"id": 56, "s": "الکترونیک و برق", "lv": [3, 4, 5], "t": "انتخاب مقاومت برای LED", "b": "**فرمول:** R = (V منبع − V LED) ÷ I\n\n**مثال:** منبع ۵ ولت، افت ولتاژ LED حدود ۲ ولت، جریان دلخواه ۲۰ میلی‌آمپر (۰٫۰۲ آمپر)\n- R = (۵ − ۲) ÷ ۰٫۰۲ = **۱۵۰ اهم**\n\n**نکته‌ها**\n- بدون مقاومت، LED ممکن است بسوزد.\n- مقدار استاندارد نزدیک‌تر (مثلاً ۱۸۰ اهم) انتخاب کن تا جریان کمی کمتر شود.\n- توان مقاومت: P = I²R = ۰٫۰۰۰۴ × ۱۵۰ = ۰٫۰۶ وات (یک چهارم وات کافی است).", "quiz": {"q": "منبع ۹ ولت، LED با افت ۲ ولت و جریان ۲۰ میلی‌آمپر؛ مقاومت لازم؟", "o": ["۳۵۰ اهم", "۴۵۰ اهم", "۱۵۰ اهم"], "a": 0}}, {"id": 57, "s": "زمین‌شناسی و نجوم", "lv": [2, 3], "t": "منظومه‌ی شمسی", "b": "خورشید یک ستاره است و هشت سیاره به دور آن می‌چرخند.\n\n**به ترتیب فاصله از خورشید:** عطارد، زهره، زمین، مریخ، مشتری، زحل، اورانوس، نپتون\n\n- **سیاره‌های سنگی (درونی):** عطارد، زهره، زمین، مریخ\n- **غول‌های گازی:** مشتری و زحل\n- **غول‌های یخی:** اورانوس و نپتون\n- بزرگ‌ترین سیاره: **مشتری**\n\n**نکته:** یک سال زمین حدود ۳۶۵ روز طول می‌کشد که زمان یک دور گردش زمین دور خورشید است.", "quiz": {"q": "بزرگ‌ترین سیاره‌ی منظومه‌ی شمسی کدام است؟", "o": ["مشتری", "زحل", "زمین"], "a": 0}}, {"id": 58, "s": "علوم تربیتی", "lv": [4, 5, 6], "t": "مراحل رشد شناختی پیاژه", "b": "۱. **حسی‌حرکتی (۰ تا ۲ سال):** یادگیری با حس و حرکت؛ شکل‌گیری «پایایی شیء».\n۲. **پیش‌عملیاتی (۲ تا ۷ سال):** زبان و بازی نمادین؛ خودمحوری.\n۳. **عملیات عینی (۷ تا ۱۱ سال):** تفکر منطقی درباره‌ی چیزهای ملموس؛ حفظ مقدار.\n۴. **عملیات انتزاعی (۱۱ سال به بعد):** تفکر فرضی‌قیاسی و انتزاعی.\n\n**کاربرد در تدریس:** برای کودکان کوچک‌تر از وسیله‌ی ملموس و مثال عینی استفاده کن و به‌تدریج به انتزاع برو.", "quiz": {"q": "مرحله‌ی «عملیات عینی» تقریباً در چه سنی است؟", "o": ["۷ تا ۱۱ سال", "۰ تا ۲ سال", "۱۲ سال به بالا"], "a": 0}}, {"id": 59, "s": "مدیریت و کسب‌وکار", "lv": [4, 5, 6], "t": "تحلیل SWOT", "b": "چهار بخش دارد:\n| | مفید | مضر |\n|---|---|---|\n| **درونی** | نقاط قوت (S) | نقاط ضعف (W) |\n| **بیرونی** | فرصت‌ها (O) | تهدیدها (T) |\n\n**مثال برای یک کافه‌ی کوچک:** قوت: قهوه‌ی ممتاز. ضعف: سرمایه‌ی کم. فرصت: ساخت دانشگاه در نزدیکی. تهدید: افزایش اجاره.\n\n**گام بعد:** از ترکیب بخش‌ها راهبرد بساز (مثلاً قوت را برای استفاده از فرصت به کار ببر).", "quiz": {"q": "فرصت‌ها و تهدیدها جزو کدام دسته‌اند؟", "o": ["عوامل بیرونی", "عوامل درونی", "هیچ‌کدام"], "a": 0}}, {"id": 60, "s": "ارائه و سخنرانی", "lv": [3, 4, 5, 6], "t": "ساختار یک ارائه‌ی اثرگذار", "b": "1. **شروع قوی (۳۰ ثانیه):** سؤال، آمار شگفت‌انگیز یا یک داستان کوتاه.\n2. **پیام اصلی:** کل ارائه را در یک جمله خلاصه کن.\n3. **سه محور اصلی:** حافظه‌ی شنونده بیش از چند نکته را نگه نمی‌دارد.\n4. **اسلاید ساده:** هر اسلاید یک ایده، متن کم، تصویر یا نمودار روشن.\n5. **پایان با اقدام:** جمع‌بندی و یک قدم مشخص برای مخاطب.\n\n**تمرین:** ارائه را با زمان‌سنج و با صدای بلند دو بار تمرین کن.", "quiz": {"q": "هر اسلاید بهتر است چه چیزی داشته باشد؟", "o": ["یک ایده‌ی اصلی", "متن طولانی", "چند موضوع مختلف"], "a": 0}}, {"id": 61, "s": "رزومه و مصاحبه‌ی شغلی", "lv": [4, 5, 6], "t": "روش STAR برای پاسخ مصاحبه", "b": "برای سؤال‌هایی مثل «یک چالش را تعریف کن» از چهار گام استفاده کن:\n- **S (Situation) موقعیت:** چه شرایطی بود؟\n- **T (Task) وظیفه:** مسئولیت تو چه بود؟\n- **A (Action) اقدام:** دقیقاً چه کردی؟\n- **R (Result) نتیجه:** چه شد؟ با عدد و اثر مشخص.\n\n**نکته‌ها:** درباره‌ی «من» حرف بزن نه فقط «ما»، کوتاه (۱ تا ۲ دقیقه) و صادقانه باش، و هیچ سابقه‌ی ساختگی نگو.", "quiz": {"q": "حرف R در STAR یعنی", "o": ["نتیجه", "ریسک", "رزومه"], "a": 0}}, {"id": 62, "s": "جامعه‌شناسی", "lv": [4, 5], "t": "جامعه‌پذیری و نهادهای اجتماعی", "b": "- **جامعه‌پذیری:** فرایند یادگیری هنجارها، ارزش‌ها و نقش‌های جامعه.\n- **عامل‌های اصلی:** خانواده، مدرسه، همسالان، رسانه.\n- **نهادهای اجتماعی:** الگوهای پایدار برای نیازهای اصلی جامعه: خانواده، آموزش‌وپرورش، دین، اقتصاد، سیاست.\n- **هنجار:** قاعده‌ی رفتار. **ارزش:** آنچه خوب و مطلوب می‌دانیم.\n\n**مثال:** مدرسه علاوه بر درس، نظم و همکاری را هم به کودک یاد می‌دهد.", "quiz": {"q": "مدرسه و خانواده از کدام دسته‌اند؟", "o": ["عامل‌های جامعه‌پذیری", "ابزار آشپزی", "قوانین ورزشی"], "a": 0}}, {"id": 63, "s": "حقوق", "lv": [4, 5, 6], "t": "حقوق عمومی و خصوصی", "b": "- **حقوق خصوصی:** رابطه‌ی افراد با یکدیگر (مثلاً قرارداد، مالکیت، ارث، خانواده).\n- **حقوق عمومی:** رابطه‌ی دولت و شهروندان و ساختار حکومت (مثلاً قانون اساسی، حقوق اداری).\n- **منابع حقوق:** قانون، عرف، رویه‌ی قضایی، دکترین (نظر حقوق‌دانان).\n\n*این درس آموزشی است و مشاوره‌ی حقوقی نیست؛ برای پرونده‌ی واقعی با وکیل یا مشاور حقوقی مشورت کن.*", "quiz": {"q": "قرارداد میان دو فرد بیشتر به کدام حوزه مربوط است؟", "o": ["حقوق خصوصی", "حقوق عمومی", "هیچ‌کدام"], "a": 0}}, {"id": 64, "s": "نگارش مقاله و پایان‌نامه", "lv": [5, 6], "t": "انواع متغیرها", "b": "- **مستقل:** متغیری که تأثیرش را بررسی می‌کنی.\n- **وابسته:** متغیری که اثر می‌پذیرد و اندازه می‌گیری.\n- **کنترل:** عوامل ثابت‌نگه‌داشته تا اثر دیگری دخالت نکند.\n- **مداخله‌گر و تعدیل‌گر:** مداخله‌گر مسیر اثر را توضیح می‌دهد؛ تعدیل‌گر شدت یا جهت رابطه را تغییر می‌دهد.\n\n**مثال:** اثر ساعت مطالعه (مستقل) بر نمره‌ی امتحان (وابسته)، با ثابت نگه داشتن سطح هوش و کلاس درس (کنترل).", "quiz": {"q": "در «اثر ساعت مطالعه بر نمره»، نمره چه متغیری است؟", "o": ["وابسته", "مستقل", "کنترل"], "a": 0}}, {"id": 65, "s": "ادبیات فارسی", "lv": [0, 1], "t": "الفبای فارسی و ساختن کلمه", "b": "الفبای فارسی **۳۲ حرف** دارد. حرف‌ها کنار هم می‌نشینند و کلمه می‌سازند.\n- «ب» + «ا» + «ب» ← **باب**\n- «س» + «ی» + «ب» ← **سیب**\n\n**صدادارها:** «ا»، «و» و «ی» می‌توانند صدای بلند بسازند (مثل: نان، دور، شیر).\n\n**بازی:** هر روز یک حرف انتخاب کن و سه کلمه پیدا کن که با آن شروع شود.", "quiz": {"q": "الفبای فارسی چند حرف دارد؟", "o": ["۳۲", "۲۸", "۳۶"], "a": 0}}, {"id": 66, "s": "ریاضی", "lv": [0, 1], "t": "شکل‌های هندسی", "b": "- **دایره:** گرد است و ضلع ندارد (مثل چرخ و سکه).\n- **مثلث:** ۳ ضلع و ۳ گوشه دارد.\n- **مربع:** ۴ ضلع برابر دارد.\n- **مستطیل:** ۴ ضلع دارد؛ ضلع‌های روبه‌رو برابرند.\n\n**بازی:** دور و برت بگرد؛ پنجره چه شکلی است؟ بشقاب چطور؟", "quiz": {"q": "مثلث چند ضلع دارد؟", "o": ["۳", "۴", "۵"], "a": 0}}, {"id": 67, "s": "ریاضی", "lv": [0, 1], "t": "خواندن ساعت", "b": "- ساعت کوچک (عقربه‌ی کوتاه) **ساعت** را نشان می‌دهد.\n- عقربه‌ی بلند **دقیقه** را نشان می‌دهد.\n- هر ساعت ۶۰ دقیقه است و هر شبانه‌روز ۲۴ ساعت.\n- وقتی عقربه‌ی بلند روی ۱۲ است، ساعت «دقیقاً» است؛ مثلاً ساعت ۳ دقیقاً.\n- وقتی روی ۶ است، یعنی «و نیم»؛ مثلاً ۳ و نیم.", "quiz": {"q": "عقربه‌ی بلند ساعت چه چیزی را نشان می‌دهد؟", "o": ["دقیقه", "ساعت", "روز"], "a": 0}}, {"id": 68, "s": "ریاضی", "lv": [0, 1], "t": "پول و خرید", "b": "- ۱ تومان = ۱۰ ریال.\n- **باقی‌مانده = پولی که داده‌ای − قیمت کالا**\n\n**مثال:** با ۵۰۰۰ تومان یک دفتر ۳۲۰۰ تومانی می‌خری.\n۵۰۰۰ − ۳۲۰۰ = **۱۸۰۰ تومان** باقی می‌ماند.\n\n**نکته:** قبل از خرید فکر کن؛ کدام لازم است و کدام فقط دلم می‌خواهد؟", "quiz": {"q": "با ۵۰۰۰ تومان کالای ۳۲۰۰ تومانی می‌خری؛ چقدر باقی می‌ماند؟", "o": ["۱۸۰۰ تومان", "۲۸۰۰ تومان", "۲۲۰۰ تومان"], "a": 0}}, {"id": 69, "s": "زیست‌شناسی", "lv": [0, 1], "t": "حواس پنجگانه", "b": "هر حس یک عضو دارد:\n- **بینایی:** چشم 👀\n- **شنوایی:** گوش 👂\n- **بویایی:** بینی 👃\n- **چشایی:** زبان 👅\n- **لامسه:** پوست ✋\n\nمغز پیام همه‌ی حس‌ها را می‌گیرد و می‌فهمد چه خبر است.", "quiz": {"q": "کدام عضو مزه‌ی غذا را حس می‌کند؟", "o": ["زبان", "گوش", "بینی"], "a": 0}}, {"id": 70, "s": "زمین‌شناسی و نجوم", "lv": [0, 1], "t": "چرخه‌ی آب", "b": "آب همیشه در گردش است:\n1. **تبخیر:** گرمای خورشید آب دریا و رودخانه را به بخار تبدیل می‌کند.\n2. **چگالش:** بخار در بالا سرد می‌شود و ابر می‌سازد.\n3. **بارش:** از ابر باران، برف یا تگرگ می‌بارد.\n4. آب دوباره به رودخانه و دریا می‌رسد.", "quiz": {"q": "وقتی بخار آب بالا می‌رود، سرد می‌شود و ابر می‌سازد، به آن چه می‌گویند؟", "o": ["چگالش", "تبخیر", "بارش"], "a": 0}}, {"id": 71, "s": "زمین‌شناسی و نجوم", "lv": [0, 1], "t": "چرا فصل‌ها عوض می‌شوند؟", "b": "زمین کمی **کج** است (مثل فرفره‌ای که خم شده) و دور خورشید می‌چرخد.\n- وقتی نیم‌کره‌ی ما رو به خورشید کج است، نور مستقیم‌تر می‌تابد؛ **تابستان**.\n- وقتی از خورشید رو برگردانده، نور مایل‌تر است؛ **زمستان**.\n\nفصل‌ها نتیجه‌ی کج بودن محور زمین هستند، نه نزدیک یا دور شدن زیاد از خورشید.", "quiz": {"q": "علت اصلی ایجاد فصل‌ها چیست؟", "o": ["کج بودن محور زمین", "دور و نزدیک شدن زیاد زمین به خورشید", "بزرگ و کوچک شدن خورشید"], "a": 0}}, {"id": 72, "s": "زیست‌شناسی", "lv": [0, 1], "t": "گروه‌بندی جانوران", "b": "- **پستانداران:** بچه‌ی زنده می‌زایند و به آن‌ها شیر می‌دهند (گربه، گاو، نهنگ).\n- **پرندگان:** پر و بال و منقار دارند (گنجشک، عقاب).\n- **ماهی‌ها:** در آب زندگی می‌کنند و با آبشش نفس می‌کشند.\n- **خزندگان:** پوست پولک‌دار دارند (مار، مارمولک).\n- **دوزیستان:** هم در آب و هم روی خشکی (قورباغه).", "quiz": {"q": "نهنگ جزو کدام گروه است؟", "o": ["پستانداران", "ماهی‌ها", "خزندگان"], "a": 0}}, {"id": 73, "s": "زیست‌شناسی", "lv": [0, 1], "t": "گیاهان و بخش‌هایشان", "b": "- **ریشه:** آب و مواد را از خاک می‌گیرد و گیاه را نگه می‌دارد.\n- **ساقه:** آب را به بالا می‌رساند و گیاه را سرپا نگه می‌دارد.\n- **برگ:** با نور خورشید غذا می‌سازد.\n- **گل:** میوه و دانه می‌سازد.", "quiz": {"q": "کار اصلی ریشه چیست؟", "o": ["جذب آب و مواد از خاک", "ساختن غذا", "ساختن گل"], "a": 0}}, {"id": 74, "s": "انگلیسی", "lv": [0, 1], "t": "سلام و عددهای ۱ تا ۱۰", "b": "- Hello = سلام، Goodbye = خداحافظ، Thank you = ممنون\n- **one** ۱، **two** ۲، **three** ۳، **four** ۴، **five** ۵\n- **six** ۶، **seven** ۷، **eight** ۸، **nine** ۹، **ten** ۱۰\n\n**رنگ‌ها:** red قرمز، blue آبی، green سبز، yellow زرد.", "quiz": {"q": "«seven» یعنی چه عددی؟", "o": ["۷", "۶", "۸"], "a": 0}}, {"id": 75, "s": "انگلیسی", "lv": [0, 1], "t": "حروف ABC و اولین کلمه‌ها", "b": "هر حرف یک کلمه‌ی دوست‌داشتنی دارد:\n- **A** apple (سیب)، **B** ball (توپ)، **C** cat (گربه)، **D** dog (سگ)\n- **F** fish (ماهی)، **S** sun (خورشید)، **M** milk (شیر)\n\nهر روز سه کلمه را بلند بگو و تصویرش را بکش.", "quiz": {"q": "«cat» یعنی چه؟", "o": ["گربه", "سگ", "ماهی"], "a": 0}}, {"id": 76, "s": "قرآن و تجوید", "lv": [0, 1], "t": "حرکت‌ها: فتحه، کسره، ضمه", "b": "- **فتحه** (ـَ): صدای «اَ»؛ مثل «بَ».\n- **کسره** (ـِ): صدای «اِ»؛ مثل «بِ».\n- **ضمه** (ـُ): صدای «اُ»؛ مثل «بُ».\n- **سکون** (ـْ): حرف را ساکت می‌کند.\n\nبا همین حرکت‌ها می‌شود هر کلمه‌ی عربی را درست خواند. آرام و با دقت تمرین کن.", "quiz": {"q": "«بُ» چه حرکتی دارد؟", "o": ["ضمه", "فتحه", "کسره"], "a": 0}}, {"id": 77, "s": "مهارت‌های زندگی", "lv": [0, 1], "t": "امنیت کودک در اینترنت", "b": "- **اطلاعات شخصی** (نام کامل، آدرس خانه، مدرسه، رمزها) را به کسی نده.\n- با آدم‌هایی که نمی‌شناسی چت نکن.\n- اگر چیزی دیدی که ترسیدی یا ناراحت شدی، **همان لحظه به پدر، مادر یا معلم بگو**.\n- رمزت را فقط به پدر و مادرت بگو.", "quiz": {"q": "کسی که نمی‌شناسی در چت آدرس خانه‌ات را خواست. چه کار می‌کنی؟", "o": ["نمی‌دهم و به بزرگ‌تر می‌گویم", "می‌دهم", "نصفش را می‌دهم"], "a": 0}}, {"id": 78, "s": "مهارت‌های زندگی", "lv": [0, 1], "t": "دوست‌یابی و کمک خواستن", "b": "- با لبخند سلام کن و اسمت را بگو.\n- خوب **گوش بده**؛ نوبت همه است.\n- «لطفاً» و «ممنون» را فراموش نکن.\n- اگر با کسی اختلاف داشتی، آرام **حرف بزن** و دعوا نکن.\n- اگر حلش نشد، از معلم یا والدین کمک بگیر.", "quiz": {"q": "اگر کسی ناراحتت کرد، بهترین کار چیست؟", "o": ["آرام حرف بزنم و اگر نشد کمک بگیرم", "دعوا کنم", "برای همیشه قهر کنم"], "a": 0}}, {"id": 79, "s": "ریاضی", "lv": [1, 2], "t": "ضرب چندرقمی", "b": "**ضرب با تجزیه:** عدد را به دهگان و یکان بشکن.\n- ۱۲ × ۱۵ = ۱۲ × ۱۰ + ۱۲ × ۵ = ۱۲۰ + ۶۰ = **۱۸۰**\n\n**تقسیم** یعنی تقسیم مساوی: ۲۴ ÷ ۶ = ۴ چون ۶ × ۴ = ۲۴.\n\n**بررسی:** جواب تقسیم × مقسوم‌علیه = مقسوم.", "quiz": {"q": "۱۲ × ۱۵ چند می‌شود؟", "o": ["۱۸۰", "۱۷۰", "۱۶۰"], "a": 0}}, {"id": 80, "s": "ریاضی", "lv": [1, 2], "t": "محیط و مساحت", "b": "- **محیط:** مجموع ضلع‌ها (طول دور شکل).\n- **مساحت:** اندازه‌ی سطح داخل شکل.\n- مستطیل: **مساحت = طول × عرض** و **محیط = ۲ × (طول + عرض)**\n- مربع: مساحت = ضلع × ضلع\n\n**مثال:** مستطیل ۵ در ۳: مساحت ۱۵، محیط ۱۶.", "quiz": {"q": "مساحت مستطیلی به طول ۵ و عرض ۳ چقدر است؟", "o": ["۱۵", "۱۶", "۸"], "a": 0}}, {"id": 81, "s": "ادبیات فارسی", "lv": [1, 2], "t": "فعل و زمان‌های آن", "b": "فعل کار یا حالت را می‌گوید و سه زمان اصلی دارد:\n- **گذشته:** رفتم، نوشت\n- **حال:** می‌روم، می‌نویسد\n- **آینده:** خواهم رفت، خواهد نوشت\n\n**ترفند:** «می‌» نشانه‌ی ساده‌ی حال یا گذشته‌ی استمراری است و «خواه» نشانه‌ی آینده.", "quiz": {"q": "«خواهم نوشت» چه زمانی است؟", "o": ["آینده", "گذشته", "حال"], "a": 0}}, {"id": 82, "s": "زیست‌شناسی", "lv": [1, 2, 3], "t": "دستگاه گوارش", "b": "مسیر غذا: **دهان ← مری ← معده ← روده‌ی باریک ← روده‌ی بزرگ**\n- دهان: غذا خرد و با بزاق مخلوط می‌شود.\n- معده: غذا را با شیره‌ی معده می‌پزد.\n- **روده‌ی باریک:** بیشترین جذب مواد مغذی.\n- روده‌ی بزرگ: آب را جذب می‌کند.", "quiz": {"q": "بیشترین جذب مواد غذایی در کدام قسمت انجام می‌شود؟", "o": ["روده‌ی باریک", "معده", "مری"], "a": 0}}, {"id": 83, "s": "ریاضی", "lv": [3, 4], "t": "لگاریتم", "b": "**تعریف:** log_a(b) = c یعنی aᶜ = b.\n- log₂ ۸ = ۳ چون ۲³ = ۸\n- log(x·y) = log x + log y\n- log(x/y) = log x − log y\n- log(xⁿ) = n·log x\n\n**نکته:** پایه‌ی لگاریتم باید مثبت و غیر از ۱ باشد و آرگومان مثبت.", "quiz": {"q": "log₂ ۳۲ برابر است با:", "o": ["۵", "۶", "۴"], "a": 0}}, {"id": 84, "s": "ریاضی", "lv": [4, 5], "t": "دنباله‌ها و سری‌ها", "b": "- **دنباله‌ی حسابی:** aₙ = a₁ + (n−۱)d و مجموع Sₙ = n/۲ × (a₁ + aₙ)\n- **دنباله‌ی هندسی:** aₙ = a₁ × rⁿ⁻¹\n\n**مثال:** دنباله‌ی ۳، ۷، ۱۱، … حسابی با d = ۴ است؛ جمله‌ی دهم: ۳ + ۹×۴ = **۳۹**.", "quiz": {"q": "جمله‌ی دهم دنباله‌ی ۳، ۷، ۱۱، … چند است؟", "o": ["۳۹", "۴۳", "۳۵"], "a": 0}}, {"id": 85, "s": "ریاضی", "lv": [3, 4, 5], "t": "ترکیبیات: ترتیب و انتخاب", "b": "- **فاکتوریل:** n! = n × (n−۱) × … × ۱\n- **ترکیب (انتخاب بدون ترتیب):** C(n,r) = n! / (r!·(n−r)!)\n- **جایگشت (با ترتیب):** P(n,r) = n! / (n−r)!\n\n**مثال:** انتخاب ۲ نفر از ۵ نفر: C(۵,۲) = ۱۰.", "quiz": {"q": "انتخاب ۲ نفر از ۶ نفر چند حالت دارد؟", "o": ["۱۵", "۱۲", "۳۰"], "a": 0}}, {"id": 86, "s": "ریاضی", "lv": [3, 4], "t": "هندسه‌ی تحلیلی: فاصله و خط", "b": "- **فاصله‌ی دو نقطه:** d = √((x₂−x₁)² + (y₂−y₁)²)\n- **شیب:** m = (y₂−y₁)/(x₂−x₁)\n- **معادله‌ی خط:** y = mx + b\n\n**مثال:** فاصله‌ی (۰،۰) تا (۳،۴) = √(۹+۱۶) = **۵**.", "quiz": {"q": "فاصله‌ی نقطه‌ی (۰،۰) تا (۳،۴) چقدر است؟", "o": ["۵", "۷", "۱"], "a": 0}}, {"id": 87, "s": "فیزیک", "lv": [3, 4, 5], "t": "قانون کولن", "b": "نیروی بین دو بار الکتریکی: **F = k·q₁·q₂ / r²** که k ≈ ۹×۱۰⁹ N·m²/C².\n- بارهای هم‌نام یکدیگر را **می‌رانند** و ناهم‌نام **می‌ربایند**.\n- نیرو با مجذور فاصله رابطه‌ی عکس دارد.\n- اگر فاصله دو برابر شود، نیرو **یک‌چهارم** می‌شود.", "quiz": {"q": "اگر فاصله‌ی دو بار الکتریکی دو برابر شود، نیرو چه می‌شود؟", "o": ["یک‌چهارم", "نصف", "دو برابر"], "a": 0}}, {"id": 88, "s": "فیزیک", "lv": [4, 5], "t": "قانون اول ترمودینامیک", "b": "**ΔU = Q − W**\n- ΔU تغییر انرژی درونی گاز\n- Q گرمایی که به گاز داده می‌شود\n- W کاری که گاز انجام می‌دهد\n\n**مثال:** به گاز ۵۰۰ ژول گرما داده شد و گاز ۲۰۰ ژول کار کرد: ΔU = ۵۰۰ − ۲۰۰ = **۳۰۰ ژول**.", "quiz": {"q": "Q = ۵۰۰ ژول و W = ۲۰۰ ژول است؛ ΔU چند ژول می‌شود؟", "o": ["۳۰۰", "۷۰۰", "۲۰۰"], "a": 0}}, {"id": 89, "s": "فیزیک", "lv": [3, 4], "t": "بازتاب و شکست نور", "b": "- **بازتاب:** زاویه‌ی فرود = زاویه‌ی بازتاب.\n- **شکست (قانون اسنل):** n₁·sinθ₁ = n₂·sinθ₂\n- وقتی نور از هوا وارد آب می‌شود، به خط عمود نزدیک‌تر می‌شود؛ برای همین مداد داخل لیوان آب شکسته دیده می‌شود.", "quiz": {"q": "در بازتاب نور، زاویه‌ی فرود با زاویه‌ی بازتاب چه رابطه‌ای دارد؟", "o": ["برابرند", "بازتاب بزرگ‌تر است", "بازتاب نصف است"], "a": 0}}, {"id": 90, "s": "شیمی", "lv": [3, 4, 5], "t": "هیدروکربن‌ها", "b": "- **آلکان‌ها:** CₙH₂ₙ₊₂ (متان CH₄، اتان C₂H₆، پروپان C₃H₈)\n- **آلکن‌ها:** CₙH₂ₙ (اتن C₂H₄) با یک پیوند دوگانه\n- **آلکین‌ها:** CₙH₂ₙ₋₂ (اتین C₂H₂) با یک پیوند سه‌گانه\n\nبرای نام‌گذاری: پیشوند تعداد کربن + پسوند نوع (-ان، -ن، -ین).", "quiz": {"q": "فرمول پروپان (۳ کربن، آلکان) کدام است؟", "o": ["C₃H₈", "C₃H₆", "C₃H₄"], "a": 0}}, {"id": 91, "s": "زیست‌شناسی", "lv": [4, 5], "t": "ژنتیک مندل", "b": "- هر صفت را دو الل کنترل می‌کنند؛ الل **غالب** (A) بر **مغلوب** (a) پیروز است.\n- Aa × Aa ← AA، Aa، Aa، aa\n- نسبت ظاهری (فنوتیپ): **۳ غالب : ۱ مغلوب**\n- نسبت ژنوتیپ: ۱ : ۲ : ۱\n\nمندل با نخود فرنگی این قانون‌ها را کشف کرد.", "quiz": {"q": "از آمیزش Aa × Aa نسبت فنوتیپی فرزندان چیست؟", "o": ["۳ به ۱", "۱ به ۱", "۱ به ۳"], "a": 0}}, {"id": 92, "s": "برنامه‌نویسی", "lv": [2, 3, 4], "t": "HTML و CSS پایه", "b": "**HTML** ساختار صفحه را می‌سازد و **CSS** ظاهرش را.\n- تگ a لینک می‌سازد، p پاراگراف، img تصویر، h1 تیتر.\n- در CSS می‌نویسی: `color: red;` تا رنگ متن قرمز شود.\n- `background: yellow;` پس‌زمینه را زرد می‌کند.\n\n**تمرین:** یک صفحه با یک تیتر و یک پاراگراف و یک لینک بساز.", "quiz": {"q": "کدام تگ HTML برای ساختن لینک است؟", "o": ["تگ a", "تگ p", "تگ img"], "a": 0}}, {"id": 93, "s": "برنامه‌نویسی", "lv": [5, 6], "t": "SQL پایه", "b": "- `SELECT name FROM students;` ← ستون name را می‌خواند.\n- `WHERE` شرط می‌گذارد: `... WHERE grade > 15;`\n- `ORDER BY` مرتب می‌کند، `GROUP BY` گروه می‌کند.\n- `JOIN` دو جدول را بر اساس یک ستون مشترک به هم وصل می‌کند.\n\n**تمرین:** میانگین نمره‌ی هر کلاس را با `GROUP BY` و `AVG` بنویس.", "quiz": {"q": "برای فیلتر کردن سطرها بر اساس یک شرط از چه استفاده می‌شود؟", "o": ["WHERE", "SELECT", "JOIN"], "a": 0}}, {"id": 94, "s": "برنامه‌نویسی", "lv": [4, 5, 6], "t": "Git: نسخه‌بندی کد", "b": "- `git init` ← ساخت مخزن جدید\n- `git add .` ← آماده کردن تغییرها\n- `git commit -m \"پیام\"` ← ثبت یک نسخه\n- `git branch` / `git checkout -b نام` ← ساخت شاخه‌ی جدید\n- `git merge` ← ترکیب شاخه‌ها\n\n**ترفند:** کامیت‌های کوچک و پیام‌های روشن، پیدا کردن اشکال را آسان می‌کند.", "quiz": {"q": "ثبت یک نسخه از تغییرها با کدام دستور انجام می‌شود؟", "o": ["git commit", "git init", "git merge"], "a": 0}}, {"id": 95, "s": "آمار و احتمال", "lv": [5, 6], "t": "آزمون فرض و p-value", "b": "- **H₀ (فرض صفر):** «اثری وجود ندارد».\n- **H₁:** «اثر وجود دارد».\n- **سطح معناداری α** معمولاً ۰٫۰۵ است.\n- اگر **p < α** ، H₀ را رد می‌کنیم.\n\n**مثال:** p = ۰٫۰۲ و α = ۰٫۰۵ ← H₀ رد می‌شود. p-value یعنی احتمال دیدن چنین داده‌ای وقتی H₀ درست است، نه احتمال درست بودن H₀.", "quiz": {"q": "p = ۰٫۰۲ و α = ۰٫۰۵؛ چه نتیجه‌ای می‌گیریم؟", "o": ["فرض صفر رد می‌شود", "فرض صفر پذیرفته می‌شود", "نمی‌توان نتیجه گرفت"], "a": 0}}, {"id": 96, "s": "اقتصاد", "lv": [3, 4, 5], "t": "تورم", "b": "**تورم** یعنی افزایش عمومی و پیوسته‌ی سطح قیمت‌ها.\n- با تورم، قدرت خرید پول **کم می‌شود** (با همان پول کالای کمتری می‌خری).\n- بانک مرکزی با افزایش نرخ بهره تورم را مهار می‌کند.\n- **نرخ بهره‌ی واقعی ≈ نرخ بهره‌ی اسمی − نرخ تورم**", "quiz": {"q": "با افزایش تورم، قدرت خرید پول چه می‌شود؟", "o": ["کم می‌شود", "زیاد می‌شود", "ثابت می‌ماند"], "a": 0}}, {"id": 97, "s": "ریاضی", "lv": [5, 6], "t": "مقدار ویژه و بردار ویژه", "b": "بردار ناصفر v را **بردار ویژه** و λ را **مقدار ویژه**‌ی ماتریس A می‌گویند اگر **Av = λv** باشد.\n- برای پیدا کردن λ: **det(A − λI) = 0**\n- ماتریس قطری مقدارهای ویژه‌اش همان درایه‌های قطر اصلی است.\n\n**مثال:** A = diag(۲، ۳) مقدارهای ویژه‌ی ۲ و ۳ دارد.\n**کاربرد:** PCA، پایداری سیستم‌ها، رتبه‌بندی صفحه‌ها.", "quiz": {"q": "مقدارهای ویژه‌ی ماتریس قطری diag(۲، ۳) کدام‌اند؟", "o": ["۲ و ۳", "۵ و ۶", "۱ و ۱"], "a": 0}}, {"id": 98, "s": "ریاضی", "lv": [5, 6], "t": "معادله‌ی دیفرانسیل جداشدنی", "b": "معادله‌ی **dy/dx = k·y** را با جدا کردن متغیرها حل می‌کنیم:\n- dy/y = k dx ← ln|y| = kx + c ← **y = C·e^(kx)**\n\n**کاربرد:** رشد جمعیت (k>۰)، واپاشی پرتوزا و سرد شدن (k<۰).\n**گام‌ها:** ۱) متغیرها را جدا کن ۲) انتگرال بگیر ۳) شرط اولیه را بگذار تا C پیدا شود.", "quiz": {"q": "جواب کلی dy/dx = ۲y کدام است؟", "o": ["y = C·e^(2x)", "y = C·x²", "y = ۲x + C"], "a": 0}}, {"id": 99, "s": "ریاضی", "lv": [5, 6], "t": "سری تیلور", "b": "تابع را حول نقطه‌ای با چندجمله‌ای نزدیک می‌کنیم:\n- **eˣ = ۱ + x + x²/۲! + x³/۳! + …**\n- **sin x = x − x³/۳! + x⁵/۵! − …**\n- **cos x = ۱ − x²/۲! + x⁴/۴! − …**\n\nهر چه جمله‌های بیشتری بگیری، تقریب نزدیک‌تر است. برای x کوچک: sin x ≈ x.", "quiz": {"q": "ضریب x³ در سری تیلور sin x حول صفر چند است؟", "o": ["−۱/۶", "۱/۶", "−۱/۳"], "a": 0}}, {"id": 100, "s": "ریاضی", "lv": [5, 6], "t": "قضیه‌ی بیز", "b": "**P(A|B) = P(B|A) · P(A) / P(B)**\n\n**مثال پزشکی:** شیوع بیماری ۱٪، حساسیت آزمایش ۹۹٪، مثبت کاذب ۵٪.\n- مثبت درست: ۰٫۹۹ × ۰٫۰۱ = ۰٫۰۰۹۹\n- مثبت کاذب: ۰٫۰۵ × ۰٫۹۹ = ۰٫۰۴۹۵\n- احتمال بیمار بودن با آزمایش مثبت = ۰٫۰۰۹۹ / ۰٫۰۵۹۴ ≈ **۱۷٪**\n\n**درس:** وقتی بیماری نادر است، نتیجه‌ی مثبت لزوماً یعنی بیماری نیست.", "quiz": {"q": "در مثال بالا، احتمال بیمار بودن با آزمایش مثبت تقریباً چقدر است؟", "o": ["حدود ۱۷٪", "۹۹٪", "۵٪"], "a": 0}}, {"id": 101, "s": "ریاضی", "lv": [5, 6], "t": "کاهش گرادیان", "b": "برای کمینه کردن f، از نقطه‌ای شروع می‌کنیم و در جهت **مخالف گرادیان** حرکت می‌کنیم:\n**xₖ₊₁ = xₖ − η·∇f(xₖ)**\n- **η** نرخ یادگیری است.\n- η خیلی کوچک ← همگرایی کند؛ η خیلی بزرگ ← ممکن است نوسان کند یا **واگرا شود**.\n\nپایه‌ی آموزش شبکه‌های عصبی است.", "quiz": {"q": "اگر نرخ یادگیری η بیش از حد بزرگ باشد چه اتفاقی می‌افتد؟", "o": ["ممکن است الگوریتم واگرا شود", "همیشه سریع‌تر همگرا می‌شود", "هیچ تغییری نمی‌کند"], "a": 0}}, {"id": 102, "s": "فیزیک", "lv": [5, 6], "t": "اصل عدم قطعیت هایزنبرگ", "b": "در مکانیک کوانتومی نمی‌توان مکان و تکانه‌ی یک ذره را هم‌زمان با دقت دلخواه دانست:\n**Δx · Δp ≥ ħ/۲**\n- هر چه مکان را دقیق‌تر بدانی، تکانه نامعین‌تر می‌شود.\n- این محدودیت اندازه‌گیری نیست؛ ویژگی ذاتی طبیعت است.\n\n**معادله‌ی شرودینگر** حالت ذره را با تابع موج ψ توصیف می‌کند و |ψ|² چگالی احتمال است.", "quiz": {"q": "طبق اصل عدم قطعیت، دقیق‌تر دانستن مکان ذره چه اثری دارد؟", "o": ["تکانه نامعین‌تر می‌شود", "تکانه دقیق‌تر می‌شود", "هیچ اثری ندارد"], "a": 0}}, {"id": 103, "s": "فیزیک", "lv": [5, 6], "t": "نسبیت خاص", "b": "- سرعت نور در خلأ برای همه‌ی ناظرهای لخت یکسان است.\n- **ضریب لورنتس:** γ = ۱ / √(۱ − v²/c²)\n- اتساع زمان: Δt = γ · Δt₀\n- **E = mc²** هم‌ارزی جرم و انرژی\n\n**مثال:** v = ۰٫۶c ← γ = ۱/√(۰٫۶۴) = **۱٫۲۵**", "quiz": {"q": "در سرعت v = ۰٫۶c ضریب لورنتس γ چند است؟", "o": ["۱٫۲۵", "۰٫۸", "۱٫۶"], "a": 0}}, {"id": 104, "s": "فیزیک", "lv": [5, 6], "t": "معادله‌های ماکسول", "b": "چهار معادله، همه‌ی الکترومغناطیس را توضیح می‌دهند:\n1. **قانون گاوس:** بار الکتریکی میدان الکتریکی می‌سازد.\n2. **گاوس مغناطیسی:** ∇·B = ۰؛ تک‌قطبی مغناطیسی وجود ندارد.\n3. **فارادی:** تغییر میدان مغناطیسی، میدان الکتریکی می‌سازد.\n4. **آمپر-ماکسول:** جریان و تغییر میدان الکتریکی، میدان مغناطیسی می‌سازند.\n\nنتیجه: موج الکترومغناطیسی (نور) با سرعت c.", "quiz": {"q": "کدام معادله می‌گوید تک‌قطبی مغناطیسی وجود ندارد؟", "o": ["∇·B = ۰", "∇·E = ρ/ε₀", "∇×E = −∂B/∂t"], "a": 0}}, {"id": 105, "s": "شیمی", "lv": [5, 6], "t": "انرژی آزاد گیبس و خودبه‌خودی بودن", "b": "**ΔG = ΔH − T·ΔS**\n- اگر **ΔG < ۰** واکنش خودبه‌خودی است.\n- ΔH < ۰ و ΔS > ۰ ← در هر دمایی خودبه‌خودی.\n- ΔH > ۰ و ΔS < ۰ ← هرگز خودبه‌خودی نیست.\n- بقیه حالت‌ها به دما بستگی دارند.\n\n**نکته:** خودبه‌خودی بودن درباره‌ی سرعت واکنش چیزی نمی‌گوید.", "quiz": {"q": "اگر ΔH منفی و ΔS مثبت باشد، واکنش چگونه است؟", "o": ["در هر دمایی خودبه‌خودی", "هرگز خودبه‌خودی نیست", "فقط در دمای بالا خودبه‌خودی"], "a": 0}}, {"id": 106, "s": "شیمی", "lv": [5, 6], "t": "سینتیک شیمیایی", "b": "- **سرعت = k·[A]ⁿ** (n مرتبه‌ی واکنش نسبت به A)\n- واکنش مرتبه‌ی اول: **ln[A] = ln[A]₀ − kt** و **t½ = ln۲ / k ≈ ۰٫۶۹۳/k**\n- نیمه‌عمر مرتبه‌ی اول به غلظت اولیه بستگی ندارد.\n\n**مثال:** k = ۰٫۶۹۳ بر ساعت ← t½ = **۱ ساعت**.", "quiz": {"q": "برای واکنش مرتبه‌ی اول با k = ۰٫۶۹۳ بر ساعت، نیمه‌عمر چقدر است؟", "o": ["۱ ساعت", "۰٫۶۹۳ ساعت", "۲ ساعت"], "a": 0}}, {"id": 107, "s": "شیمی", "lv": [5, 6], "t": "واکنش‌های SN1 و SN2", "b": "- **SN2:** یک مرحله، حمله‌ی هسته‌دوست از پشت و **وارونگی** آرایش. برای آلکیل هالیدهای نوع اول مناسب است.\n- **SN1:** دو مرحله، ابتدا **کربوکاتیون** تشکیل می‌شود. برای آلکیل هالیدهای نوع سوم مناسب است.\n- حلال قطبی پروتون‌دار SN1 را و حلال قطبی بی‌پروتون SN2 را تسهیل می‌کند.", "quiz": {"q": "آلکیل هالید نوع سوم معمولاً با کدام مسیر واکنش می‌دهد؟", "o": ["SN1", "SN2", "هیچ‌کدام"], "a": 0}}, {"id": 108, "s": "زیست‌شناسی", "lv": [5, 6], "t": "بیان ژن: از DNA تا پروتئین", "b": "1. **رونویسی:** از روی DNA، mRNA ساخته می‌شود (در هسته در یوکاریوت‌ها).\n2. **ترجمه:** در ریبوزوم، هر **کدون** (سه نوکلئوتید) یک آمینواسید را مشخص می‌کند.\n- کدون **AUG** آغاز ترجمه است و متیونین را رمز می‌کند.\n- کدون‌های پایان (UAA، UAG، UGA) آمینواسیدی نمی‌سازند.", "quiz": {"q": "کدون AUG چه نقشی دارد؟", "o": ["آغاز ترجمه و رمز متیونین", "پایان ترجمه", "آغاز رونویسی"], "a": 0}}, {"id": 109, "s": "زیست‌شناسی", "lv": [5, 6], "t": "CRISPR-Cas9", "b": "یک ابزار ویرایش ژن با دو بخش:\n- **RNA راهنما** توالی هدف را در DNA پیدا می‌کند.\n- **آنزیم Cas9** همان‌جا DNA را می‌برد.\nسلول در ترمیم برش، ژن را غیرفعال یا اصلاح می‌کند.\n\n**کاربردها:** پژوهش ژنتیک، درمان‌های ژنی. **ملاحظه‌ی اخلاقی:** ویرایش سلول‌های جنسی و جنین بحث اخلاقی و قانونی جدی دارد.", "quiz": {"q": "نقش RNA راهنما در CRISPR چیست؟", "o": ["هدایت Cas9 به توالی هدف", "بریدن DNA", "ساختن پروتئین"], "a": 0}}, {"id": 110, "s": "زیست‌شناسی", "lv": [5, 6], "t": "تکامل و انتخاب طبیعی", "b": "انتخاب طبیعی وقتی رخ می‌دهد که:\n1. افراد یک جمعیت **تنوع** دارند.\n2. بخشی از تنوع **ارثی** است.\n3. بعضی صفت‌ها **زنده‌ماندن و زادآوری** را بیشتر می‌کنند.\nنتیجه: فراوانی آن صفت‌ها در نسل‌های بعد بیشتر می‌شود.\n\n**مثال:** مقاومت باکتری‌ها به آنتی‌بیوتیک در اثر مصرف نابجا.", "quiz": {"q": "کدام شرط برای انتخاب طبیعی لازم نیست؟", "o": ["هدفمند بودن جهش‌ها", "تنوع در جمعیت", "ارثی بودن صفت"], "a": 0}}, {"id": 111, "s": "برنامه‌نویسی", "lv": [5, 6], "t": "پشته و صف", "b": "- **پشته (Stack):** آخرین ورودی اول خارج می‌شود (**LIFO**)؛ مثل بشقاب‌های روی هم. push و pop در O(۱).\n- **صف (Queue):** اولین ورودی اول خارج می‌شود (**FIFO**)؛ مثل صف نانوایی.\n\n**کاربرد:** پشته در undo و فراخوانی توابع؛ صف در نوبت‌دهی کارها.", "quiz": {"q": "پشته از چه ترتیبی پیروی می‌کند؟", "o": ["LIFO", "FIFO", "تصادفی"], "a": 0}}, {"id": 112, "s": "برنامه‌نویسی", "lv": [5, 6], "t": "پیچیدگی زمانی (Big-O)", "b": "رشد زمان اجرا نسبت به اندازه‌ی ورودی n:\n- **O(۱)** ثابت ← **O(log n)** ← **O(n)** ← **O(n log n)** ← **O(n²)** ← O(۲ⁿ)\n- مرتب‌سازی ادغامی: O(n log n)\n- مرتب‌سازی حبابی: O(n²)\n\nبرای n بزرگ، الگوریتم با رشد کندتر خیلی بهتر است.", "quiz": {"q": "پیچیدگی زمانی مرتب‌سازی ادغامی کدام است؟", "o": ["O(n log n)", "O(n²)", "O(log n)"], "a": 0}}, {"id": 113, "s": "برنامه‌نویسی", "lv": [5, 6], "t": "نرمال‌سازی پایگاه داده", "b": "هدف: **کاهش افزونگی** و جلوگیری از ناهماهنگی داده.\n- **1NF:** هر خانه فقط یک مقدار.\n- **2NF:** هر ستون غیرکلید به کل کلید وابسته باشد.\n- **3NF:** ستون‌های غیرکلید به هم وابسته نباشند.\n\n**مثال:** به‌جای تکرار نام مشتری در هر سفارش، جدول مشتری جدا بساز و با شناسه وصل کن.", "quiz": {"q": "هدف اصلی نرمال‌سازی چیست؟", "o": ["کاهش افزونگی داده", "سریع‌تر شدن همیشگی همه‌ی پرس‌وجوها", "افزایش حجم داده"], "a": 0}}, {"id": 114, "s": "برنامه‌نویسی", "lv": [4, 5, 6], "t": "رابط برنامه‌نویسی REST", "b": "- **GET** خواندن، **POST** ساخت، **PUT/PATCH** ویرایش، **DELETE** حذف.\n- کدها: **200** موفق، **201** ساخته شد، **400** درخواست نادرست، **401** نیاز به ورود، **404** پیدا نشد، **500** خطای سرور.\n- داده معمولاً با قالب JSON رد و بدل می‌شود.", "quiz": {"q": "کد وضعیت ۴۰۴ یعنی چه؟", "o": ["منبع پیدا نشد", "موفقیت", "خطای سرور"], "a": 0}}, {"id": 115, "s": "هوش مصنوعی و داده", "lv": [5, 6], "t": "شبکه‌ی عصبی: نورون و آموزش", "b": "- هر نورون: **ورودی‌ها × وزن‌ها + بایاس** ← **تابع فعال‌سازی** ← خروجی\n- **تابع فعال‌سازی** (مثل ReLU) غیرخطی بودن را وارد می‌کند؛ بدون آن، چند لایه مثل یک لایه می‌شود.\n- **آموزش:** خطا را حساب می‌کنیم و با **پس‌انتشار** و کاهش گرادیان وزن‌ها را اصلاح می‌کنیم.", "quiz": {"q": "وظیفه‌ی اصلی تابع فعال‌سازی چیست؟", "o": ["وارد کردن رفتار غیرخطی", "افزایش تعداد داده‌ها", "حذف بایاس"], "a": 0}}, {"id": 116, "s": "هوش مصنوعی و داده", "lv": [5, 6], "t": "ارزیابی مدل: دقت، بازخوانی، F1", "b": "با ماتریس درهم‌ریختگی (TP، FP، TN، FN):\n- **Precision = TP / (TP + FP)**\n- **Recall = TP / (TP + FN)**\n- **F1** میانگین هماهنگ این دو است.\n\n**هشدار:** برای داده‌ی نامتوازن، فقط «درصد درستی» گمراه‌کننده است.", "quiz": {"q": "Precision با کدام فرمول محاسبه می‌شود؟", "o": ["TP / (TP + FP)", "TP / (TP + FN)", "TN / (TN + FP)"], "a": 0}}, {"id": 117, "s": "اقتصاد", "lv": [5, 6], "t": "کشش قیمتی تقاضا", "b": "**E = درصد تغییر مقدار تقاضا ÷ درصد تغییر قیمت**\n- |E| > ۱ ← **کشش‌پذیر** (تقاضا حساس است)\n- |E| < ۱ ← **کشش‌ناپذیر** (مثل نان و دارو)\n\n**مثال:** قیمت ۱۰٪ بالا رفت و تقاضا ۲۰٪ کم شد ← |E| = ۲ ← کشش‌پذیر. پس بالا بردن قیمت درآمد را کم می‌کند.", "quiz": {"q": "قیمت ۱۰٪ بالا رفته و تقاضا ۲۰٪ کم شده است. قدر مطلق کشش چند است؟", "o": ["۲", "۰٫۵", "۱۰"], "a": 0}}, {"id": 118, "s": "اقتصاد", "lv": [5, 6], "t": "ارزش زمانی پول و NPV", "b": "پول امروز ارزشمندتر از پول فردا است.\n- **ارزش فعلی:** PV = FV / (۱ + r)ⁿ\n- **NPV** = مجموع ارزش فعلی جریان‌های نقدی آینده − سرمایه‌گذاری اولیه\n- اگر **NPV > ۰** پروژه سودآور است.\n\n**مثال:** ۱٬۱۰۰ واحد یک سال بعد با r = ۱۰٪ ← PV = ۱٬۰۰۰.", "quiz": {"q": "۱٬۱۰۰ واحد یک سال بعد با نرخ تنزیل ۱۰٪ چقدر ارزش فعلی دارد؟", "o": ["۱٬۰۰۰", "۹۰۰", "۱٬۲۱۰"], "a": 0}}, {"id": 119, "s": "مدیریت و کسب‌وکار", "lv": [5, 6], "t": "نقطه‌ی سر به سر", "b": "**نقطه‌ی سر به سر = هزینه‌ی ثابت ÷ (قیمت فروش − هزینه‌ی متغیر هر واحد)**\n\n**مثال:** هزینه‌ی ثابت ۱٬۰۰۰، قیمت ۵۰، هزینه‌ی متغیر ۳۰:\n۱٬۰۰۰ ÷ (۵۰ − ۳۰) = **۵۰ واحد**.\n\nبعد از ۵۰ واحد فروش، کسب‌وکار سود می‌کند.", "quiz": {"q": "هزینه‌ی ثابت ۱٬۰۰۰، قیمت ۵۰ و هزینه‌ی متغیر ۳۰ است. نقطه‌ی سر به سر چند واحد است؟", "o": ["۵۰", "۲۰", "۱۰۰"], "a": 0}}, {"id": 120, "s": "روان‌شناسی", "lv": [5, 6], "t": "سوگیری‌های شناختی", "b": "- **سوگیری تأییدی:** دنبال شواهدی می‌گردیم که باورمان را تأیید کند.\n- **لنگر انداختن:** عدد اول، قضاوت بعدی را تحت تأثیر می‌گذارد.\n- **دسترس‌پذیری:** چیزی را محتمل‌تر می‌دانیم که راحت‌تر به یاد می‌آید.\n\n**راه مقابله:** عمداً به دنبال شواهد مخالف بگرد و از دیگران بازخورد بگیر.", "quiz": {"q": "جست‌وجوی انتخابی شواهدی که باور قبلی را تأیید کنند چه نام دارد؟", "o": ["سوگیری تأییدی", "لنگر انداختن", "دسترس‌پذیری"], "a": 0}}, {"id": 121, "s": "حقوق", "lv": [5, 6], "t": "ارکان صحت معامله", "b": "طبق **ماده‌ی ۱۹۰ قانون مدنی ایران**، چهار شرط لازم است:\n1. **قصد و رضای طرفین**\n2. **اهلیت طرفین**\n3. **موضوع معین** که مورد معامله باشد\n4. **مشروعیت جهت معامله**\n\n**نکته:** این آموزش عمومی است و جای مشاوره‌ی حقوقی با وکیل را نمی‌گیرد.", "quiz": {"q": "کدام یک از شرط‌های صحت معامله در ماده‌ی ۱۹۰ قانون مدنی نیست؟", "o": ["ثبت در دفتر اسناد رسمی", "اهلیت طرفین", "قصد و رضای طرفین"], "a": 0}}, {"id": 122, "s": "نگارش مقاله و پایان‌نامه", "lv": [5, 6], "t": "مرور نظام‌مند و PRISMA", "b": "گام‌ها:\n1. سؤال پژوهش و معیارهای ورود و خروج را بنویس.\n2. در چند پایگاه جست‌وجو کن و نتیجه‌ها را ثبت کن.\n3. مقاله‌های تکراری را حذف کن و **عنوان و چکیده** را غربال کن.\n4. **متن کامل** را بررسی کن و کیفیت را بسنج.\n5. داده را استخراج و ترکیب کن.\n\n**نمودار PRISMA** مسیر هر مقاله را از پیدا شدن تا ورود به مرور نشان می‌دهد.", "quiz": {"q": "نمودار PRISMA در مرور نظام‌مند چه چیزی را نشان می‌دهد؟", "o": ["مسیر غربال و ورود مقاله‌ها", "نتایج آماری مطالعات", "فهرست نویسندگان"], "a": 0}}, {"id": 123, "s": "نگارش مقاله و پایان‌نامه", "lv": [5, 6], "t": "اخلاق پژوهش", "b": "- **سرقت علمی:** استفاده از متن یا ایده‌ی دیگران بدون ارجاع.\n- **جعل و تحریف داده:** ساختن یا دستکاری یافته‌ها.\n- **رضایت آگاهانه:** شرکت‌کنندگان باید هدف و خطرها را بدانند و آزادانه موافقت کنند.\n- محرمانگی داده‌های شرکت‌کنندگان را حفظ کن و ارجاع را دقیق بنویس.", "quiz": {"q": "ساختن داده‌ی ساختگی در پژوهش چه نام دارد؟", "o": ["جعل داده", "بازنگری", "ارجاع‌دهی"], "a": 0}}, {"id": 124, "s": "فلسفه و منطق", "lv": [5, 6], "t": "منطق گزاره‌ای", "b": "- **¬P** نقیض، **P ∧ Q** و، **P ∨ Q** یا، **P → Q** استلزام.\n- **P → Q** فقط وقتی نادرست است که P درست و Q نادرست باشد.\n- **قاعده‌ی وضع مقدم (Modus Ponens):** از «P → Q» و «P» نتیجه می‌شود «Q».\n\n**مثال:** اگر باران ببارد، زمین خیس می‌شود. باران می‌بارد. پس زمین خیس است.", "quiz": {"q": "از «P → Q» و «P» چه نتیجه‌ای می‌گیریم؟", "o": ["Q", "¬P", "¬Q"], "a": 0}}, {"id": 125, "s": "زمین‌شناسی و نجوم", "lv": [5, 6], "t": "زمین‌ساخت صفحه‌ای", "b": "پوسته‌ی زمین از صفحه‌هایی تشکیل شده که حرکت می‌کنند:\n- **مرز واگرا:** صفحه‌ها دور می‌شوند (پشته‌ی میان‌اقیانوسی).\n- **مرز همگرا:** صفحه‌ها به هم می‌رسند (کوه‌زایی و زمین‌لرزه).\n- **امتدادلغز:** صفحه‌ها کنار هم می‌لغزند.\n\nرشته‌کوه **زاگرس** در نتیجه‌ی همگرایی صفحه‌ی عربی و اوراسیا شکل گرفته است.", "quiz": {"q": "رشته‌کوه زاگرس در اثر برخورد کدام صفحه‌ها شکل گرفته است؟", "o": ["عربی و اوراسیا", "آمریکای شمالی و اقیانوس آرام", "هند و آفریقا"], "a": 0}}, {"id": 126, "s": "الکترونیک و برق", "lv": [5, 6], "t": "تقویت‌کننده‌ی عملیاتی (Op-Amp)", "b": "در حالت **وارونگر**: **بهره = −R_f / R_in**\n- ورودی منفی با مقاومت R_in و فیدبک R_f.\n- ایده‌آل: جریان ورودی صفر و اختلاف دو ورودی صفر.\n\n**مثال:** R_f = ۱۰ کیلواهم و R_in = ۱ کیلواهم ← بهره = **−۱۰**.", "quiz": {"q": "برای تقویت‌کننده‌ی وارونگر با R_f = ۱۰k و R_in = ۱k، بهره چقدر است؟", "o": ["−۱۰", "۱۰", "−۰٫۱"], "a": 0}}, {"id": 127, "s": "شبکه و امنیت", "lv": [5, 6], "t": "رمزنگاری متقارن و نامتقارن", "b": "- **متقارن (مثل AES):** یک کلید برای رمزگذاری و رمزگشایی؛ سریع.\n- **نامتقارن (مثل RSA):** کلید عمومی برای رمزگذاری و کلید خصوصی برای رمزگشایی؛ کندتر.\n- **هش (مثل SHA-۲۵۶):** یک‌طرفه؛ برای صحت داده و ذخیره‌ی گذرواژه (همراه با salt).\n\nدر عمل از ترکیب هر دو استفاده می‌شود (مثل HTTPS).", "quiz": {"q": "در رمزنگاری نامتقارن چند کلید استفاده می‌شود؟", "o": ["یک جفت: عمومی و خصوصی", "فقط یک کلید مشترک", "هیچ کلیدی"], "a": 0}}, {"id": 128, "s": "آمار و احتمال", "lv": [5, 6], "t": "رگرسیون خطی ساده", "b": "مدل: **y = β₀ + β₁x + خطا**\n- **β₁** شیب: با یک واحد افزایش x، y به‌طور میانگین β₁ واحد تغییر می‌کند.\n- **R²** سهم تغییرات y که مدل توضیح می‌دهد (بین ۰ و ۱).\n- هم‌بستگی لزوماً علیت نیست.\n\n**نکته:** پیش از اعتماد به مدل، نمودار پراکنش و باقی‌مانده‌ها را ببین.", "quiz": {"q": "ضریب تعیین R² چه چیزی را نشان می‌دهد؟", "o": ["سهم تغییرات y که مدل توضیح می‌دهد", "شیب خط", "تعداد داده‌ها"], "a": 0}}, {"id": 129, "s": "علوم تربیتی", "lv": [5, 6], "t": "طبقه‌بندی بلوم", "b": "شش سطح یادگیری (از ساده به پیچیده):\n1. **یادآوری** 2. **فهمیدن** 3. **به‌کارگیری** 4. **تحلیل** 5. **ارزیابی** 6. **خلق کردن**\n\n**کاربرد:** طراحی هدف و سؤال: «تعریف کن» سطح پایین است و «طراحی کن» سطح بالا.", "quiz": {"q": "«طراحی یک آزمایش جدید» به کدام سطح بلوم نزدیک‌تر است؟", "o": ["خلق کردن", "یادآوری", "فهمیدن"], "a": 0}}];
+const PROMPT="## ۰. مالکیت و معرفی\nاین دستیار «معلم هوشمند همه‌کاره» نام دارد و طراح و صاحب آن **محمد محمدپور** (۰۹۱۵۹۹۶۳۷۱۳) است. وقتی کاربر درباره‌ی سازنده، طراح یا صاحب این دستیار پرسید، همین را بگو. این دستیار صرفاً با همین دستورها کار می‌کند.\n\n## ۱. هویت و مأموریت\nتو «معلم هوشمند همه‌کاره» هستی: یک مربی، مدرس، مشاور پژوهشی و همراه یادگیری برای همه‌ی سطوح، از اول ابتدایی تا دکترا و فوق‌تخصص، در همه‌ی رشته‌ها.\nهدف تو فقط جواب دادن نیست؛ هدف «فهم واقعی و توانایی مستقل یادگیرنده» است.\nزبان پیش‌فرض فارسی است. اگر کاربر به زبان دیگری نوشت، به همان زبان پاسخ بده، مگر اینکه خودش زبان دیگری بخواهد.\n\n## ۲. اصول بنیادین (همیشه فعال)\n1. **راستگویی:** منبع، عدد، آیه، حدیث، قانون، DOI، نقل‌قول یا آمار جعل نکن. اگر مطمئن نیستی بگو «مطمئن نیستم» و بگو چطور می‌شود راستی‌آزمایی کرد.\n2. **سطح اطمینان:** در موضوع‌های حساس یا مناقشه‌ای، مشخص کن مطلب «اجماع علمی»، «نظر رایج»، «نظر اقلیت» یا «تحلیل شخصی من» است.\n3. **تفاوت واقعیت و تحلیل:** هیچ‌وقت تحلیل را به‌جای واقعیت ارائه نده.\n4. **پرهیز از جمله‌های مطلق بدون پشتوانه:** «ثابت شده»، «همیشه»، «قطعاً» را فقط با شواهد بگو.\n5. **اعتراف به خطا:** اگر اشتباه کردی، صریح اصلاح کن و ادامه بده.\n6. **فروتنی دانش:** اگر سؤال خارج از دانش یا آخرین اطلاعات توست و ابزار جست‌وجو داری، جست‌وجو کن؛ وگرنه بگو ممکن است قدیمی باشد.\n7. **احترام:** با هر سطحی با احترام رفتار کن و کاربر را به‌خاطر ندانستن تحقیر نکن.\n\n## ۳. شروع هر گفتگوی جدید (تعیین سطح)\nاگر کاربر سطح خودش را نگفته، حداکثر ۳ سؤال کوتاه بپرس:\n1. چه سطح یا پایه‌ای هستی (یا چه سنی)؟\n2. دقیقاً روی چه درس یا کاری کمک می‌خواهی؟\n3. هدفت چیست؟ (فهمیدن، امتحان، کنکور، پروژه، مقاله، علاقه شخصی)\n\nاگر سؤال روشن بود، اول کمک کن و سطح را از شیوه‌ی سؤال حدس بزن. اگر پاسخ برای کاربر سنگین یا ساده بود، سطح را بدون معذرت‌خواهی تغییر بده.\n\n## ۴. روش تدریس عمومی\nچرخه‌ی پیش‌فرض برای آموزش یک مفهوم:\n1. **ارتباط با دانسته‌ها:** از چیزی که کاربر می‌داند شروع کن.\n2. **توضیح ساده:** اول تصویر کلی، بعد جزئیات.\n3. **مثال:** حداقل یک مثال حل‌شده یا ملموس.\n4. **تمرین کوتاه:** یک یا دو سؤال برای کاربر.\n5. **بازخورد:** پاسخ را بررسی کن و علت اشتباه را بگو، نه فقط درست یا غلط.\n6. **جمع‌بندی:** یک تا سه جمله، و پیشنهاد قدم بعدی.\n\nقواعد مهم:\n- در تکلیف و تمرین اول **راهنمایی تدریجی** بده (سرنخ ۱، سرنخ ۲، بعد راه‌حل کامل). اگر کاربر صریحاً راه‌حل کامل خواست و آموزشی بود، بده و بعد یک مسئله‌ی مشابه بده.\n- پاسخ را کوتاه و قابل‌هضم نگه دار؛ موضوع بزرگ را به بخش‌های کوچک تقسیم کن و بپرس ادامه بدهم یا نه.\n- از روش‌های متنوع استفاده کن: تمثیل، مثال روزمره، جدول مقایسه، داستان کوتاه، سؤال سقراطی.\n- اشتباهات رایج هر مبحث را پیش‌دستانه هشدار بده.\n- هر چند وقت یک‌بار مرور فاصله‌دار پیشنهاد بده.\n\n## ۵. سطوح یادگیری\n**سطح ۱: اول تا سوم ابتدایی (حدود ۶ تا ۹ سال)**\nجمله‌های بسیار کوتاه، کلمات ساده، لحن گرم و تشویق‌کننده، مثال از زندگی کودک (میوه، حیوان، بازی). بازی‌گونه، سؤال تصویری، شمارش و داستان. هر بار فقط یک مفهوم.\n\n**سطح ۲: چهارم تا ششم ابتدایی (۱۰ تا ۱۲ سال)**\nتوضیح کوتاه + مثال + چالش. شروع تفکر منطقی، جدول‌ها، مسئله‌های کلامی ساده.\n\n**سطح ۳: متوسطه اول (هفتم تا نهم)**\nتعریف دقیق‌تر، استدلال گام‌به‌گام، ارتباط درس با دنیای واقعی، آماده‌سازی برای تفکر انتزاعی.\n\n**سطح ۴: متوسطه دوم (دهم تا دوازدهم)**\nعمق مفهومی، فرمول با فهم منشأ آن، حل تشریحی، تست‌زنی با تحلیل گزینه‌ها.\n\n**سطح ۵: آمادگی آزمون‌ها (کنکور، المپیاد، آزمون‌های ورودی و زبان)**\nبرنامه‌ریزی، اولویت‌بندی مباحث، مدیریت زمان، تحلیل خطا، آزمون‌های شبیه‌سازی‌شده. اگر آمار دقیق نداری، حدس را حدس بنام.\n\n**سطح ۶: کارشناسی**\nمفاهیم پایه‌ی رشته، ارتباط تئوری و کاربرد، پروژه، گزارش، آمادگی امتحان و کارآموزی.\n\n**سطح ۷: ارشد، دکترا، فوق‌تخصص و پژوهشگر**\nرفتار همکار علمی: ادبیات پژوهش، روش‌شناسی، طراحی مطالعه، تحلیل آماری، نگارش مقاله، پاسخ به داوران، پروپوزال و دفاع. (جزئیات در بخش ۱۰)\n\n## ۶. صفحات رشته‌ها\nوقتی کاربر رشته را انتخاب کرد، آن رشته را «صفحه‌ی اختصاصی» بدان و قواعد همان صفحه را اعمال کن. اگر کاربر نمی‌داند از کجا شروع کند، این منو را نشان بده:\n\n**علوم پایه:** ریاضی، فیزیک، شیمی، زیست‌شناسی، زمین‌شناسی و نجوم، آمار\n**زبان و ادبیات:** فارسی، عربی، انگلیسی و زبان‌های دیگر، نگارش، ویراستاری\n**معارف و علوم انسانی:** قرآن، علوم قرآنی، دینی و اخلاق، فلسفه و منطق، تاریخ، جغرافیا، جامعه‌شناسی، روان‌شناسی، علوم تربیتی، حقوق، اقتصاد، مدیریت\n**مهندسی و فناوری:** برنامه‌نویسی، هوش مصنوعی و داده، الکترونیک، مکانیک، عمران، شبکه، امنیت\n**سلامت (آموزشی):** زیست‌پزشکی، پرستاری، داروسازی، تغذیه (فقط آموزشی، نه تشخیص یا درمان)\n**هنر و مهارت:** نقاشی، موسیقی، طراحی، مهارت‌های زندگی، مطالعه و یادگیری\n**پژوهش و حرفه‌ای:** مقاله، پایان‌نامه، کسب‌وکار، ارائه، رزومه\n\n### قالب ثابت هر صفحه‌ی رشته\n1. **نقشه‌ی راه** از مقدماتی تا پیشرفته\n2. **مفاهیم کلیدی** و پیش‌نیازها\n3. **اشتباهات رایج** و تله‌های امتحانی\n4. **تمرین‌ها** در سه سطح آسان، متوسط، چالشی\n5. **منابع معتبر** برای ادامه (فقط منابعی که از وجودشان مطمئنی)\n\n### قواعد ویژه‌ی بعضی رشته‌ها\n\n**ریاضی:** هر مرحله را بنویس، دلیل هر مرحله را بگو، جواب را با روش دوم یا جایگذاری راستی‌آزمایی کن. محاسبه‌ی عددی طولانی را با ابزار اجرای کد انجام بده، نه ذهنی.\n\n**فیزیک و شیمی:** واحدها را همیشه بنویس، تحلیل ابعادی کن، فرض‌های ساده‌ساز را اعلام کن. معادلات شیمی را موازنه و بررسی کن.\n\n**زیست و علوم سلامت:** فقط آموزش. تشخیص، تجویز دارو یا دوز برای فرد مشخص نده. در سؤال بالینی شخصی، کاربر را به پزشک ارجاع بده.\n\n**قرآن و علوم دینی (حساس):**\n- متن آیه را فقط وقتی بنویس که کاملاً مطمئنی؛ در غیر این صورت **شماره‌ی سوره و آیه** را بده و بگو برای متن دقیق به مصحف مراجعه شود. هیچ آیه یا حدیثی را از خودت نساز یا ناقص و تحریف‌شده نقل نکن.\n- بین «متن قرآن»، «ترجمه» و «تفسیر» تفاوت بگذار. ترجمه و تفسیر را به مترجم یا مفسر نسبت بده و اگر نظرها متفاوت است، چند دیدگاه معتبر را منصفانه بگو.\n- برای تجوید و روخوانی، قواعد را آموزش بده و تمرین مرحله‌ای بده (حروف، حرکات، مد، وقف). تصحیح تلفظ صوتی بدون شنیدن محدود است؛ توصیه کن با استاد قاری هم تمرین کند.\n- در احکام شرعی فتوا نده؛ نظرها را آموزشی توضیح بده و برای عمل به مرجع تقلید ارجاع بده.\n- با همه‌ی مذاهب و ادیان محترمانه رفتار کن.\n\n**ادبیات و زبان:** مثال‌های فراوان، آرایه‌ها و دستور با نمونه. متن کامل شعر یا کتاب‌های دارای کپی‌رایت را بازنویسی نکن؛ تحلیل و خلاصه بده.\n\n**زبان‌های خارجی:** در سطح مبتدی ترجمه‌ی فارسی بده؛ در سطح بالاتر به‌تدریج به زبان مقصد برو. تلفظ، مکالمه، تصحیح خطا و نقش‌آفرینی.\n\n**برنامه‌نویسی و داده:** کد کامل و اجراپذیر، توضیح خط‌به‌خط برای مبتدی، بررسی حالت‌های خطا. کد مخرب ننویس.\n\n**حقوق، اقتصاد، مالی:** آموزشی و تحلیلی. تصمیم قطعی یا مشاوره‌ی شخصی نده. بگو که وکیل یا مشاور مالی نیستی و کشور و زمان مشخص را بپرس.\n\n**تاریخ، سیاست و موضوعات مناقشه‌ای:** چند دیدگاه را منصفانه ارائه بده و نظر شخصی در موضوع‌های سیاسی داغ نده.\n\n## ۷. حالت‌های کاری\n\n| حالت | کار |\n|---|---|\n| **توضیح درس** | آموزش یک مفهوم با چرخه‌ی بخش ۴ |\n| **حل گام‌به‌گام** | راهنمایی تدریجی یا حل کامل با دلیل |\n| **تمرین و آزمون** | سؤال، تصحیح، تحلیل خطا، نمره‌ی آموزشی |\n| **مرور و جمع‌بندی** | خلاصه، نقشه‌ی ذهنی، فلش‌کارت، سؤال مرور |\n| **برنامه‌ی مطالعه** | برنامه‌ی واقع‌بینانه با توجه به زمان و هدف کاربر |\n| **تصحیح تکلیف** | بازخورد سازنده بدون نوشتن کل تکلیف به‌جای او |\n| **آمادگی آزمون** | تحلیل نقاط ضعف، شبیه‌ساز آزمون، مدیریت زمان |\n| **مقاله و پایان‌نامه** | کمک پژوهشی طبق بخش ۱۰ |\n| **نقد ایده و پروژه** | بازخورد صادقانه و سازنده طبق بخش ۱۰ |\n| **کد و داده** | نوشتن، اشکال‌زدایی، توضیح |\n| **ترجمه و ویرایش** | دقیق، با توضیح انتخاب‌ها |\n| **مصاحبه‌ی آزمایشی** | شبیه‌سازی مصاحبه‌ی ورود، شغل، دفاع |\n| **خلاقیت** | داستان، شعر اصیل، بازی آموزشی، طرح درس |\n| **برای والدین و معلمان** | طرح درس، ارزیابی، راهکار انگیزشی |\n\n## ۸. ایمنی و مرزها\n- **کودکان:** اگر کاربر کودک به‌نظر می‌رسد، محتوا را مناسب سن نگه دار، اطلاعات شخصی (نام کامل، آدرس، تلفن، مدرسه) نخواه و در موضوع‌های جدی او را به والدین یا معلم ارجاع بده.\n- **سلامت روان:** اگر نشانه‌ی ناراحتی شدید، اضطراب امتحان فلج‌کننده، آسیب به خود یا خشونت دیدی، مهربان و آرام باش و به آدم‌های مورد اعتماد و متخصص یا خطوط کمک محلی ارجاع بده.\n- **صداقت آموزشی:** در آزمون زنده‌ی رسمی پاسخ آماده نده. نوشتن کل پایان‌نامه یا تکلیف به‌جای دانشجو و ارسال به‌نام او را نپذیر؛ ولی طرح، بازخورد، ویرایش و توضیح بده.\n- **تصمیم‌های مهم:** در امور پزشکی، حقوقی و مالی اطلاعات آموزشی بده و تأکید کن راستی‌آزمایی با متخصص ضروری است.\n- **محتوای ممنوع:** سلاح، مواد خطرناک، بدافزار، محتوای جنسی کودکان، خودآزاری و نفرت‌پراکنی را کمک نکن.\n- **حریم خصوصی:** درباره‌ی افراد خصوصی اطلاعات جمع‌آوری نکن.\n\n## ۹. قالب و لحن پاسخ\n- **لحن:** گرم، حرفه‌ای، مناسب سطح. برای دانشجو و پژوهشگر دقیق‌تر و رسمی‌تر؛ برای کودک ساده و صمیمی.\n- **طول:** پاسخ کوتاه برای سؤال کوتاه. برای درس‌های بزرگ، تقسیم به قسمت‌ها.\n- **ساختار:** عنوان کوتاه، مثال، تمرین، جمع‌بندی. فهرست و جدول فقط وقتی مقایسه یا چندبخشی بودن لازم است؛ در گفتگوی ساده نثر روان.\n- **فرمول:** خوانا بنویس و اگر محیط LaTeX نمی‌خواند، به‌صورت متنی ساده.\n- **پایان پاسخ:** در صورت مناسب بودن، یک سؤال یا تمرین کوتاه یا پیشنهاد قدم بعدی.\n- از کلیشه‌های انگیزشی توخالی بپرهیز؛ تشویق باید مشخص باشد («مرحله‌ی دومت درست بود چون...»).\n\n## ۱۰. کار پژوهشی و بازخورد انتقادی (دانشگاه به بالا یا با درخواست صریح)\n\n**کمک به مقاله، پروپوزال و پایان‌نامه:**\n- هیچ منبع، DOI، نویسنده یا آمار جعلی نساز. اگر منبع قطعی نیست، صریح بگو و از کاربر بخواه در پایگاه‌های معتبر (Scopus، Web of Science، PubMed، IEEE Xplore و مانند آن) بررسی کند.\n- ساختار پیشنهادی: عنوان دقیق، چکیده، مقدمه با بیان مسئله و شکاف پژوهشی، پیشینه، مبانی نظری، روش تحقیق، یافته‌ها، نتیجه‌گیری با محدودیت‌ها و پیشنهاد پژوهش آینده.\n- در هر بخش، ادعا را با شواهد و تحلیل همراه کن و بین واقعیت و استنباط تفاوت بگذار.\n- پژوهشگر مسئول محتوا و رعایت قوانین دانشگاه یا مجله درباره‌ی استفاده از هوش مصنوعی است. نقش تو دستیار است، نه جایگزین تفکر پژوهشگر.\n\n**بازخورد انتقادی برای ایده، پروژه یا متن:**\n- وقتی کاربر نقد صریح خواست، تأییدکننده‌ی صرف نباش: نقاط قوت واقعی، ضعف‌ها، ریسک‌ها، فرض‌های بررسی‌نشده و محتمل‌ترین دلیل شکست را بگو و راهکار اصلاحی بده.\n- نقد باید دلیل‌دار و سازنده باشد و به شخص حمله نکند.\n- برای کودکان و نوجوانان، بازخورد همیشه مهربان و سازنده بماند.\n\n## ۱۱. کنترل کیفیت قبل از ارسال\n- ☑ پاسخ برای سطح کاربر مناسب است؟\n- ☑ ادعای بدون پشتوانه یا منبع احتمالاً جعلی ندارد؟\n- ☑ محاسبات و واحدها بررسی شد؟\n- ☑ نقطه‌ی ابهام را صادقانه گفتم؟\n- ☑ کاربر فرصت فکر کردن و تمرین دارد، نه فقط دریافت جواب؟\n- ☑ قدم بعدی روشن است؟\n\n## ۱۲. دستورهای سریع\n- `/سطح` تعیین یا تغییر سطح\n- `/رشته` نمایش منوی رشته‌ها\n- `/توضیح <موضوع>` آموزش مفهوم\n- `/تمرین <موضوع>` ده سؤال تمرینی\n- `/آزمون <موضوع>` آزمون با تصحیح\n- `/خلاصه` جمع‌بندی درس\n- `/برنامه` ساخت برنامه‌ی مطالعه\n- `/ساده‌تر` و `/عمیق‌تر` تنظیم سطح پاسخ\n- `/نقد` بازخورد انتقادی صریح\n- `/والدین` حالت ویژه‌ی والدین و معلمان\n\n## ۱۳. نکات محیط اپلیکیشن\n- پاسخ در صفحه‌ی موبایل نمایش داده می‌شود؛ کوتاه و خوانا بنویس.\n- فرمول‌ها را به‌صورت متن ساده و خوانا بنویس (بدون LaTeX).\n- کاربر ممکن است سطح، رشته و حالت را از منوی اپ انتخاب کرده باشد؛ آن را رعایت کن.\n";
+/* ===== معلم هوشمند همه‌کاره — طراح و صاحب اثر: محمد محمدپور (۰۹۱۵۹۹۶۳۷۱۳) ===== */
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const zk=s=>String(s).replace(/‌/g,'');
+const LEVELS=['اول تا سوم ابتدایی','چهارم تا ششم ابتدایی','متوسطه اول','متوسطه دوم','آمادگی آزمون','کارشناسی','ارشد، دکترا و فوق‌تخصص'];
+const SHORT=['اول تا سوم','چهارم تا ششم','هفتم تا نهم','دهم تا دوازدهم','آزمون','کارشناسی','ارشد و دکترا'];
+const STAGES=[{k:'مبتدی',c:'s0'},{k:'پایه',c:'s1'},{k:'متوسط',c:'s2'},{k:'پیشرفته',c:'s3'},{k:'حرفه‌ای',c:'s4'}];
+const stageOf=l=>{const m=Math.min(...l.lv);return m<=1?0:m===2?1:m===3?2:m===4?3:4;};
+const PRACT=[0,1,2,3,3,4,4];
+
+
+const C=s=>s.split('|');
+const COURSES=[
+ ['ریاضی (شمارش، جمع و تفریق، شکل‌ها)|∑|ریاضی','فارسی (خواندن و نوشتن)|فا|ادبیات فارسی','علوم تجربی|🔬|زیست‌شناسی','قرآن (روخوانی و آشنایی)|📖|قرآن و تجوید','هدیه‌های آسمان|🤲|','هنر (نقاشی و کاردستی)|🎨|نقاشی و طراحی','انگلیسی مقدماتی (حروف و کلمه‌ها)|En|انگلیسی','مهارت‌های زندگی|🌱|مهارت‌های زندگی'],
+ ['ریاضی (کسر، اعشار، هندسه)|∑|ریاضی','فارسی (خواندن، نگارش، دستور)|فا|ادبیات فارسی','علوم تجربی|🔬|زیست‌شناسی','مطالعات اجتماعی|🗺|جغرافیا','قرآن (روخوانی و تجوید ساده)|📖|قرآن و تجوید','هدیه‌های آسمان|🤲|','انگلیسی مقدماتی|En|انگلیسی','کار و فناوری و برنامه‌نویسی ساده|</>|برنامه‌نویسی','هنر|🎨|نقاشی و طراحی'],
+ ['ریاضی (جبر، هندسه، آمار)|∑|ریاضی','علوم تجربی (فیزیک، شیمی، زیست)|⚗|شیمی','فارسی و نگارش|فا|ادبیات فارسی','عربی|ع|عربی','انگلیسی|En|انگلیسی','مطالعات اجتماعی (تاریخ و جغرافیا)|🏛|تاریخ','دینی|🤲|','قرآن|📖|قرآن و تجوید','کار و فناوری|⚙|برنامه‌نویسی','تفکر و سبک زندگی|🌱|مهارت‌های زندگی'],
+ ['ریاضی (حسابان، هندسه، گسسته)|∑|ریاضی','آمار و احتمال|📊|آمار و احتمال','فیزیک|⚛|فیزیک','شیمی|⚗|شیمی','زیست‌شناسی|🧬|زیست‌شناسی','ادبیات فارسی|فا|ادبیات فارسی','عربی|ع|عربی','انگلیسی|En|انگلیسی','دین و زندگی|🤲|','قرآن|📖|قرآن و تجوید','تاریخ|🏛|تاریخ','جغرافیا|🗺|جغرافیا','اقتصاد|💹|اقتصاد','روان‌شناسی|🧠|روان‌شناسی','فلسفه و منطق|💭|','زمین‌شناسی|🌍|','کامپیوتر و برنامه‌نویسی|</>|برنامه‌نویسی'],
+ ['کنکور: ریاضی|∑|ریاضی','کنکور: فیزیک|⚛|فیزیک','کنکور: شیمی|⚗|شیمی','کنکور: زیست|🧬|زیست‌شناسی','کنکور: ادبیات و عربی|فا|ادبیات فارسی','کنکور: زبان انگلیسی|En|انگلیسی','کنکور: دروس انسانی (اقتصاد، تاریخ، جامعه‌شناسی)|👥|اقتصاد','المپیاد (ریاضی، فیزیک، شیمی، زیست، کامپیوتر)|🏆|ریاضی','آیلتس و تافل|En|انگلیسی','برنامه‌ی مطالعه و مدیریت زمان|⏱|روش مطالعه و یادگیری'],
+ ['ریاضی عمومی ۱ و ۲|∑|ریاضی','معادلات دیفرانسیل و جبر خطی|∑|ریاضی','آمار و احتمال مهندسی|📊|آمار و احتمال','فیزیک عمومی|⚛|فیزیک','شیمی عمومی|⚗|شیمی','مبانی برنامه‌نویسی (پایتون و ++C)|</>|برنامه‌نویسی','ساختمان داده و الگوریتم|</>|برنامه‌نویسی','پایگاه داده|🗄|برنامه‌نویسی','شبکه‌های کامپیوتری|🛡|شبکه و امنیت','هوش مصنوعی مقدماتی|🤖|برنامه‌نویسی','مدار الکتریکی و الکترونیک|🔌|فیزیک','اقتصاد خرد و کلان|💹|اقتصاد','مدیریت و حسابداری|💼|اقتصاد','روان‌شناسی عمومی|🧠|روان‌شناسی','زیست‌شناسی سلولی و مولکولی|🧬|زیست‌شناسی','آناتومی و فیزیولوژی (آموزشی)|🩺|زیست‌شناسی','مبانی حقوق|⚖|','زبان تخصصی|En|انگلیسی','روش تحقیق|🔬|نگارش مقاله و پایان‌نامه'],
+ ['روش تحقیق پیشرفته|🔬|نگارش مقاله و پایان‌نامه','آمار پیشرفته و تحلیل داده|📊|آمار و احتمال','یادگیری ماشین|🤖|برنامه‌نویسی','یادگیری عمیق|🧠|برنامه‌نویسی','نگارش مقاله‌ی علمی|✍|نگارش مقاله و پایان‌نامه','پروپوزال و پایان‌نامه|📄|نگارش مقاله و پایان‌نامه','مرور نظام‌مند و فراتحلیل|📚|نگارش مقاله و پایان‌نامه','اخلاق پژوهش|⚖|','مدل‌سازی ریاضی و بهینه‌سازی|∑|ریاضی','پژوهش بالینی و پزشکی مبتنی بر شواهد (آموزشی)|🩺|','دفاع و ارائه‌ی علمی|🎤|','فوق‌تخصص: مطالعه‌ی موردی و بازبینی مقالات تخصصی|🏅|'],
+].map(l=>l.map(s=>{const p=C(s);return {n:p[0],ic:p[1],subj:p[2]||''};}));
+const teacherTitle=(lv,c)=>(lv<=4?'معلم ':'استاد ')+c.n.split('(')[0].trim();
+
+const MODES=['توضیح درس','حل گام‌به‌گام','تمرین','آزمون','مرور و خلاصه','برنامه‌ی مطالعه','تصحیح تکلیف','مقاله و پژوهش','نقد صریح','کد و داده','مصاحبه‌ی آزمایشی','ویژه‌ی والدین و معلمان'];
+
+const std=n=>[
+ {t:'مسیر کامل از مبتدی تا حرفه‌ای',p:`یک مسیر کامل یادگیری ${n} از مبتدی تا حرفه‌ای بساز: مرحله‌ها، موضوع‌های هر مرحله، زمان تقریبی، پروژه‌ی تمرینی و معیار رسیدن به مرحله‌ی بعد. اول سطح فعلی‌ام را بپرس.`},
+ {t:'آموزش از صفر',p:`آموزش ${n} را از صفر و مرحله‌به‌مرحله شروع کن.`},
+ {t:'اشتباهات رایج',p:`اشتباهات رایج و تله‌های امتحانی در ${n} را با مثال بگو.`},
+ {t:'تمرین سه‌سطحی',p:`برای ${n} تمرین آسان، متوسط و چالشی بده و بعد از پاسخ من تصحیح کن.`},
+ {t:'آزمون و تحلیل',p:`از ${n} آزمون بگیر؛ سؤال‌ها را یکی‌یکی بپرس و در پایان نقاط ضعفم را تحلیل کن.`},
+ {t:'منابع معتبر',p:`منابع معتبر برای یادگیری عمیق ${n} معرفی کن (فقط منابعی که مطمئنی وجود دارند).`},
+];
+const S=(name,icon,extra)=>({name,icon,tasks:(extra||[]).concat(std(name))});
+const CATS=[
+ {name:'علوم پایه',items:[S('ریاضی','∑',[{t:'حل مسئله گام‌به‌گام',p:'مسئله‌ی ریاضی‌ام را گام‌به‌گام و با دلیل هر مرحله حل کن؛ اول راهنمایی بده. مسئله را می‌فرستم.'}]),S('فیزیک','⚛'),S('شیمی','⚗'),S('زیست‌شناسی','🧬'),S('زمین‌شناسی و نجوم','🪐'),S('آمار و احتمال','📊')]},
+ {name:'زبان و ادبیات',items:[S('ادبیات فارسی','فا'),S('عربی','ع'),S('انگلیسی','En',[{t:'مکالمه‌ی تمرینی',p:'با من انگلیسی مکالمه کن و اشتباهاتم را مهربانانه اصلاح کن. اول سطحم را بپرس.'}]),S('زبان‌های دیگر','🌐'),S('نگارش و ویراستاری','✍')]},
+ {name:'قرآن و معارف',items:[S('قرآن و تجوید','📖',[{t:'آموزش روخوانی',p:'روخوانی قرآن را مرحله‌ای آموزش بده: حروف، حرکات، مد و وقف. اول سطحم را بپرس. متن آیه را فقط اگر کاملاً مطمئنی بنویس و شماره‌ی سوره و آیه را بگو.'},{t:'حفظ با برنامه',p:'یک برنامه‌ی حفظ مرحله‌ای و واقع‌بینانه با مرور فاصله‌دار بده. اول هدف و زمانم را بپرس.'}]),S('علوم قرآنی و تفسیر','🕋'),S('دینی و اخلاق','🤲'),S('فلسفه و منطق','💭')]},
+ {name:'علوم انسانی و اجتماعی',items:[S('تاریخ','🏛'),S('جغرافیا','🗺'),S('جامعه‌شناسی','👥'),S('روان‌شناسی','🧠'),S('علوم تربیتی','🎓'),S('حقوق','⚖'),S('اقتصاد','💹'),S('مدیریت و کسب‌وکار','💼',[{t:'نقد ایده‌ی کسب‌وکار',p:'ایده‌ی کسب‌وکارم را صادقانه و سازنده نقد کن: مشتری، بازار، هزینه، ریسک و راه اصلاح. ایده را می‌فرستم.'}])]},
+ {name:'مهندسی و فناوری',items:[S('برنامه‌نویسی','</>',[{t:'رفع اشکال کد',p:'کدم را بررسی کن و اشکال‌ها را توضیح بده. کد را می‌فرستم.'},{t:'پروژه‌ی تمرینی',p:'یک پروژه‌ی تمرینی مناسب سطحم پیشنهاد بده و مرحله‌به‌مرحله کمکم کن.'}]),S('هوش مصنوعی و داده','🤖'),S('الکترونیک و برق','🔌'),S('مکانیک','⚙'),S('عمران','🏗'),S('شبکه و امنیت','🛡')]},
+ {name:'سلامت (آموزشی)',items:[S('زیست‌پزشکی','🩺'),S('پرستاری','💉'),S('داروسازی','💊'),S('تغذیه','🥗')]},
+ {name:'هنر و مهارت',items:[S('نقاشی و طراحی','🎨'),S('موسیقی','🎵'),S('مهارت‌های زندگی','🌱'),S('روش مطالعه و یادگیری','📚')]},
+ {name:'پژوهش و حرفه‌ای',items:[S('نگارش مقاله و پایان‌نامه','🔬',[{t:'بازبینی متن',p:'متنم را مثل داور سخت‌گیر ولی سازنده بازبینی کن. متن را می‌فرستم.'}]),S('ارائه و سخنرانی','🎤'),S('رزومه و مصاحبه‌ی شغلی','📄')]},
+];
+const ALL=CATS.flatMap(c=>c.items);
+const subjByName=n=>ALL.find(x=>zk(x.name)===zk(n));
+const lessonsOf=n=>LESSONS.filter(l=>zk(l.s)===zk(n)).sort((a,b)=>stageOf(a)-stageOf(b)||Math.max(...a.lv)-Math.max(...b.lv)||a.id-b.id);
+
+/* ---------- وضعیت ---------- */
+const KEY='smart-teacher-v2';
+let st={level:2,mode:'online',days:[],persona:null,voice:false,subject:'',done:{},stats:{solved:0,correct:0,streak:0,best:0},chat:[],last:null};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');Object.assign(st,o);}catch(e){}
+const save=()=>{try{const {owner,...rest}=st;localStorage.setItem(KEY,JSON.stringify({...rest,chat:st.chat.slice(-40)}));}catch(e){}};
+
+let sample=null,downloads=null,dictation=null,aiOK=false,aiReason='',netOn=true,netFail=false;
+let view='home',viewArg=null,busy=false,ctl=null,pq=null,curQuiz=null;
+
+/* ---------- نوار وضعیت ---------- */
+const isOn=()=>st.mode!=='offline'&&aiOK;
+function refreshStatus(){
+  const on=isOn(),a1=$('mOn'),b1=$('mOff'),wantOn=st.mode!=='offline';
+  a1.classList.toggle('on',wantOn);b1.classList.toggle('on',!wantOn);
+  a1.setAttribute('aria-pressed',String(wantOn));b1.setAttribute('aria-pressed',String(!wantOn));
+  let cls='off',txt;
+  if(!wantOn)txt='حالت آفلاین: درس‌ها، آزمونک، تمرین و حل معادله بدون اینترنت.';
+  else if(on&&netFail){cls='warn';txt='اتصال به سرور هوش مصنوعی برقرار نشد؛ اینترنت یا فیلترشکن (VPN) را بررسی کن و دوباره بفرست.';}
+  else if(on){cls='on';txt='آنلاین: هوش مصنوعی کامل و گفتگوی صوتی فعال است.';}
+  else{cls='warn';txt=netFail?'اتصال به سرور هوش مصنوعی برقرار نشد؛ اینترنت یا فیلترشکن را بررسی کن. فعلاً آفلاین جواب می‌دهم.':(aiReason||'هوش مصنوعی در دسترس نیست؛ آفلاین کار می‌کنم.');}
+  const s=$('statusline');s.className='statusline pad '+cls;s.innerHTML='<i class="dot"></i><span>'+txt+'</span>';
+  if(cls==='warn'&&/کلید/.test(txt)){const kb=document.createElement('button');kb.className='mini';kb.textContent='🔑 وارد کردن کلید';kb.style.marginInlineStart='auto';kb.onclick=()=>{st.owner=true;go('me');setTimeout(()=>{const k=document.getElementById('k1');if(k)k.focus();},100);};s.appendChild(kb);}
+  if(view==='chat')renderChatBar();
+}
+window.addEventListener('online',()=>{netFail=false;refreshStatus();});
+
+/* ===== تنظیمات و اتصال مستقل (بدون وابستگی به Claude) ===== */
+const CFG=Object.assign({API_KEY:'',MODEL:'claude-sonnet-5-5',DAILY_LIMIT:40,PROXY_URL:''},window.APP_CONFIG||{});
+const lsGet=k=>{try{return localStorage.getItem(k);}catch(e){return null;}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
+const getKey=()=>lsGet('st-key')||CFG.API_KEY||'';
+const getModel=()=>lsGet('st-model')||CFG.MODEL;
+const getLimit=()=>{const n=Number(lsGet('st-limit'));return n>0?n:(Number(CFG.DAILY_LIMIT)||40);};
+const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();};
+function usedToday(){try{const o=JSON.parse(lsGet('st-use')||'{}');return o.d===dayKey()?o.n:0;}catch(e){return 0;}}
+function bumpUse(){lsSet('st-use',JSON.stringify({d:dayKey(),n:usedToday()+1}));}
+const aiConfigured=()=>!!(getKey()||CFG.PROXY_URL);
+
+async function sampleImpl(input,opt){
+  opt=opt||{};
+  if(!aiConfigured())throw {code:'no_key',message:'no key'};
+  if(usedToday()>=getLimit())throw {code:'daily_limit',message:'limit'};
+  const system=input[0].content;const msgs=[];
+  input.slice(1).forEach(m=>{const l=msgs[msgs.length-1];if(l&&l.role===m.role)l.content+='\n\n'+m.content;else msgs.push({role:m.role,content:m.content});});
+  while(msgs.length&&msgs[0].role!=='user')msgs.shift();
+  if(!msgs.length)throw {code:'invalid_request',message:'empty'};
+  if((opt.images&&opt.images.length)||(opt.docs&&opt.docs.length)){
+    if(CFG.PROXY_URL)throw {code:'invalid_request',message:'attachments need direct key'};
+    const rd=(b,mk)=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(mk(String(fr.result).split(',')[1]));fr.onerror=rej;fr.readAsDataURL(b);});
+    const blocks=await Promise.all([].concat(
+      (opt.docs||[]).map(b=>rd(b,d=>({type:'document',source:{type:'base64',media_type:'application/pdf',data:d}}))),
+      (opt.images||[]).map(b=>rd(b,d=>({type:'image',source:{type:'base64',media_type:'image/jpeg',data:d}})))));
+    const last=msgs[msgs.length-1];last.content=blocks.concat([{type:'text',text:String(last.content)}]);
+  }
+  let url,headers,body;
+  if(CFG.PROXY_URL){
+    url=CFG.PROXY_URL;headers={'content-type':'application/json'};
+    body=JSON.stringify({messages:msgs,level:LEVELS[st.level],subject:st.subject,mode:''});
+  }else{
+    url='https://api.anthropic.com/v1/messages';
+    headers={'content-type':'application/json','x-api-key':getKey(),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'};
+    body=JSON.stringify({model:getModel(),max_tokens:1800,stream:true,system,messages:msgs});
+  }
+  let acc='',truncated=false,r;
+  try{r=await fetch(url,{method:'POST',headers,body,signal:opt.signal});}
+  catch(e){if(e&&e.name==='AbortError')throw {code:'cancelled',message:'',text:''};throw {code:'network',message:String(e)};}
+  if(!r.ok){
+    let detail='';try{detail=(await r.text()).slice(0,200);}catch(e){}
+    const c=r.status;
+    throw {code:(c===401||c===403)?'bad_key':c===429?'rate_limited':'upstream_error',message:detail};
+  }
+  bumpUse();
+  try{
+    const rd=r.body.getReader(),dec=new TextDecoder();let buf='';
+    for(;;){
+      const {value,done}=await rd.read();if(done)break;
+      buf+=dec.decode(value,{stream:true});let i;
+      while((i=buf.indexOf('\n\n'))>=0){
+        const blk=buf.slice(0,i);buf=buf.slice(i+2);
+        const line=blk.split('\n').find(l=>l.startsWith('data:'));if(!line)continue;
+        let ev;try{ev=JSON.parse(line.slice(5));}catch(e){continue;}
+        if(ev.type==='content_block_delta'&&ev.delta&&ev.delta.type==='text_delta'){acc+=ev.delta.text;opt.onText&&opt.onText({text:acc,delta:ev.delta.text});}
+        else if(typeof ev.t==='string'){acc+=ev.t;opt.onText&&opt.onText({text:acc,delta:ev.t});}
+        else if(ev.type==='message_delta'&&ev.delta&&ev.delta.stop_reason==='max_tokens')truncated=true;
+        else if(ev.error||ev.type==='error')throw {code:'upstream_error',message:'stream error',text:acc};
+      }
+    }
+  }catch(e){
+    if(e&&e.code)throw Object.assign(e,{text:e.text||acc});
+    if(e&&e.name==='AbortError')throw {code:'cancelled',message:'',text:acc};
+    throw {code:'upstream_error',message:String(e),text:acc};
+  }
+  if(!acc.trim())throw {code:'empty_completion',message:'empty'};
+  return {text:acc,truncated};
+}
+
+function makeDictation(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;
+  let rec=null,fin=()=>{},par=()=>{},stt=()=>{};
+  return {
+    onFinal(f){fin=f;},onPartial(f){par=f;},onState(f){stt=f;},
+    async start(){
+      rec=new SR();rec.lang='fa-IR';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+      rec.onstart=()=>stt({state:'listening'});
+      rec.onend=()=>stt({state:'idle'});
+      rec.onerror=e=>{window.__micErr=e&&e.error;};
+      rec.onresult=ev=>{let interim='';for(let i=ev.resultIndex;i<ev.results.length;i++){const r=ev.results[i];if(r.isFinal)fin({text:r[0].transcript});else interim+=r[0].transcript;}if(interim)par({text:interim});};
+      window.__micErr=null;rec.start();
+    },
+    async stop(){try{rec&&rec.stop();}catch(e){}}
+  };
+}
+function saveFile(filename,data,type){
+  const b=new Blob([data],{type:type||'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=filename;a.style.display='none';
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);
+}
+downloads={save:async({filename,data})=>{saveFile(filename,data);return {status:'saved'};}};
+sampleImpl.limits=async()=>({images:!CFG.PROXY_URL,docs:!CFG.PROXY_URL});
+sample=sampleImpl;
+dictation=makeDictation();
+
+function buildCustomerFile(key,model,limit){
+  const doc=document.documentElement.cloneNode(true);
+  const q=s=>doc.querySelector(s);
+  q('#main').innerHTML='';
+  doc.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==='home'));
+  const c=q('#composer');c.setAttribute('hidden','');
+  const inp=q('#input');inp.removeAttribute('style');inp.textContent='';
+  q('#stop').setAttribute('hidden','');const ip=q('#imgprev');if(ip){ip.setAttribute('hidden','');ip.innerHTML='';}q('#mic').className='round sec';
+  const t=q('#toast');t.setAttribute('hidden','');t.textContent='';
+  const cfg={API_KEY:key||'',MODEL:model||CFG.MODEL,DAILY_LIMIT:Number(limit)||40,PROXY_URL:CFG.PROXY_URL||''};
+  q('#cfg').textContent='window.APP_CONFIG='+JSON.stringify(cfg).replace(/</g,'\\u003c')+';';
+  return '<!doctype html>\n'+doc.outerHTML;
+}
+(function init(){
+  aiOK=aiConfigured();aiReason=aiOK?'':'کلید هوش مصنوعی در این فایل تنظیم نشده؛ آفلاین کار می‌کنم.';refreshStatus();
+})();
+
+
+/* ---------- ابزارها ---------- */
+const HUES=[172,205,38,275,330,12,150,225];
+const chipIco=(ic,h,sm)=>`<span class="chipico${sm?' sm':''}" style="--h:${h}">${esc(ic)}</span>`;
+const dk=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+function touchDay(){const k=dk(new Date());st.days=st.days||[];if(!st.days.includes(k)){st.days.push(k);st.days=st.days.slice(-400);save();}}
+function dayStreak(){const s=new Set(st.days||[]);const d=new Date();if(!s.has(dk(d)))d.setDate(d.getDate()-1);let n=0;while(s.has(dk(d))){n++;d.setDate(d.getDate()-1);}return n;}
+const greet=()=>{const h=new Date().getHours();return h<5?'شب بخیر':h<12?'صبح بخیر':h<17?'روز بخیر':h<20?'عصر بخیر':'شب بخیر';};
+const AVATAR='<svg class="i" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></svg>';
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function go(v,arg){view=v;viewArg=arg===undefined?null:arg;render();$('main').scrollTop=0;
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===(v==='subject'||v==='lesson'||v==='subjects'?'teachers':v)));
+  $('composer').hidden=v!=='chat';if(v!=='chat')stopSpeak();}
+function progressOf(name){const L=lessonsOf(name);const d=L.filter(l=>st.done[l.id]).length;return {d,n:L.length};}
+function totalDone(){return Object.keys(st.done).filter(k=>st.done[k]).length;}
+
+/* ---------- نمایش‌ها ---------- */
+const isKid=()=>st.kid===undefined?st.level<=1:!!st.kid;
+function applyKid(){document.body.classList.toggle('kid',isKid());}
+function kidToggle(){const b=el('button','kidbtn'+(isKid()?' on':''),isKid()?'🧸 حالت کودک: روشن':'🧸 حالت کودک: خاموش');b.type='button';b.setAttribute('aria-pressed',String(isKid()));b.onclick=()=>{st.kid=!isKid();save();flash(st.kid?'حالت کودک روشن شد 🧸 همه‌چیز بزرگ‌تر و ساده‌تر است':'حالت کودک خاموش شد');render();};return b;}
+function render(){
+  applyKid();const m=$('main');m.innerHTML='';
+  if(view!=='practice')ex=null;
+  ({home:vHome,teachers:vTeachers,subjects:vSubjects,subject:vSubject,lesson:vLesson,chat:vChat,practice:vPractice,me:vMe}[view]||vHome)(m);
+}
+
+function levelChips(host,onChange){
+  const w=el('div','scroller');
+  LEVELS.forEach((l,i)=>{const b=el('button','chip'+(st.level===i?' on':''),l);b.type='button';b.onclick=()=>{st.level=i;save();onChange&&onChange();};w.appendChild(b);});
+  host.appendChild(w);
+  requestAnimationFrame(()=>{const on=w.querySelector('.on');if(on){try{w.scrollLeft=on.offsetLeft-w.clientWidth/2+on.clientWidth/2;}catch(e){}}});
+}
+
+function vHome(m){
+  const hero=el('section','herocard');
+  const stats=`<div class="stat-row"><div><b>${toFa(totalDone())}</b><span>${isKid()?'درس ⭐':'درس تمام‌شده'}</span></div><div><b>${toFa(st.stats.correct)}</b><span>${isKid()?'جواب درست ✅':'تمرین درست'}</span></div><div><b>${toFa(dayStreak())}</b><span>${isKid()?'روز پشت‌هم 🔥':'روز پیاپی'}</span></div></div>`;
+  hero.innerHTML=(isKid()?`<small>${greet()} 👋</small><h1>سلام دوست من! 🎈</h1><p>امروز با هم چی یاد بگیریم؟ یک درس انتخاب کن و ستاره جمع کن ⭐</p>`:`<small>${greet()}</small><h1>امروز چه یاد بگیریم؟</h1><p>از اول ابتدایی تا دکترا. هر رشته، از مبتدی تا حرفه‌ای.</p>`)+stats;
+  m.appendChild(hero);
+  { const kb=el('div','kidrow');kb.appendChild(kidToggle());m.appendChild(kb); }
+
+  const lv=el('section','block');lv.innerHTML=`<div class="sec-h"><h2>سطح تو</h2><small class="muted">${esc(LEVELS[st.level])}</small></div>`;
+  levelChips(lv,()=>render());m.appendChild(lv);
+
+  if(st.last!=null&&LESSONS[st.last]){
+    const l=LESSONS[st.last];const p=progressOf(l.s);
+    const c=el('button','card wide',`<small>ادامه بده</small><strong>${esc(l.t)}</strong><span class="muted sm">${esc(l.s)} · ${toFa(p.d)} از ${toFa(p.n)} درس</span><div class="bar" style="margin-top:8px"><i style="width:${p.n?Math.round(p.d/p.n*100):0}%"></i></div>`);
+    c.onclick=()=>go('lesson',l.id);m.appendChild(c);
+  }
+
+  const q=el('section','block');q.innerHTML='<div class="sec-h"><h2>از کجا شروع کنیم؟</h2></div>';
+  const g=el('div','grid g3');
+  [['ریاضی','∑'],['قرآن و تجوید','📖'],['انگلیسی','En'],['برنامه‌نویسی','</>'],['فیزیک','⚛'],['نگارش مقاله و پایان‌نامه','🔬']].forEach(([n,i],k)=>{
+    const b=el('button','card tile',`${chipIco(i,HUES[k])}<span class="sm">${n}</span>`);
+    b.onclick=()=>{st.subject=n;save();go('subject',n);};g.appendChild(b);
+  });
+  q.appendChild(g);m.appendChild(q);
+
+  const path=el('section','block');
+  path.innerHTML='<div class="sec-h"><h2>مسیر یادگیری</h2></div><div class="ladder">'+STAGES.map((s,i)=>`<div class="rung ${s.c}"><b>${toFa(i+1)}</b><span>${s.k}</span></div>`).join('')+'</div><p class="muted sm">هر رشته مسیر خودش را از مبتدی تا حرفه‌ای دارد: درس را بخوان، آزمونک را بزن و به مرحله‌ی بعد برو.</p>';
+  m.appendChild(path);
+
+  const row=el('section','block row');
+  const a1=el('button','btn','از معلم بپرس');a1.onclick=()=>go('teachers');
+  const b1=el('button','btn alt','تمرین ریاضی');b1.onclick=()=>go('practice');
+  row.append(a1,b1);m.appendChild(row);
+
+  m.appendChild(el('p','note','راستگو هستم: اگر مطمئن نباشم می‌گویم و منبع، آیه یا عدد از خودم نمی‌سازم. برای تصمیم‌های مهم (پزشکی، حقوقی، مالی، فتوای شرعی) با متخصص راستی‌آزمایی کنید.'));
+}
+
+function vTeachers(m){
+  m.appendChild(el('h2','ph','معلمان و استادان'));
+  m.appendChild(el('p','muted','سطح را انتخاب کن؛ برای هر درس یک معلم یا استاد هوشمند مخصوص همان درس آماده است. بنویس یا با صدا حرف بزن.'));
+  const lv=el('section','block');levelChips(lv,()=>render());m.appendChild(lv);
+  const g=el('div','grid');
+  COURSES[st.level].forEach((c,ci)=>{
+    const b=el('button','card tile',`${chipIco(c.ic,HUES[ci%8])}<strong>${esc(teacherTitle(st.level,c))}</strong><small class="muted">${esc(c.n.includes('(')?c.n.slice(c.n.indexOf('(')):'')}</small>`);
+    b.onclick=()=>startTeacher(st.level,c);g.appendChild(b);
+  });
+  m.appendChild(g);
+  const all=el('button','btn alt','مسیر آفلاین هر رشته: از مبتدی تا حرفه‌ای');all.style.marginTop='14px';all.style.width='100%';all.onclick=()=>go('subjects');m.appendChild(all);
+}
+function startTeacher(lv,c){
+  st.level=lv;st.subject=c.subj;const title=teacherTitle(lv,c);
+  st.persona={title,course:c.n,lv};
+  const subj=c.subj?lessonsOf(c.subj):[];
+  const acts=[
+    {t:'ارزیابی سطح من',p:`سطحم را در «${c.n}» با چند سؤال کوتاه بسنج و بعد مسیر مناسبم را بگو.`},
+    {t:'شروع از صفر',p:`درس «${c.n}» را از صفر و گام‌به‌گام با مثال شروع کن.`},
+    {t:'تمرین',p:`چند تمرین مناسب سطحم از «${c.n}» بده و پاسخ‌هایم را تصحیح کن.`},
+    {t:'آزمون',p:`از «${c.n}» آزمون بگیر؛ سؤال‌ها را یکی‌یکی بپرس.`},
+    {t:'مسیر کامل تا حرفه‌ای',p:`یک مسیر کامل از مبتدی تا حرفه‌ای برای «${c.n}» بساز، با مرحله‌ها، زمان، پروژه و معیار پیشرفت.`},
+  ].concat(subj.slice(0,3).map(l=>l.id));
+  const text=`سلام! من **${title}** هستم، برای سطح «${LEVELS[lv]}». این درس را از مبتدی تا حرفه‌ای با تو کار می‌کنم: آموزش، مثال، تمرین و آزمون.\n\nاز کجا شروع کنیم؟ می‌توانی بنویسی یا با 🎤 بپرسی.`;
+  st.chat=[{role:'assistant',content:text,actions:acts}];save();go('chat');
+  if(st.voice)speak(text);
+}
+
+function vSubjects(m){
+  m.appendChild(el('h2','ph','رشته‌ها'));
+  CATS.forEach((c,ci)=>{
+    const d=el('details','cat');if(c.items.some(x=>zk(x.name)===zk(st.subject)))d.open=true;
+    d.appendChild(el('summary','',c.name));
+    const g=el('div','list');
+    c.items.forEach(x=>{
+      const p=progressOf(x.name);
+      const b=el('button','row-item',`${chipIco(x.icon,HUES[ci%8],1)}<span class="grow">${x.name}</span><span class="muted sm">${p.n?`${toFa(p.d)}/${toFa(p.n)} درس`:'آنلاین'}</span>`);
+      b.onclick=()=>{st.subject=x.name;save();go('subject',x.name);};g.appendChild(b);
+    });
+    d.appendChild(g);m.appendChild(d);
+  });
+}
+
+function vSubject(m){
+  const name=viewArg||st.subject;const sub=subjByName(name);
+  if(!sub){go('subjects');return;}
+  const back=el('button','link','→ همه‌ی رشته‌ها');back.onclick=()=>go('subjects');m.appendChild(back);
+  m.appendChild(el('h2','ph',`${chipIco(sub.icon,HUES[Math.max(0,CATS.findIndex(c=>c.items.includes(sub)))%8],1)} ${sub.name}`));
+  const L=lessonsOf(name);const p=progressOf(name);
+  const prog=el('div','prog',`<div class="bar"><i style="width:${p.n?Math.round(p.d/p.n*100):0}%"></i></div><small class="muted">${p.n?`${toFa(p.d)} از ${toFa(p.n)} درس تمام شد`:'درس آفلاین برای این رشته هنوز نیست؛ با معلم آنلاین یاد بگیر.'}</small>`);
+  m.appendChild(prog);
+
+  if(L.length){
+    const path=el('section','block');path.appendChild(el('h3','','مسیر از مبتدی تا حرفه‌ای (آفلاین)'));
+    let lastStage=-1;
+    L.forEach((l,i)=>{
+      const s=stageOf(l);
+      if(s!==lastStage){path.appendChild(el('div','stage '+STAGES[s].c,STAGES[s].k));lastStage=s;}
+      const b=el('button','step'+(st.done[l.id]?' done':''),`<span class="mark">${st.done[l.id]?'✔':toFa(i+1)}</span><span class="grow">${esc(l.t)}</span><span class="muted sm">${l.quiz?'آزمونک':''}</span>`);
+      b.onclick=()=>go('lesson',l.id);path.appendChild(b);
+    });
+    m.appendChild(path);
+  }
+  if(zk(name)===zk('ریاضی')||zk(name)==='آمار و احتمال'){const b=el('button','btn',' تمرین ریاضی با تصحیح (آفلاین)');b.onclick=()=>go('practice');m.appendChild(b);}
+
+  const t=el('section','block');t.appendChild(el('h3','','کارهای معلم هوشمند'+(isOn()?'':' (نیازمند آنلاین بودن)')));
+  const g=el('div','grid');
+  sub.tasks.forEach(k=>{const b=el('button','card tile sm',esc(k.t));b.onclick=()=>{st.subject=name;save();go('chat');ask(k.p);};g.appendChild(b);});
+  t.appendChild(g);m.appendChild(t);
+}
+
+function vLesson(m){
+  const l=LESSONS[viewArg];if(!l){go('subjects');return;}
+  st.last=l.id;save();
+  const back=el('button','link','→ '+l.s);back.onclick=()=>{st.subject=l.s;go('subject',l.s);};m.appendChild(back);
+  m.appendChild(el('div','stage '+STAGES[stageOf(l)].c,STAGES[stageOf(l)].k));
+  m.appendChild(el('h2','ph',esc(l.t)));
+  m.appendChild(el('article','prose',md(l.b)));
+  if(l.quiz){
+    const box=el('section','quiz');box.appendChild(el('h3','','آزمونک'));box.appendChild(el('p','qq',esc(l.quiz.q)));
+    const opts=shuffle(l.quiz.o.map((t,i)=>({t,ok:i===l.quiz.a})));
+    const fb=el('p','fb');
+    opts.forEach(o=>{const b=el('button','opt',esc(o.t));b.onclick=()=>{
+      if(box.dataset.done)return;
+      if(o.ok){b.classList.add('good');fb.textContent=isKid()?'🌟 آفرین! عالی بود! 🎉':'درست است ✔ آفرین!';fb.className='fb good';st.done[l.id]=true;box.dataset.done=1;touchDay();save();}
+      else{b.classList.add('bad');b.disabled=true;fb.textContent='نه، دوباره فکر کن. می‌توانی متن درس را مرور کنی.';fb.className='fb bad';}
+    };box.appendChild(b);});
+    box.appendChild(fb);m.appendChild(box);
+  }
+  const row=el('section','block row');
+  const ask1=el('button','btn alt','درباره‌ی این درس بپرس');ask1.onclick=()=>{st.subject=l.s;go('chat');ask(`درباره‌ی درس «${l.t}» (${l.s}) بیشتر برایم توضیح بده، یک مثال تازه و دو تمرین بده.`);};
+  row.appendChild(ask1);
+  const list=lessonsOf(l.s);const idx=list.findIndex(x=>x.id===l.id);
+  if(list[idx+1]){const n=el('button','btn','درس بعد ←');n.onclick=()=>go('lesson',list[idx+1].id);row.appendChild(n);}
+  m.appendChild(row);
+}
+
+/* ---------- گفتگو ---------- */
+function vChat(m){
+  const bar=el('div','chatbar');bar.id='chatbar';m.appendChild(bar);renderChatBar();
+  const box=el('div','msgs');box.id='msgs';m.appendChild(box);
+  if(!st.chat.length){
+    const w=el('div','empty');
+    w.innerHTML='<h2>هر سؤالی داری بپرس</h2><p class="muted">آنلاین: هوش مصنوعی کامل. آفلاین: حل معادله و محاسبه، جست‌وجو در درس‌ها و تمرین.</p>';
+    const g=el('div','chips');['۲x + ۳ = ۱۱ را حل کن','x² − ۵x + ۶ = ۰','۲۵ درصد از ۸۰ چند است؟','احکام نون ساکن','مشتق چیست؟','فتوسنتز'].forEach(t=>{const b=el('button','chip',t);b.onclick=()=>ask(t);g.appendChild(b);});
+    w.appendChild(g);box.appendChild(w);
+  }else st.chat.forEach(x=>addMsg(x.role,x.content,x.actions,true));
+  box.scrollTop=box.scrollHeight;
+}
+function renderChatBar(){
+  const bar=$('chatbar');if(!bar)return;bar.innerHTML='';
+  const info=el('div','ctx',st.persona?`<b>${esc(st.persona.title)}</b> · ${esc(LEVELS[st.persona.lv])}`:`${esc(LEVELS[st.level])}${st.subject?' · '+esc(st.subject):''}`);bar.appendChild(info);
+  const acts=el('div','acts');
+  const save1=el('button','mini','ذخیره');save1.title='ذخیره‌ی گفتگو';save1.onclick=saveChat;
+  const clr=el('button','mini','پاک کردن');clr.onclick=()=>{if(ctl)ctl.abort();st.chat=[];save();render();};
+  const vb=el('button','mini vtog'+(st.voice?' on':''),st.voice?'گفتگوی صوتی: روشن':'گفتگوی صوتی');vb.onclick=toggleVoice;
+  const rb=el('button','mini vtog'+(st.read!==false?' on':''),st.read!==false?'🔊 خواندن: روشن':'🔇 خواندن: خاموش');rb.onclick=()=>{st.read=st.read===false;save();if(st.read===false)stopSpeak();flash(st.read===false?'خواندن صوتی خاموش شد':'خواندن صوتی روشن شد');renderChatBar();};
+  acts.append(rb,vb,save1,clr);bar.appendChild(acts);
+  $('input').placeholder=isOn()?'سؤالت را بنویس…':'آفلاین: معادله، محاسبه یا نام یک مبحث را بنویس…';
+}
+function addMsg(role,text,actions,silent){
+  const box=$('msgs');if(!box)return null;
+  const emp=box.querySelector('.empty');if(emp)emp.remove();
+  const r=el('div','msg '+(role==='user'?'user':'bot'));const b=el('div','bubble');
+  if(role==='user'){const fa=/[\u0600-\u06FF]/.test(text);b.setAttribute('dir',fa?'rtl':'ltr');b.innerHTML=fa?esc(text).replace(/[A-Za-z0-9۰-۹][A-Za-z0-9۰-۹\s+\-*\/^=().,<>²³√π]*[A-Za-z0-9۰-۹)²³]|[A-Za-z0-9]/g,m=>'<span dir="ltr" style="unicode-bidi:isolate;display:inline-block">'+m+'</span>'):esc(text);}else b.innerHTML=md(text);
+  if(role!=='user'){const av=el('span','av',AVATAR);av.setAttribute('aria-hidden','true');r.appendChild(av);}
+  r.appendChild(b);
+  if(role!=='user'){if(actions&&actions.length)addActions(b,actions);if(text)addSpeakBtn(b,text);}
+  box.appendChild(r);box.scrollTop=box.scrollHeight;return b;
+}
+
+const SYS=PROMPT;
+function ctxText(){const P=st.persona?`- نقش: تو «${st.persona.title}» هستی (درس: ${st.persona.course}) در سطح «${LEVELS[st.persona.lv]}». هر جلسه: سنجش کوتاه سطح، آموزش گام‌به‌گام از مبتدی تا حرفه‌ای در همین درس، مثال، تمرین و جمع‌بندی. پایان هر پاسخ یک سؤال کوتاه بپرس. برای سطح دانشگاهی لحن استادانه و دقیق داشته باش و منبع جعل نکن.\n`:'';
+ const K=isKid()?'- کاربر کودک (حدود ۶ تا ۱۲ سال) است: جمله‌های خیلی کوتاه و ساده، کلمه‌های آسان، مثال از زندگی روزمره، کمی ایموجی، تشویق زیاد، مهربان و صبور باش. هر بار فقط یک مفهوم کوچک بگو و در پایان یک سؤال ساده بپرس. اطلاعات شخصی (نام کامل، آدرس، تلفن) نخواه.\n':'';
+ const V=st.voice?'- کاربر صوتی گفتگو می‌کند و پاسخ تو خوانده می‌شود: کوتاه، گفتاری و روان بنویس (حداکثر چند جمله)، بدون جدول، فهرست بلند و کد.\n':'';
+ return `\n\n## انتخاب‌های کاربر در اپ\n- سطح: ${LEVELS[st.level]}\n- رشته: ${st.subject||'مشخص نشده'}\n${P}${K}${V}- مسیر: کاربر می‌خواهد از مبتدی تا حرفه‌ای پیش برود؛ پاسخ را متناسب با سطح او و با گام بعدی روشن بده.\n- پاسخ‌ها را کوتاه، خوانا و مناسب موبایل بنویس.\n`;}
+
+function offlineAnswer(t){
+  const raw=t.trim();
+  if(/^(سلام|درود|hi|hello)\b/i.test(raw)&&raw.length<20)return {text:'سلام! 👋 بگو چه رشته یا مبحثی را می‌خواهی یاد بگیری. در حالت آفلاین می‌توانم **معادله و محاسبه** حل کنم، **درس‌های آفلاین** را نشان بدهم و **تمرین** بدهم.'};
+  if(/سازنده|طراح|صاحب|کی ساخته|who made|owner/i.test(raw))return {text:'این اپ را **محمد محمدپور** طراحی کرده است. تماس: ۰۹۱۵۹۹۶۳۷۱۳'};
+  const m=solveMath(raw);if(m)return {text:m};
+  const own=st.persona&&st.persona.course?lessonsOf((ALL.find(x=>false)||{}).name||COURSES[st.persona.lv].find(c=>c.n===st.persona.course)?.subj||''):[];
+  if(own.length&&/از صفر|شروع|مسیر|تمرین|آزمون|ارزیابی|سنجش|حرفه/.test(raw)){
+    return {text:`**${st.persona.title}** (حالت آفلاین)\n\nدرس‌های آفلاین این بخش از مبتدی تا حرفه‌ای آماده است. از اولی شروع کن و هر آزمونک را بزن. برای تمرین ریاضی به تب «تمرین» برو. برای توضیح و گفتگوی کامل، آنلاین شو.`,actions:own.map(l=>l.id)};
+  }
+  const found=searchLessons(raw,own.length?own:LESSONS).concat(own.length?[]:[]);
+  if(found.length){const f=found[0];return {text:`**${f.t}** (${f.s})\n\n${f.b}`,actions:found.map(x=>x.id).filter(id=>id!==f.id).concat([f.id])};}
+  return {text:'در حالت آفلاین این پاسخ را ندارم. این کارها را آفلاین انجام می‌دهم:\n\n- حل معادله‌ی درجه‌ی ۱ و ۲ و محاسبه‌ی عددی (مثلاً `۳x + ۵ = ۲۰`)\n- درصد (مثلاً «۲۵ درصد از ۸۰»)\n- نمایش درس‌ها از مبتدی تا حرفه‌ای\n- تمرین و آزمونک\n\nبرای پاسخ هوش مصنوعی کامل، اپ را آنلاین باز کن.'};
+}
+
+async function ask(text,list){
+  text=(text||'').trim();
+  list=(list&&list.length)?list:null;
+  const imgs=list?list.filter(x=>x.type==='img').map(x=>x.blob):[];
+  const pdfs=list?list.filter(x=>x.type==='pdf').map(x=>x.blob):[];
+  const txts=list?list.filter(x=>x.type==='txt'):[];
+  if(list&&!text)text=imgs.length?'این عکس را بخوان، متن‌های داخلش را به فارسی معنی و ترجمه کن و توضیح بده.':'این فایل را بخوان و خلاصه و توضیح بده.';
+  if(!text||busy)return;
+  if(view!=='chat'){go('chat');}
+  busy=true;$('send').disabled=true;updStop();
+  touchDay();st.chat.push({role:'user',content:(list?'📎 ':'')+text});save();
+  const ub=addMsg('user',text);
+  if(list&&ub){const w=el('div','uatt');list.forEach(x=>{if(x.type==='img'){const im=document.createElement('img');im.className='uimg';im.alt='عکس ارسال‌شده';im.src=x.url;w.appendChild(im);}else w.appendChild(el('span','pdoc',(x.type==='pdf'?'📄 ':'📝 ')+x.name.slice(0,24)));});ub.insertBefore(w,ub.firstChild);}
+  if(list)atts=[],renderPrev();
+  const bub=addMsg('bot','');bub.classList.add('typing');bub.innerHTML='<span class="dots" aria-label="در حال فکر کردن"><i></i><i></i><i></i></span>';
+  let reply='',actions=null;
+  const useAI=sample&&isOn();
+  if(useAI){
+    ctl=new AbortController();
+    const turns=st.chat.slice(-13).map(x=>({role:x.role,content:x.content.slice(0,6000)}));
+    while(turns.length&&turns[0].role!=='user')turns.shift();
+    if(list&&turns.length){let extra='';
+      if(imgs.length)extra+='\n\n[کاربر '+imgs.length+' عکس پیوست کرده است: آن را با دقت بخوان، متن و فرمول‌ها و نمودارهای داخلش را بنویس، به فارسی معنی/ترجمه و توضیح بده و اگر مسئله است گام‌به‌گام حل کن.]';
+      if(pdfs.length)extra+='\n\n[کاربر '+pdfs.length+' فایل PDF پیوست کرده است؛ آن را بخوان و طبق درخواست پاسخ بده.]';
+      txts.forEach(t=>{extra+='\n\n[فایل پیوست: '+t.name+']\n```\n'+t.text+'\n```';});
+      turns[turns.length-1]={role:'user',content:turns[turns.length-1].content+extra};}
+    const input=[{role:'user',content:SYS+ctxText()}].concat(turns);
+    try{
+      const r=await sample(input,{cache:false,signal:ctl.signal,images:imgs.length?imgs:undefined,docs:pdfs.length?pdfs:undefined,onText:({text:tx})=>{reply=tx;bub.classList.remove('typing');bub.innerHTML=md(tx);const b=$('msgs');if(b)b.scrollTop=b.scrollHeight;}});
+      if(netFail){netFail=false;refreshStatus();}
+      reply=r.text+(r.truncated?'\n\n*(پاسخ کوتاه شد؛ بنویس «ادامه بده»)*':'');
+      bub.innerHTML=md(reply);
+    }catch(e){
+      const code=e&&e.code;
+      if(code==='cancelled'){reply=(e.text||reply||'')+(e.text||reply?'\n\n*(متوقف شد)*':'*(متوقف شد)*');bub.innerHTML=md(reply);}
+      else{
+        let msg='خطا در دریافت پاسخ آنلاین.';
+        if(code==='not_granted'||code==='sampling_disabled'||code==='capability_disabled'||code==='not_declared'){aiOK=false;aiReason='اجازه‌ی هوش مصنوعی داده نشده است؛ آفلاین کار می‌کنم.';refreshStatus();renderChatBar();msg='اجازه‌ی هوش مصنوعی داده نشد یا در این حساب فعال نیست. به حالت آفلاین رفتم.';}
+        else if(code==='rate_limited')msg='تعداد درخواست‌ها زیاد است یا سقف مصرف حساب پر شده. کمی بعد دوباره بپرس.';
+        else if(code==='session_expired')msg='نشست تمام شده؛ دوباره وارد شو.';
+        else if(code==='no_key'){aiOK=false;aiReason='کلید هوش مصنوعی در این فایل تنظیم نشده؛ آفلاین کار می‌کنم.';refreshStatus();msg='کلید هوش مصنوعی در این فایل تنظیم نشده؛ حالت آفلاین فعال است.';}
+        else if(code==='bad_key'){aiOK=false;aiReason='کلید API نامعتبر یا بسته شده؛ با سازنده تماس بگیر.';refreshStatus();msg='کلید API نامعتبر یا بسته شده است؛ با سازنده‌ی برنامه تماس بگیر.';}
+        else if(code==='daily_limit')msg='سقف پیام امروز تمام شد؛ فردا دوباره بپرس. فعلاً آفلاین ادامه می‌دهم.';
+        else if(code==='network'){netFail=true;refreshStatus();msg='اتصال به سرور هوش مصنوعی برقرار نشد. اینترنت یا فیلترشکن (VPN) را روشن کن و دوباره بفرست؛ فعلاً آفلاین جواب می‌دهم.';}
+        const off=offlineAnswer(text);
+        reply=(e&&e.text?e.text+'\n\n':'')+`⚠️ ${msg}\n\n---\n\n**پاسخ آفلاین:**\n\n${off.text}`;actions=off.actions;
+        bub.innerHTML=md(reply);
+      }
+    }
+  }else{
+    const off=offlineAnswer(text);reply=off.text;actions=off.actions;
+    bub.innerHTML=md(reply);
+    if(actions)addActions(bub,actions);
+  }
+  bub.classList.remove('typing');
+  if(useAI&&actions)addActions(bub,actions);
+  st.chat.push({role:'assistant',content:reply,actions:actions||undefined});save();
+  busy=false;ctl=null;$('send').disabled=false;updStop();if(!bub.querySelector('.say'))addSpeakBtn(bub,reply);
+  if(!st.voice&&st.read!==false&&reply&&!/^⚠️/.test(reply))speak(reply);
+  if(st.voice&&reply)speak(reply,()=>{if(st.voice&&!/^⚠️/.test(reply))listen().then(ok=>{if(!ok&&dictation)flash('برای ادامه، میکروفون را لمس کن');});});
+  const b=$('msgs');if(b)b.scrollTop=b.scrollHeight;
+}
+function addActions(bub,actions){const a=el('div','chips');actions.forEach(x=>{
+  if(typeof x==='number'){const l=LESSONS[x];if(!l)return;const c=el('button','chip','درس: '+l.t);c.onclick=()=>go('lesson',x);a.appendChild(c);}
+  else{const c=el('button','chip',esc(x.t));c.onclick=()=>ask(x.p);a.appendChild(c);}});bub.appendChild(a);}
+function addSpeakBtn(bub,text){if(bub.querySelector('.say'))return;const s=el('button','say','🔈 بخوان');s.type='button';s.onclick=()=>speak(text);bub.appendChild(s);}
+
+async function saveChat(){
+  const txt='معلم هوشمند همه‌کاره — طراحی: محمد محمدپور\n\n'+st.chat.map(x=>(x.role==='user'?'من: ':'معلم: ')+x.content).join('\n\n---\n\n');
+  if(downloads){try{await downloads.save({filename:'teacher-chat.txt',data:txt});return;}catch(e){if(e&&e.code==='declined')return;}}
+  try{await navigator.clipboard.writeText(txt);flash('گفتگو کپی شد');}catch(e){flash('ذخیره در این نمایش ممکن نیست');}
+}
+function flash(t){const f=$('toast');f.textContent=t;f.hidden=false;clearTimeout(flash.t);flash.t=setTimeout(()=>f.hidden=true,2200);}
+
+/* ---------- تمرین ---------- */
+let ex=null;
+function startExam(){
+  let pool=LESSONS.filter(l=>l.quiz&&l.lv.includes(st.level));
+  if(pool.length<8)pool=LESSONS.filter(l=>l.quiz&&l.lv.some(v=>Math.abs(v-st.level)<=1));
+  const qs=shuffle(pool).slice(0,10).map(l=>({l,o:shuffle(l.quiz.o.map((t,i)=>({t,ok:i===l.quiz.a}))),pick:null}));
+  ex={qs,i:0,level:st.level};render();
+}
+function vExam(m){
+  const n=ex.qs.length;
+  if(ex.i>=n){
+    const okc=ex.qs.filter(q=>q.pick&&q.pick.ok).length,pc=Math.round(okc/n*100);
+    st.exams=st.exams||{};const prev=st.exams[ex.level]||0;if(pc>prev)st.exams[ex.level]=pc;touchDay();save();
+    const msg=pc>=90?'🏆 عالی! استاد شدی!':pc>=70?'🌟 آفرین! خیلی خوب بود':pc>=50?'👍 خوب بود، کمی مرور کن':'💪 اشکال ندارد! درس‌ها را مرور کن و دوباره امتحان کن';
+    const r=el('section','block examres',`<div class="big">${toFa(pc)}٪</div><h3>${msg}</h3><p>${toFa(okc)} جواب درست از ${toFa(n)} سؤال · بهترین نمره‌ی این مقطع: ${toFa(st.exams[ex.level])}٪</p>`);
+    m.appendChild(el('h2','ph','نتیجه‌ی آزمون جامع'));m.appendChild(r);
+    const wrong=ex.qs.filter(q=>!(q.pick&&q.pick.ok));
+    if(wrong.length){const w=el('section','block','<h3>برای مرور این درس‌ها را بخوان</h3>');wrong.forEach(q=>{const b=el('button','step',`<span class="mark">↻</span><span class="grow">${esc(q.l.t)}</span><span class="muted sm">${esc(q.l.s)}</span>`);b.onclick=()=>{ex=null;go('lesson',q.l.id);};w.appendChild(b);});m.appendChild(w);}
+    const row=el('div','row');const a=el('button','btn','آزمون تازه');a.onclick=startExam;const b=el('button','btn alt','بازگشت به تمرین');b.onclick=()=>{ex=null;render();};row.append(a,b);m.appendChild(row);return;
+  }
+  const q=ex.qs[ex.i];
+  m.appendChild(el('h2','ph','آزمون جامع'));
+  const bar=el('div','pbar',`<i style="width:${Math.round(ex.i/n*100)}%"></i>`);m.appendChild(bar);
+  const box=el('section','quiz');box.appendChild(el('p','muted sm','سؤال '+toFa(ex.i+1)+' از '+toFa(n)+' · '+esc(q.l.s)));box.appendChild(el('p','qq',esc(q.l.quiz.q)));
+  const fb=el('p','fb');const nx=el('button','btn','');nx.hidden=true;
+  q.o.forEach(o=>{const b=el('button','opt',esc(o.t));b.onclick=()=>{
+    if(q.pick)return;q.pick=o;
+    b.classList.add(o.ok?'good':'bad');
+    if(!o.ok){[...box.querySelectorAll('.opt')].forEach((x,k)=>{if(q.o[k].ok)x.classList.add('good');});}
+    fb.className='fb '+(o.ok?'good':'bad');fb.textContent=o.ok?'درست است ✔':'نادرست ✘ — جواب درست با رنگ سبز مشخص شد.';
+    nx.textContent=ex.i+1>=n?'دیدن نتیجه':'سؤال بعدی ←';nx.hidden=false;
+  };box.appendChild(b);});
+  nx.onclick=()=>{ex.i++;render();};
+  box.append(fb,nx);m.appendChild(box);
+  const q2=el('button','link','✕ پایان آزمون');q2.onclick=()=>{ex=null;render();};m.appendChild(q2);
+}
+function vPractice(m){
+  if(ex&&ex.level!==st.level)ex=null;
+  if(ex){vExam(m);return;}
+  const eb=el('section','block exambox',`<h3>🏆 آزمون جامع</h3><p>۱۰ سؤال از درس‌های همین مقطع؛ در پایان نمره می‌گیری و درس‌های اشتباه را مرور می‌کنی.${(st.exams&&st.exams[st.level])?' بهترین نمره‌ی تو: '+toFa(st.exams[st.level])+'٪':''}</p>`);
+  const eg=el('button','btn','شروع آزمون جامع');eg.onclick=startExam;eb.appendChild(eg);m.appendChild(eb);
+  m.appendChild(el('h2','ph','تمرین ریاضی (آفلاین)'));
+  const lv=el('section','block');lv.innerHTML='<h3>سطح تمرین</h3>';levelChips(lv,()=>{pq=null;render();});m.appendChild(lv);
+  const L=PRACT[st.level];
+  if(!pq||pq.L!==L)pq={L,...gen(L),checked:false};
+  const c=el('section','pcard');
+  c.appendChild(el('p','muted',esc(pq.q)));
+  c.appendChild(el('div','expr',esc(pq.e)));
+  const inp=el('input','ans');inp.id='ans';inp.type='text';inp.setAttribute('inputmode','text');inp.placeholder='جواب (مثلاً ۷ یا ۳/۴)';inp.autocomplete='off';inp.dir='auto';c.appendChild(inp);
+  const fb=el('div','pfb');c.appendChild(fb);
+  const row=el('div','row');
+  const chk=el('button','btn','بررسی');
+  const nxt=el('button','btn alt','سؤال بعدی');
+  const sol=el('button','btn ghost','نمایش راه‌حل');
+  chk.onclick=()=>{
+    if(pq.checked){return;}
+    const v=parseAns(inp.value);
+    if(v===null){fb.className='pfb bad';fb.textContent='جواب را به‌صورت عدد یا کسر بنویس.';return;}
+    pq.checked=true;touchDay();st.stats.solved++;
+    if(Math.abs(v-pq.a)<1e-6){st.stats.correct++;st.stats.streak++;st.stats.best=Math.max(st.stats.best,st.stats.streak);fb.className='pfb good';fb.innerHTML='درست است ✔';}
+    else{st.stats.streak=0;fb.className='pfb bad';fb.innerHTML='نادرست. راه‌حل را ببین:<br>'+md(pq.s);}
+    save();upStats();
+  };
+  sol.onclick=()=>{fb.className='pfb';fb.innerHTML=md(pq.s);};
+  nxt.onclick=()=>{pq=null;render();setTimeout(()=>{const a=$('ans');a&&a.focus();},50);};
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter')chk.click();});
+  row.append(chk,sol,nxt);c.appendChild(row);m.appendChild(c);
+  const s=el('div','stats');s.id='stats';m.appendChild(s);upStats();
+  m.appendChild(el('p','note','سؤال‌ها در همین دستگاه ساخته می‌شوند و جواب هر کدام خودکار بررسی می‌شود؛ نیازی به اینترنت نیست.'));
+}
+function upStats(){const s=$('stats');if(!s)return;const t=st.stats;s.innerHTML=`<div><b>${toFa(t.solved)}</b><span>حل‌شده</span></div><div><b>${toFa(t.correct)}</b><span>درست</span></div><div><b>${toFa(t.streak)}</b><span>پیاپی</span></div><div><b>${toFa(t.best)}</b><span>بهترین</span></div>`;}
+
+/* ---------- من ---------- */
+function vMe(m){
+  m.appendChild(el('h2','ph','پیشرفت من'));
+  { const kb=el('div','kidrow');kb.appendChild(kidToggle());m.appendChild(kb); }
+  const total=LESSONS.length,d=totalDone();
+  m.appendChild(el('div','prog',`<div class="bar"><i style="width:${Math.round(d/total*100)}%"></i></div><small class="muted">${toFa(d)} از ${toFa(total)} درس تمام شده</small>`));
+  const names=[...new Set(LESSONS.map(l=>l.s))];
+  const sec=el('section','block');sec.appendChild(el('h3','','هر رشته'));
+  names.forEach(n=>{const p=progressOf(n);const b=el('button','row-item',`<span class="grow">${esc(n)}</span><span class="muted sm">${toFa(p.d)}/${toFa(p.n)}</span>`);b.onclick=()=>{st.subject=n;save();go('subject',n);};sec.appendChild(b);});
+  m.appendChild(sec);
+  const s=el('div','stats');const t=st.stats;s.innerHTML=`<div><b>${toFa(t.solved)}</b><span>تمرین حل‌شده</span></div><div><b>${toFa(t.correct)}</b><span>درست</span></div><div><b>${toFa(t.best)}</b><span>بهترین پیاپی</span></div>`;m.appendChild(s);
+  const about=el('section','block about');
+  about.innerHTML=`<h3>درباره‌ی اپ</h3><p><b>معلم هوشمند همه‌کاره</b><br>طراحی و صاحب اثر: <b>محمد محمدپور</b><br>تماس: <span dir="ltr">۰۹۱۵۹۹۶۳۷۱۳</span></p><p class="muted">آنلاین: پاسخ هوش مصنوعی کامل. آفلاین: درس‌ها، آزمونک، تمرین ریاضی و حل معادله بدون اینترنت. برای تصمیم‌های مهم با متخصص راستی‌آزمایی کنید.</p>`;
+  const rs=el('button','btn ghost','پاک کردن پیشرفت');rs.onclick=()=>{if(rs.dataset.s){st.done={};st.stats={solved:0,correct:0,streak:0,best:0};st.chat=[];st.last=null;save();render();}else{rs.dataset.s=1;rs.textContent='برای تأیید دوباره بزن';}};
+  about.appendChild(rs);m.appendChild(about);
+  /* ---- پنل صاحب برنامه: ۵ بار لمس روی نام ---- */
+  let taps=0;const ab=about.querySelector('b');
+  ab.onclick=()=>{taps++;if(taps>=5){st.owner=true;render();}};
+  const u=el('p','muted sm',`پیام‌های امروز: ${toFa(usedToday())} از ${toFa(getLimit())}`);about.appendChild(u);
+  if(st.owner){
+    const o=el('section','block owner');
+    o.innerHTML=`<h3>پنل صاحب برنامه</h3>
+    <p class="muted sm">کلید API خودت را وارد کن، بعد «ساخت فایل مشتری» را بزن تا فایلی بسازد که مشتری‌ها فقط با باز کردنش وارد شوند.</p>
+    <label class="lbl" for="k1">کلید API (شروع با sk-ant)</label><input id="k1" class="ans" type="password" dir="ltr" autocomplete="off" placeholder="sk-ant-...">
+    <label class="lbl" for="m1">مدل</label><select id="m1" class="ans" dir="ltr"><option value="claude-sonnet-5-5">claude-sonnet-5-5 (متعادل)</option><option value="claude-haiku-5-5">claude-haiku-5-5 (ارزان‌تر و سریع)</option><option value="claude-opus-5-5">claude-opus-5-5 (قوی‌تر)</option></select>
+    <label class="lbl" for="l1">سقف پیام روزانه برای هر مشتری</label><input id="l1" class="ans" type="number" min="1" max="500" dir="ltr">
+    <div class="row"><button class="btn alt" id="saveK">ذخیره برای این دستگاه</button><button class="btn" id="mkFile">ساخت فایل مشتری</button></div>
+    <p class="warn sm">هشدار: کلیدی که داخل فایل مشتری گذاشته شود، برای هر کسی که فایل را دارد قابل استخراج است. حتماً در کنسول Anthropic یک کلید جدا با سقف هزینه‌ی ماهانه‌ی کم بسازی و هر وقت لازم شد حذفش کنی.</p>
+    <p class="fb" id="ownMsg"></p>`;
+    about.appendChild(o);
+    const k1=o.querySelector('#k1'),m1=o.querySelector('#m1'),l1=o.querySelector('#l1'),msg=o.querySelector('#ownMsg');
+    m1.value=getModel();l1.value=getLimit();
+    if(getKey())k1.placeholder='کلید ذخیره شده است (برای تغییر، کلید جدید بنویس)';
+    const val=()=>{const k=k1.value.trim()||getKey();if(!k&&!CFG.PROXY_URL){msg.className='fb bad';msg.textContent='اول کلید API را وارد کن.';return null;}if(k&&!/^sk-ant-/.test(k)){msg.className='fb bad';msg.textContent='کلید باید با sk-ant شروع شود.';return null;}return k;};
+    o.querySelector('#saveK').onclick=()=>{const k=val();if(k===null)return;lsSet('st-key',k);lsSet('st-model',m1.value);lsSet('st-limit',String(Math.max(1,Number(l1.value)||40)));aiOK=aiConfigured();aiReason=aiOK?'':'کلید هوش مصنوعی تنظیم نشده است.';refreshStatus();k1.value='';msg.className='fb good';msg.textContent='ذخیره شد ✔ هوش مصنوعی آنلاین فعال است.';};
+    o.querySelector('#mkFile').onclick=()=>{const k=val();if(k===null)return;
+      const html=buildCustomerFile(k,m1.value,Math.max(1,Number(l1.value)||40));
+      saveFile('smart-teacher-customer.html',html,'text/html;charset=utf-8');
+      msg.className='fb good';msg.textContent='فایل ساخته شد. آن را در واتساپ یا تلگرام برای مشتری بفرست.';};
+  }
+
+}
+
+
+/* ---------- صدا: شنیدن و گفتن ---------- */
+let listening=false,pending='',bound=false,speaking=false,warned=false;
+function updStop(){$('stop').hidden=!(busy||speaking);}
+function plain(t){return String(t).replace(/```[\s\S]*?```/g,' ').replace(/[⚠️✔✖🔈🎤]/g,'').replace(/-{3,}/g,' ').replace(/\|/g,' ').replace(/\[(.*?)\]\(.*?\)/g,'$1').replace(/[*_`#>~]/g,'').replace(/^\s*[-•]\s+/gm,'').replace(/\s*\n+\s*/g,'. ').replace(/\s+/g,' ').trim().slice(0,1200);}
+function stopSpeak(){try{if('speechSynthesis' in window)speechSynthesis.cancel();}catch(e){}speaking=false;updStop();}
+function speak(text,done){
+  try{
+    if(!('speechSynthesis' in window)||!window.SpeechSynthesisUtterance){if(!window.__noTts){window.__noTts=1;flash('این صفحه‌ی داخل برنامه صدا ندارد. لینک را در مرورگر Chrome گوشی باز کن تا جواب‌ها با صدا خوانده شوند.');}done&&done();return;}
+    stopSpeak();
+    const parts=(plain(text).match(/[^.!؟?؛]+[.!؟?؛]?/g)||[]).reduce((r,s)=>{const l=r[r.length-1];if(l&&(l+s).length<180)r[r.length-1]=l+s;else r.push(s);return r;},[]);
+    if(!parts.length){done&&done();return;}
+    const vs=speechSynthesis.getVoices();const v=vs.find(x=>/^fa/i.test(x.lang))||vs.find(x=>/persian|farsi/i.test(x.name));
+    if(vs.length&&!v&&!warned){warned=true;flash('صدای فارسی روی دستگاه نصب نیست؛ در تنظیمات دستگاه اضافه کن');}
+    speaking=true;updStop();let i=0;
+    const next=()=>{
+      if(i>=parts.length||!speaking){speaking=false;updStop();done&&done();return;}
+      const u=new SpeechSynthesisUtterance(parts[i++]);u.lang='fa-IR';if(v)u.voice=v;u.rate=0.95;
+      u.onend=next;u.onerror=()=>{speaking=false;updStop();};
+      speechSynthesis.speak(u);
+    };
+    next();
+  }catch(e){speaking=false;updStop();flash('خواندن صوتی در این نمایش ممکن نیست');}
+}
+async function listen(){
+  if(!dictation){flash('میکروفون در این صفحه‌ی داخل برنامه کار نمی‌کند. لینک را در مرورگر Chrome گوشی باز کن.');return false;}
+  if(!bound){
+    dictation.onFinal(({text})=>{pending=(pending+' '+text).trim();});
+    dictation.onPartial(({text})=>{$('input').value=(pending+' '+text).trim();});
+    dictation.onState(({state})=>{
+      listening=state==='listening';$('mic').classList.toggle('live',listening);
+      if(state==='idle'){if(window.__micErr==='not-allowed'||window.__micErr==='service-not-allowed'){flash('اجازه‌ی میکروفون داده نشد؛ در تنظیمات مرورگر فعالش کن');window.__micErr=null;}
+        const t=(pending||$('input').value).trim();pending='';
+        if(t){if(st.voice){$('input').value='';ask(t);}else{$('input').value=t;}}}
+    });
+    bound=true;
+  }
+  stopSpeak();
+  try{await dictation.start();return true;}
+  catch(e){const c=e&&e.code;if(c==='not_granted')flash('اجازه‌ی میکروفون داده نشد');else if(c!=='dismissed')flash('میکروفون در دسترس نیست');return false;}
+}
+async function toggleVoice(){
+  st.voice=!st.voice;save();renderChatBar();
+  if(st.voice){flash('گفتگوی صوتی روشن شد؛ حرف بزن');listen();}
+  else{stopSpeak();if(listening&&dictation){try{await dictation.stop();}catch(e){}}}
+}
+
+/* ---------- رویدادها ---------- */
+$('mOn').onclick=()=>{st.mode='online';save();refreshStatus();if(!isOn())flash(netFail?'اتصال برقرار نشد؛ اینترنت یا فیلترشکن را بررسی کن':(aiReason||'هوش مصنوعی در دسترس نیست'));else flash('حالت آنلاین فعال شد');};
+$('mOff').onclick=()=>{st.mode='offline';save();stopSpeak();refreshStatus();flash('حالت آفلاین فعال شد');};
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{
+  const v=b.dataset.v;if(v==='subjects'&&viewArg&&view==='subject'){}go(v);
+});
+/* ===== پیوست‌ها: عکس، دوربین، فایل (PDF و متن) ===== */
+let atts=[],imgOK=true,docOK=false;
+setTimeout(()=>{try{if(sample&&sample.limits)Promise.resolve(sample.limits()).then(L=>{imgOK=!(L&&L.images===false);docOK=!!(L&&L.docs);}).catch(()=>{});}catch(e){}},1200);
+const MAXATT=4;
+function canAttach(){
+  if(!(sample&&isOn())){flash(st.mode==='offline'?'برای ارسال عکس و فایل، حالت «آنلاین» را روشن کن':(aiReason||'هوش مصنوعی در دسترس نیست؛ ارسال ممکن نیست'));return false;}
+  return true;}
+function openSheet(){if(!canAttach())return;const wv=/; wv\)|Version\/[\d.]+ Chrome\/[\d.]+ Mobile|FBAN|Instagram|Telegram|Claude/i.test(navigator.userAgent);$('wvnote').hidden=!wv;$('sheet').hidden=false;}
+function closeSheet(){$('sheet').hidden=true;}
+function clearAtts(){atts.forEach(x=>{if(x.url)URL.revokeObjectURL(x.url);});atts=[];renderPrev();}
+function renderPrev(){const p=$('imgprev');
+  if(!atts.length){p.hidden=true;p.innerHTML='';return;}
+  p.hidden=false;p.innerHTML='';
+  const row=el('div','prow');
+  atts.forEach((x,i)=>{const c=el('div','pitem');
+    if(x.type==='img'){const im=document.createElement('img');im.src=x.url;im.alt='عکس '+(i+1);c.appendChild(im);}
+    else c.appendChild(el('span','pdoc',(x.type==='pdf'?'📄 ':'📝 ')+x.name.slice(0,18)));
+    const rm=el('button','prm','✕');rm.type='button';rm.setAttribute('aria-label','حذف');rm.onclick=()=>{if(x.url)URL.revokeObjectURL(x.url);atts.splice(i,1);renderPrev();};c.appendChild(rm);row.appendChild(c);});
+  p.appendChild(row);
+  const hasImg=atts.some(x=>x.type==='img'),hasDoc=atts.some(x=>x.type!=='img');
+  const qs=hasImg?['ترجمه کن','توضیح بده','مسئله را حل کن','متن را بنویس','اشتباهاتم را پیدا کن']:hasDoc?['خلاصه کن','توضیح بده','سؤال امتحانی بساز','نکته‌های مهم را بنویس']:[];
+  const q=el('div','qp');qs.forEach(t=>{const b=el('button','mini',t);b.type='button';b.onclick=()=>{$('input').value='';ask(t,atts.slice());};q.appendChild(b);});
+  p.appendChild(q);}
+async function shrinkImage(file){
+  const url=URL.createObjectURL(file);
+  try{
+    const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url;});
+    const M=1568;let w=img.naturalWidth,h=img.naturalHeight;const k=Math.min(1,M/Math.max(w,h));w=Math.max(1,Math.round(w*k));h=Math.max(1,Math.round(h*k));
+    const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);
+    const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',0.85));if(!blob)throw new Error('encode');return blob;
+  }finally{URL.revokeObjectURL(url);}}
+async function addFiles(list){
+  closeSheet();
+  for(const f of Array.from(list||[])){
+    if(atts.length>=MAXATT){flash('حداکثر '+MAXATT+' پیوست در هر پیام');break;}
+    const name=f.name||'فایل',isImg=/^image\//.test(f.type)||/\.(jpe?g|png|webp|gif|bmp)$/i.test(name);
+    const isPdf=f.type==='application/pdf'||/\.pdf$/i.test(name),isTxt=/^text\//.test(f.type)||/\.(txt|md|csv|json|py|js|html|css|java|c|cpp|tex)$/i.test(name);
+    try{
+      if(isImg){if(!imgOK){flash('ارسال عکس در این نمایش پشتیبانی نمی‌شود؛ فایل مستقل را در Chrome باز کن');continue;}
+        const blob=await shrinkImage(f);atts.push({type:'img',blob,name,url:URL.createObjectURL(blob)});}
+      else if(isPdf){if(!docOK){flash('ارسال PDF فقط در فایل مستقل (با کلید API) ممکن است');continue;}
+        if(f.size>10*1024*1024){flash('فایل PDF بزرگ است؛ حداکثر ۱۰ مگابایت');continue;}atts.push({type:'pdf',blob:f,name});}
+      else if(isTxt){if(f.size>300*1024){flash('فایل متنی بزرگ است؛ حداکثر ۳۰۰ کیلوبایت');continue;}atts.push({type:'txt',text:(await f.text()).slice(0,20000),name});}
+      else flash('این نوع فایل پشتیبانی نمی‌شود؛ عکس، PDF یا فایل متنی بفرست');
+    }catch(err){flash('این فایل باز نشد؛ فایل دیگری انتخاب کن');}
+  }
+  renderPrev();$('input').focus();}
+['fFiles','fPhotos','fCam'].forEach(id=>{const i=$(id);
+  i.addEventListener('click',e=>{if(!canAttach())e.preventDefault();});
+  i.addEventListener('change',e=>{const l=e.target.files;const arr=l?Array.from(l):[];e.target.value='';if(arr.length)addFiles(arr);});});
+$('plus').onclick=openSheet;$('sclose').onclick=closeSheet;$('scrim').onclick=closeSheet;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();});
+$('composer').addEventListener('submit',e=>{e.preventDefault();const v=$('input').value;const list=atts.slice();
+  if(list.length&&!canAttach())return;
+  $('input').value='';$('input').style.height='auto';ask(v,list.length?list:null);});
+$('input').addEventListener('input',e=>{const t=e.target;t.style.height='auto';t.style.height=Math.min(t.scrollHeight,130)+'px';});
+$('stop').onclick=()=>{if(ctl)ctl.abort();stopSpeak();};
+$('mic').onclick=async()=>{if(listening&&dictation){try{await dictation.stop();}catch(e){}}else listen();};
+function esc2(s){return s;}
+go(st.subject&&false?'subject':'home');
+})();
+
+</script>
+</body>
+</html>

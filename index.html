@@ -200,6 +200,7 @@ th{background:var(--soft)}
 select.ans{appearance:auto}
 .sel{flex:1;min-width:0;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:15px}
 .wr{padding:8px 0;border-top:1px solid var(--line)}
+.arow{padding:10px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;align-items:center}.arow.off{opacity:.5}.arow b{flex:1 1 100%}.qrow{border:1px dashed var(--line);border-radius:14px;padding:10px;margin:8px 0}.fld{margin:8px 0}textarea.ans{min-height:90px;resize:vertical}
 .owner{border-top:1px dashed var(--line);padding-top:8px}
 .toast{position:fixed;inset-inline:0;bottom:calc(84px + env(safe-area-inset-bottom,0px));margin:auto;width:max-content;max-width:86%;background:var(--ink);color:var(--bg);padding:6px 16px;border-radius:99px;font-size:14px;z-index:5}
 
@@ -748,7 +749,7 @@ const CATS=[
 ];
 const ALL=CATS.flatMap(c=>c.items);
 const subjByName=n=>ALL.find(x=>zk(x.name)===zk(n));
-const lessonsOf=n=>LESSONS.filter(l=>zk(l.s)===zk(n)).sort((a,b)=>stageOf(a)-stageOf(b)||Math.max(...a.lv)-Math.max(...b.lv)||a.id-b.id);
+const lessonsOf=n=>LS().filter(l=>zk(l.s)===zk(n)).sort((a,b)=>stageOf(a)-stageOf(b)||Math.max(...a.lv)-Math.max(...b.lv)||a.id-b.id);
 
 /* ---------- وضعیت ---------- */
 const KEY='smart-teacher-v2';
@@ -881,7 +882,7 @@ function buildCustomerFile(key,model,limit){
   const inp=q('#input');inp.removeAttribute('style');inp.textContent='';
   q('#stop').setAttribute('hidden','');const ip=q('#imgprev');if(ip){ip.setAttribute('hidden','');ip.innerHTML='';}q('#mic').className='round sec';
   const t=q('#toast');t.setAttribute('hidden','');t.textContent='';
-  const cfg={API_KEY:key||'',MODEL:model||CFG.MODEL,DAILY_LIMIT:Number(limit)||40,PROXY_URL:CFG.PROXY_URL||''};
+  const cfg={API_KEY:key||'',MODEL:model||CFG.MODEL,DAILY_LIMIT:Number(limit)||40,PROXY_URL:CFG.PROXY_URL||'',CONTENT:CP};
   q('#cfg').textContent='window.APP_CONFIG='+JSON.stringify(cfg).replace(/</g,'\\u003c')+';';
   return '<!doctype html>\n'+doc.outerHTML;
 }
@@ -910,10 +911,159 @@ function totalDone(){return Object.keys(st.done).filter(k=>st.done[k]).length;}
 const isKid=()=>st.kid===undefined?st.level<=1:!!st.kid;
 function applyKid(){document.body.classList.toggle('kid',isKid());}
 function kidToggle(){const b=el('button','kidbtn'+(isKid()?' on':''),isKid()?'🧸 حالت کودک: روشن':'🧸 حالت کودک: خاموش');b.type='button';b.setAttribute('aria-pressed',String(isKid()));b.onclick=()=>{st.kid=!isKid();save();flash(st.kid?'حالت کودک روشن شد 🧸 همه‌چیز بزرگ‌تر و ساده‌تر است':'حالت کودک خاموش شد');render();};return b;}
+/* ===== مدیریت محتوا: همه‌چیز بدون دست‌زدن به کد قابل افزودن/کم‌کردن/ویرایش است ===== */
+const CP_KEY='st-content';
+const emptyCP=()=>({v:1,subjects:[],courses:[],hideCourses:[],lessons:[],lessonEdits:{},hideLessons:[],qb:[],hideQ:[]});
+function loadCP(){let o=null;try{o=JSON.parse(localStorage.getItem(CP_KEY)||'null');}catch(e){}
+  const base=(typeof window!=='undefined'&&window.APP_CONFIG&&window.APP_CONFIG.CONTENT)||null;
+  return Object.assign(emptyCP(),base||{},o||{});}
+let CP=loadCP();
+const cpSave=(reload)=>{try{localStorage.setItem(CP_KEY,JSON.stringify(CP));}catch(e){alert('ذخیره نشد: حافظه‌ی مرورگر پر یا بسته است.');return;}if(reload)location.reload();};
+const LS=()=>LESSONS.filter(l=>!l.hid);
+const builtinN=LESSONS.length;
+function applyCP(){
+  if(CP.subjects.length){const g=CATS.find(c=>c.name==='دسته‌های من')||(CATS.push({name:'دسته‌های من',items:[]}),CATS[CATS.length-1]);
+    CP.subjects.forEach(s=>{if(!subjByName(s.n)){const o=S(s.n,s.ic||'📚');g.items.push(o);ALL.push(o);}});}
+  Object.keys(CP.lessonEdits).forEach(id=>{const l=LESSONS[+id];if(!l)return;const e=CP.lessonEdits[id];Object.assign(l,e);if(e.qs){l.quiz=e.qs[0];}});
+  CP.hideLessons.forEach(id=>{if(LESSONS[id])LESSONS[id].hid=true;});
+  CP.lessons.forEach(c=>{LESSONS.push({id:LESSONS.length,s:c.s,lv:c.lv,t:c.t,b:c.b,quiz:c.qs[0],qs:c.qs,custom:true,hid:!!c.del,cid:c.cid});});
+  CP.qb.forEach(q=>{if(!q.del)QB.push({s:q.s,lv:q.lv,q:q.q,c:q.c,w:q.w,x:q.x||'',custom:true});});
+  if(CP.hideQ.length){const h=new Set(CP.hideQ);for(let i=QB.length-1;i>=0;i--)if(h.has(QB[i].q))QB.splice(i,1);}
+  CP.courses.forEach(c=>{if(!c.del&&COURSES[c.lv])COURSES[c.lv].push({n:c.n,ic:c.ic||'📚',subj:c.subj||''});});
+  if(CP.hideCourses.length){const h=new Set(CP.hideCourses);COURSES.forEach((arr,lv)=>{for(let i=arr.length-1;i>=0;i--)if(h.has(lv+'|'+arr[i].n))arr.splice(i,1);});}
+}
+applyCP();
+let adTab='lessons',adSubj='',adEdit=null,adQ='';
+const dl=(name,text,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'application/json'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();},500);};
+const allSubjNames=()=>[...new Set([...ALL.map(x=>x.name),...QB.map(q=>q.s),...LESSONS.map(l=>l.s)])].sort((a,b)=>a.localeCompare(b,'fa'));
+function inp(host,label,val,o){o=o||{};const w=el('div','fld');w.appendChild(el('label','lbl',esc(label)));
+  const i=o.area?document.createElement('textarea'):document.createElement('input');i.className='ans';if(o.area)i.rows=o.rows||8;if(o.ltr)i.dir='ltr';if(o.type)i.type=o.type;if(o.list)i.setAttribute('list',o.list);i.value=val==null?'':val;
+  w.appendChild(i);host.appendChild(w);return i;}
+function lvBoxes(host,sel){const w=el('div','scroller');const cs=[];LEVELS.forEach((l,i)=>{const b=el('button','chip'+(sel.includes(i)?' on':''),esc(l));b.type='button';b.onclick=()=>{b.classList.toggle('on');};w.appendChild(b);cs.push(b);});host.appendChild(w);return ()=>cs.map((b,i)=>b.classList.contains('on')?i:-1).filter(i=>i>=0);}
+function subjList(host){let d=document.getElementById('dl-subj');if(d)d.remove();d=document.createElement('datalist');d.id='dl-subj';allSubjNames().forEach(n=>{const o=document.createElement('option');o.value=n;d.appendChild(o);});host.appendChild(d);}
+function tabs(m){const t=el('div','scroller');[['lessons','📘 درس‌ها'],['bank','❓ بانک سؤال'],['teachers','👩‍🏫 معلم/کلاس‌ها'],['subjects','🗂 رشته‌ی تازه'],['backup','💾 پشتیبان و انتشار']].forEach(([k,n])=>{const b=el('button','chip'+(adTab===k?' on':''),n);b.onclick=()=>{adTab=k;adEdit=null;render();};t.appendChild(b);});m.appendChild(t);}
+function vAdmin(m){
+  m.appendChild(el('h2','ph','✏️ مدیریت محتوا'));
+  m.appendChild(el('p','muted sm','هر درس، سؤال، معلم و رشته را از همین‌جا اضافه، کم یا ویرایش کن؛ نیازی به تغییر کد یا ساخت دوباره نیست. تغییرها روی همین دستگاه ذخیره می‌شوند و با «ساخت فایل مشتری» به مشتری‌ها می‌رسند.'));
+  const back=el('button','link','← بازگشت');back.onclick=()=>go('me');m.appendChild(back);
+  subjList(m);tabs(m);
+  ({lessons:adLessons,bank:adBank,teachers:adTeachers,subjects:adSubjects,backup:adBackup}[adTab])(m);
+}
+/* ---- درس‌ها ---- */
+function adLessons(m){
+  if(adEdit!==null){return adLessonForm(m);}
+  const nb=el('button','btn','＋ درس تازه');nb.onclick=()=>{adEdit={new:true};render();};m.appendChild(nb);
+  const q=inp(m,'جست‌وجو (نام درس یا رشته)',adQ);q.oninput=()=>{adQ=q.value;rl();};
+  const box=el('div','');m.appendChild(box);
+  function rl(){box.innerHTML='';const t=zk(adQ||'');
+    LESSONS.filter(l=>!t||zk(l.t+' '+l.s).includes(t)).slice(0,120).forEach(l=>{
+      const r=el('div','arow'+(l.hid?' off':''),`<b>${esc(l.t)}</b><span class="muted sm"> ${esc(l.s)} · ${l.lv.map(i=>LEVELS[i]).join('، ')}${l.custom?' · ساخته‌ی من':''}${l.hid?' · پنهان':''}</span>`);
+      const e=el('button','mini','ویرایش');e.onclick=()=>{adEdit={id:l.id};render();};
+      const h=el('button','mini',l.hid?'نمایش':'حذف/پنهان');h.onclick=()=>{
+        if(l.custom){const c=CP.lessons.find(x=>x.cid===l.cid);if(c)c.del=!l.hid;}
+        else{const i=CP.hideLessons.indexOf(l.id);if(l.hid){if(i>=0)CP.hideLessons.splice(i,1);}else if(i<0)CP.hideLessons.push(l.id);}
+        cpSave(true);};
+      r.append(e,h);box.appendChild(r);});
+    if(!box.children.length)box.appendChild(el('p','muted','موردی پیدا نشد.'));}
+  rl();
+}
+function adLessonForm(m){
+  const L=adEdit.new?{s:'',lv:[st.level],t:'',b:'',qs:[]}:LESSONS[adEdit.id];
+  m.appendChild(el('h3','',adEdit.new?'درس تازه':'ویرایش درس'));
+  const s=inp(m,'رشته',L.s,{list:'dl-subj'});
+  m.appendChild(el('p','lbl','مقطع‌ها (یکی یا چند تا)'));const getLv=lvBoxes(m,L.lv);
+  const t=inp(m,'عنوان درس',L.t);
+  const b=inp(m,'متن درس (می‌توانی با # عنوان، ** پررنگ و - فهرست بنویسی)',L.b,{area:true,rows:14});
+  m.appendChild(el('h3','','سؤال‌های درس (حداقل یکی؛ گزینه‌ی اول باید درست باشد)'));
+  const qh=el('div','');m.appendChild(qh);const rows=[];
+  function addRow(q){const r=el('div','qrow');const f=['سؤال','گزینه‌ی درست','غلط ۱','غلط ۲','غلط ۳ (اختیاری)'].map((n,i)=>{const x=inp(r,n,q?(i===0?q.q:i===1?q.o[q.a]:(q.o.filter((_,k)=>k!==q.a)[i-2]||'')):'');return x;});
+    const rm=el('button','mini','حذف سؤال');rm.onclick=()=>{r.remove();rows.splice(rows.indexOf(f),1);};r.appendChild(rm);qh.appendChild(r);rows.push(f);}
+  (L.qs||(L.quiz?[L.quiz]:[])).forEach(addRow);if(!rows.length)addRow(null);
+  const ad=el('button','btn alt','＋ سؤال دیگر');ad.onclick=()=>addRow(null);m.appendChild(ad);
+  const msg=el('p','fb','');m.appendChild(msg);
+  const sv=el('button','btn','ذخیره');sv.onclick=()=>{
+    const lv=getLv(),qs=[];
+    for(const f of rows){const v=f.map(x=>x.value.trim());if(!v[0]&&!v[1])continue;if(!v[0]||!v[1]||!v[2]){msg.className='fb bad';msg.textContent='هر سؤال باید متن، گزینه‌ی درست و حداقل یک گزینه‌ی غلط داشته باشد.';return;}
+      const w=[v[2],v[3],v[4]].filter(Boolean);if(new Set([v[1],...w]).size!==w.length+1||[v[0],v[1],...w].some(x=>x.includes('|'))&&false){msg.className='fb bad';msg.textContent='گزینه‌ها نباید تکراری باشند.';return;}
+      qs.push({q:v[0],o:[v[1],...w],a:0});}
+    if(!s.value.trim()||!t.value.trim()||!b.value.trim()||!lv.length||!qs.length){msg.className='fb bad';msg.textContent='رشته، مقطع، عنوان، متن و حداقل یک سؤال لازم است.';return;}
+    const data={s:s.value.trim(),lv,t:t.value.trim(),b:b.value.trim(),qs};
+    if(adEdit.new){CP.lessons.push({...data,cid:Date.now().toString(36)});}
+    else if(LESSONS[adEdit.id].custom){const c=CP.lessons.find(x=>x.cid===LESSONS[adEdit.id].cid);Object.assign(c,data);}
+    else CP.lessonEdits[adEdit.id]=data;
+    adEdit=null;cpSave(true);};
+  const cn=el('button','btn ghost','انصراف');cn.onclick=()=>{adEdit=null;render();};
+  const r=el('div','row');r.append(sv,cn);m.appendChild(r);
+}
+/* ---- بانک سؤال ---- */
+function adBank(m){
+  const names=allSubjNames();if(!adSubj)adSubj=names.includes('ریاضی')?'ریاضی':names[0];
+  const sel=el('select','sel');sel.innerHTML=names.map(n=>`<option>${esc(n)}</option>`).join('');sel.value=adSubj;sel.onchange=()=>{adSubj=sel.value;render();};m.appendChild(sel);
+  const qs=QB.filter(q=>zk(q.s)===zk(adSubj));
+  m.appendChild(el('p','muted sm',`${toFa(qs.length)} سؤال در بانک «${esc(adSubj)}» (به‌جز سؤال‌های درس‌ها و مولدهای خودکار)`));
+  m.appendChild(el('h3','','افزودن یک سؤال'));
+  const getLv=lvBoxes(m,[st.level]);
+  const f=['سؤال','گزینه‌ی درست','غلط ۱','غلط ۲','غلط ۳','توضیح پاسخ (اختیاری)'].map(n=>inp(m,n,''));
+  const msg=el('p','fb','');m.appendChild(msg);
+  const add=el('button','btn','افزودن به بانک');add.onclick=()=>{const v=f.map(x=>x.value.trim()),lv=getLv();
+    if(!v[0]||!v[1]||!v[2]||!v[3]||!v[4]||!lv.length||new Set(v.slice(1,5)).size<4){msg.className='fb bad';msg.textContent='متن، ۴ گزینه‌ی متفاوت و حداقل یک مقطع لازم است.';return;}
+    if(QB.some(q=>zk(q.s)===zk(adSubj)&&q.q===v[0])){msg.className='fb bad';msg.textContent='این سؤال قبلاً هست؛ تکراری اضافه نمی‌شود.';return;}
+    CP.qb.push({s:adSubj,lv,q:v[0],c:v[1],w:[v[2],v[3],v[4]],x:v[5]});cpSave(true);};m.appendChild(add);
+  m.appendChild(el('h3','','افزودن گروهی (چسباندن متن)'));
+  m.appendChild(el('p','muted sm','هر سؤال یک خط: «Q | مقطع‌ها | سؤال | درست | غلط۱ | غلط۲ | غلط۳ | توضیح» و بالای هر رشته «@@ نام رشته». می‌توانی از هوش مصنوعی همین قالب را بخواهی و اینجا بچسبانی.'));
+  const bulk=inp(m,'متن گروهی','',{area:true,rows:7,ltr:false});
+  const fi=document.createElement('input');fi.type='file';fi.accept='.txt,.json';fi.onchange=()=>{const r=new FileReader();r.onload=()=>{bulk.value=r.result;};r.readAsText(fi.files[0]);};m.appendChild(fi);
+  const bm=el('p','fb','');m.appendChild(bm);
+  const bi=el('button','btn alt','افزودن گروهی');bi.onclick=()=>{let subj=adSubj,n=0,skip=0;const have=new Set(QB.map(q=>q.s+'§'+q.q));
+    bulk.value.split('\n').forEach(l=>{l=l.trim();if(l.startsWith('@@ ')){subj=l.slice(3).trim();return;}if(!l.startsWith('Q |'))return;
+      const p=l.slice(3).split('|').map(x=>x.trim());if(p.length<6){skip++;return;}
+      const lv=p[0].split(',').map(Number).filter(x=>x>=0&&x<=6);const o=[p[2],p[3],p[4],p[5]];
+      if(!lv.length||!p[1]||new Set(o).size<4||o.includes('')||have.has(subj+'§'+p[1])){skip++;return;}
+      have.add(subj+'§'+p[1]);CP.qb.push({s:subj,lv,q:p[1],c:p[2],w:[p[3],p[4],p[5]],x:p[6]||''});n++;});
+    if(!n){bm.className='fb bad';bm.textContent='سؤالی اضافه نشد ('+toFa(skip)+' خط ردشد).';return;}
+    cpSave(true);};m.appendChild(bi);
+  m.appendChild(el('h3','','سؤال‌های این رشته'));
+  const lst=el('div','');m.appendChild(lst);
+  qs.slice(0,150).forEach(q=>{const r=el('div','arow',`<b>${esc(q.q)}</b><span class="muted sm"> ${q.lv.map(i=>LEVELS[i]).join('، ')}${q.custom?' · ساخته‌ی من':''}</span><br><span class="sm">✔ ${esc(q.c)}</span>`);
+    const d=el('button','mini','حذف');d.onclick=()=>{if(q.custom){const c=CP.qb.find(x=>x.q===q.q&&x.s===q.s);if(c)c.del=true;}else if(!CP.hideQ.includes(q.q))CP.hideQ.push(q.q);cpSave(true);};r.appendChild(d);lst.appendChild(r);});
+  if(qs.length>150)lst.appendChild(el('p','muted sm','فقط ۱۵۰ سؤال اول نمایش داده شد.'));
+}
+/* ---- معلم / کلاس‌ها ---- */
+function adTeachers(m){
+  const lvSel=el('select','sel');lvSel.innerHTML=LEVELS.map((l,i)=>`<option value="${i}">${esc(l)}</option>`).join('');lvSel.value=st.level;m.appendChild(lvSel);
+  const lv=()=>+lvSel.value;lvSel.onchange=()=>{st.level=lv();render();};
+  m.appendChild(el('h3','','معلم‌های این مقطع'));
+  COURSES[lv()].forEach(c=>{const r=el('div','arow',`<b>${esc(c.ic||'')} ${esc(c.n)}</b><span class="muted sm"> ${esc(c.subj||'')}</span>`);
+    const d=el('button','mini','حذف');d.onclick=()=>{const cc=CP.courses.find(x=>x.lv===lv()&&x.n===c.n&&!x.del);if(cc)cc.del=true;else CP.hideCourses.push(lv()+'|'+c.n);cpSave(true);};r.appendChild(d);m.appendChild(r);});
+  m.appendChild(el('h3','','معلم/کلاس تازه'));
+  const n=inp(m,'نام معلم/کلاس (مثلاً: خیاطی و مد)','');const ic=inp(m,'شکل (یک ایموجی)','🎓');const sj=inp(m,'درسِ مربوط (از رشته‌های موجود یا تازه)','',{list:'dl-subj'});
+  const msg=el('p','fb','');m.appendChild(msg);
+  const a=el('button','btn','افزودن');a.onclick=()=>{if(!n.value.trim()){msg.className='fb bad';msg.textContent='نام لازم است.';return;}CP.courses.push({lv:lv(),n:n.value.trim(),ic:ic.value.trim()||'🎓',subj:sj.value.trim()});cpSave(true);};m.appendChild(a);
+}
+/* ---- رشته‌ی تازه ---- */
+function adSubjects(m){
+  m.appendChild(el('p','muted sm','رشته‌ی تازه در بخش «دسته‌های من» دیده می‌شود. بعد در «درس‌ها» و «بانک سؤال» برایش محتوا بساز.'));
+  CP.subjects.forEach((s,i)=>{const r=el('div','arow',`<b>${esc(s.ic)} ${esc(s.n)}</b>`);const d=el('button','mini','حذف');d.onclick=()=>{CP.subjects.splice(i,1);cpSave(true);};r.appendChild(d);m.appendChild(r);});
+  const n=inp(m,'نام رشته','');const ic=inp(m,'شکل (ایموجی)','📚');const msg=el('p','fb','');m.appendChild(msg);
+  const a=el('button','btn','افزودن رشته');a.onclick=()=>{const v=n.value.trim();if(!v){msg.className='fb bad';msg.textContent='نام لازم است.';return;}if(subjByName(v)){msg.className='fb bad';msg.textContent='این رشته هست.';return;}CP.subjects.push({n:v,ic:ic.value.trim()||'📚'});cpSave(true);};m.appendChild(a);
+}
+/* ---- پشتیبان ---- */
+function adBackup(m){
+  const c=CP;const cnt=`${toFa(c.lessons.filter(x=>!x.del).length)} درس تازه، ${toFa(Object.keys(c.lessonEdits).length)} درس ویرایش‌شده، ${toFa(c.hideLessons.length)} درس پنهان، ${toFa(c.qb.filter(x=>!x.del).length)} سؤال تازه، ${toFa(c.hideQ.length)} سؤال حذف‌شده، ${toFa(c.courses.filter(x=>!x.del).length)} معلم تازه، ${toFa(c.subjects.length)} رشته‌ی تازه`;
+  m.appendChild(el('section','block',`<h3>وضعیت تغییرهای من</h3><p>${cnt}</p>`));
+  const ex=el('button','btn','⬇ ذخیره‌ی فایل پشتیبان تغییرها');ex.onclick=()=>dl('smart-teacher-content.json',JSON.stringify(CP,null,1));m.appendChild(ex);
+  m.appendChild(el('p','muted sm','برای انتقال به دستگاه دیگر یا نگه‌داشتن نسخه‌ی امن، فایل را ذخیره کن و بعد با دکمه‌ی زیر دوباره بارگذاری کن.'));
+  const fi=document.createElement('input');fi.type='file';fi.accept='.json';const msg=el('p','fb','');
+  fi.onchange=()=>{const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||o.v!==1)throw 0;CP=Object.assign(emptyCP(),o);cpSave(true);}catch(e){msg.className='fb bad';msg.textContent='فایل معتبر نیست.';}};r.readAsText(fi.files[0]);};
+  m.appendChild(fi);m.appendChild(msg);
+  m.appendChild(el('p','muted sm','برای مشتری‌ها: در پنل صاحب برنامه «ساخت فایل مشتری» را بزن؛ همه‌ی تغییرهای بالا داخل فایل می‌رود.'));
+  const rs=el('button','btn ghost','↺ برگرداندن همه‌چیز به حالت اولیه');let sure=false;rs.onclick=()=>{if(!sure){sure=true;rs.textContent='مطمئنی؟ دوباره بزن (همه‌ی تغییرها پاک می‌شود)';return;}CP=emptyCP();try{localStorage.removeItem(CP_KEY);}catch(e){}location.reload();};m.appendChild(rs);
+}
+
 function render(){
   applyKid();const m=$('main');m.innerHTML='';
   if(view!=='practice')ex=null;
-  ({home:vHome,teachers:vTeachers,subjects:vSubjects,subject:vSubject,lesson:vLesson,chat:vChat,practice:vPractice,me:vMe}[view]||vHome)(m);
+  ({home:vHome,teachers:vTeachers,subjects:vSubjects,subject:vSubject,lesson:vLesson,chat:vChat,practice:vPractice,me:vMe,admin:vAdmin}[view]||vHome)(m);
 }
 
 function levelChips(host,onChange){
@@ -1191,7 +1341,7 @@ let ex=null,mq=null,psub='ریاضی';
 const hsh=t=>{let h=5381;for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return (h>>>0).toString(36);};
 function seenSet(k){st.seen=st.seen||{};const a=st.seen[k]||[];return new Set(a);}
 function seenSave(k,set){st.seen=st.seen||{};st.seen[k]=[...set].slice(-1500);save();}
-const quizPool=subj=>LESSONS.filter(l=>l.quiz&&(subj==='*'||zk(l.s)===zk(subj))).flatMap(l=>(l.qs||[l.quiz]).map(q=>({q:q.q,c:q.o[q.a],w:q.o.filter((_,i)=>i!==q.a),x:'درس: '+l.t,subj:l.s,lv:l.lv})));
+const quizPool=subj=>LS().filter(l=>l.quiz&&(subj==='*'||zk(l.s)===zk(subj))).flatMap(l=>(l.qs||[l.quiz]).map(q=>({q:q.q,c:q.o[q.a],w:q.o.filter((_,i)=>i!==q.a),x:'درس: '+l.t,subj:l.s,lv:l.lv})));
 const GLV={'فیزیک':[2,6],'شیمی':[2,6],'آمار و احتمال':[2,6],'برنامه‌نویسی':[1,6],'اقتصاد':[3,6],'الکترونیک و برق':[3,6],'زیست‌شناسی':[0,6],'مهارت‌های زندگی':[2,6],'زمین‌شناسی و نجوم':[2,6]};
 const genOK=(s,lv)=>{const r=GLV[s];return !r||(lv>=r[0]&&lv<=r[1]);};
 /* بانک ثابت (کتابی) برای رشته و مقطع؛ هر سؤال یک‌بار */
@@ -1204,7 +1354,7 @@ function bankFor(subj,lv,wide){
 }
 const hasGen=(s,lv)=>!!QG[s]&&genOK(s,lv)&&(s!=='ریاضی'||true);
 const countBank=(s,lv)=>bankFor(s,lv,0).length;
-const PRACT_SUBJ=()=>{const n=new Set([...Object.keys(QG),...QB.map(q=>q.s),...LESSONS.filter(l=>l.quiz).map(l=>l.s)]);return [...n].filter(s=>hasGen(s,st.level)||bankFor(s,st.level,1).length>=1);};
+const PRACT_SUBJ=()=>{const n=new Set([...Object.keys(QG),...QB.map(q=>q.s),...LS().filter(l=>l.quiz).map(l=>l.s)]);return [...n].filter(s=>hasGen(s,st.level)||bankFor(s,st.level,1).length>=1);};
 function mkQ(subj){
   const lv=st.level;const seen=seenSet('p:'+subj+':'+lv);
   let bank=bankFor(subj,lv,0);if(bank.length<15)bank=bankFor(subj,lv,1);
@@ -1343,9 +1493,9 @@ function upStats(){const s=$('stats');if(!s)return;const t=st.stats;s.innerHTML=
 function vMe(m){
   m.appendChild(el('h2','ph','پیشرفت من'));
   { const kb=el('div','kidrow');kb.appendChild(kidToggle());m.appendChild(kb); }
-  const total=LESSONS.length,d=totalDone();
+  const total=LS().length,d=totalDone();
   m.appendChild(el('div','prog',`<div class="bar"><i style="width:${Math.round(d/total*100)}%"></i></div><small class="muted">${toFa(d)} از ${toFa(total)} درس تمام شده</small>`));
-  const names=[...new Set(LESSONS.map(l=>l.s))];
+  const names=[...new Set(LS().map(l=>l.s))];
   const sec=el('section','block');sec.appendChild(el('h3','','هر رشته'));
   names.forEach(n=>{const p=progressOf(n);const b=el('button','row-item',`<span class="grow">${esc(n)}</span><span class="muted sm">${toFa(p.d)}/${toFa(p.n)}</span>`);b.onclick=()=>{st.subject=n;save();go('subject',n);};sec.appendChild(b);});
   m.appendChild(sec);
@@ -1367,8 +1517,10 @@ function vMe(m){
     <label class="lbl" for="l1">سقف پیام روزانه برای هر مشتری</label><input id="l1" class="ans" type="number" min="1" max="500" dir="ltr">
     <div class="row"><button class="btn alt" id="saveK">ذخیره برای این دستگاه</button><button class="btn" id="mkFile">ساخت فایل مشتری</button></div>
     <p class="warn sm">هشدار: کلیدی که داخل فایل مشتری گذاشته شود، برای هر کسی که فایل را دارد قابل استخراج است. حتماً در کنسول Anthropic یک کلید جدا با سقف هزینه‌ی ماهانه‌ی کم بسازی و هر وقت لازم شد حذفش کنی.</p>
+    <button class="btn" id="goAdmin">✏️ مدیریت محتوا (درس، سؤال، معلم، رشته)</button>
     <p class="fb" id="ownMsg"></p>`;
     about.appendChild(o);
+    o.querySelector('#goAdmin').onclick=()=>go('admin');
     const k1=o.querySelector('#k1'),m1=o.querySelector('#m1'),l1=o.querySelector('#l1'),msg=o.querySelector('#ownMsg');
     m1.value=getModel();l1.value=getLimit();
     if(getKey())k1.placeholder='کلید ذخیره شده است (برای تغییر، کلید جدید بنویس)';

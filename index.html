@@ -200,7 +200,7 @@ th{background:var(--soft)}
 select.ans{appearance:auto}
 .sel{flex:1;min-width:0;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:15px}
 .wr{padding:8px 0;border-top:1px solid var(--line)}
-.arow{padding:10px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;align-items:center}.arow.off{opacity:.5}.arow b{flex:1 1 100%}.qrow{border:1px dashed var(--line);border-radius:14px;padding:10px;margin:8px 0}.fld{margin:8px 0}textarea.ans{min-height:90px;resize:vertical}
+.tbar{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:13px}.tbar span{flex:0 0 38%;min-width:0}.tbar i{flex:1;height:9px;border-radius:5px;background:var(--line);overflow:hidden}.tbar b{display:block;height:100%;background:linear-gradient(90deg,var(--brand),#34d399)}.tbar em{flex:0 0 46px;font-style:normal;text-align:left}.prow{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}pre.report{white-space:pre-wrap;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;font:inherit;font-size:13px;line-height:1.9}.arow{padding:10px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;align-items:center}.arow.off{opacity:.5}.arow b{flex:1 1 100%}.qrow{border:1px dashed var(--line);border-radius:14px;padding:10px;margin:8px 0}.fld{margin:8px 0}textarea.ans{min-height:90px;resize:vertical}
 .owner{border-top:1px dashed var(--line);padding-top:8px}
 .toast{position:fixed;inset-inline:0;bottom:calc(84px + env(safe-area-inset-bottom,0px));margin:auto;width:max-content;max-width:86%;background:var(--ink);color:var(--bg);padding:6px 16px;border-radius:99px;font-size:14px;z-index:5}
 
@@ -397,7 +397,7 @@ body.kid .composer textarea{font-size:18px}
   <nav class="nav">
     <button data-v="home" class="on"><span class="pill"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>خانه</button>
     <button data-v="teachers"><span class="pill"><svg class="i" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></svg></span>معلمان</button>
-    <button data-v="chat"><span class="pill"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4V6a1 1 0 0 1 1-1z"/></svg></span>گفتگو</button>
+    <button data-v="tutor"><span class="pill"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5"/><path d="M17 4l1.2 2.2L20.5 7l-2.3.8L17 10l-1.2-2.2L13.5 7l2.3-.8z" fill="currentColor"/></svg></span>خصوصی</button><button data-v="chat"><span class="pill"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4V6a1 1 0 0 1 1-1z"/></svg></span>گفتگو</button>
     <button data-v="practice"><span class="pill"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l1-4L17 4l3 3L8 19z"/><path d="M14 7l3 3"/></svg></span>تمرین</button>
     <button data-v="me"><span class="pill"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>من</button>
   </nav>
@@ -1060,10 +1060,139 @@ function adBackup(m){
   const rs=el('button','btn ghost','↺ برگرداندن همه‌چیز به حالت اولیه');let sure=false;rs.onclick=()=>{if(!sure){sure=true;rs.textContent='مطمئنی؟ دوباره بزن (همه‌ی تغییرها پاک می‌شود)';return;}CP=emptyCP();try{localStorage.removeItem(CP_KEY);}catch(e){}location.reload();};m.appendChild(rs);
 }
 
+/* ===== معلم خصوصی: پرونده، تعیین سطح، نقطه‌ضعف، برنامه‌ی روزانه، مرور فاصله‌دار، گزارش والدین ===== */
+const TU=()=>{st.tutor=st.tutor||{p:null,sk:{},wrong:{},hist:[],placed:{},xp:0};return st.tutor;};
+const LEIT=[0,1,3,7,16,35];
+const todayK=()=>dk(new Date());
+const dayAdd=n=>{const d=new Date();d.setDate(d.getDate()+n);return dk(d);};
+function tutorRecord(q,ok){
+  try{const t=TU();if(!t.p)return;const s=q.subj||'عمومی';const k=hsh(q.q);
+    const a=t.sk[s]=t.sk[s]||{n:0,ok:0};a.n++;if(ok)a.ok++;
+    const w=t.wrong[k];
+    if(!ok){t.wrong[k]={q:q.q,c:q.c,w:q.w,x:q.x||'',subj:s,box:0,due:dayAdd(1)};}
+    else if(w){w.box++;if(w.box>=LEIT.length-0||w.box>=5)delete t.wrong[k];else w.due=dayAdd(LEIT[w.box]);}
+    save();}catch(e){}
+}
+const accOf=s=>{const a=TU().sk[s];return a&&a.n>=3?a.ok/a.n:null;};
+const pct=v=>toFa(Math.round(v*100))+'٪';
+let tuView='home',tuRun=null;
+function tuLevel(s){const t=TU();return t.placed[s]!=null?t.placed[s]:st.level;}
+function tuSubjects(){const t=TU();const all=PRACT_SUBJ();return (t.p&&t.p.subjects&&t.p.subjects.length?t.p.subjects:all).filter(s=>all.includes(s));}
+function weakOrder(){return tuSubjects().slice().sort((a,b)=>{const x=accOf(a),y=accOf(b);return (x==null?0.55:x)-(y==null?0.55:y);});}
+function tuPick(subj,lv){let q=mkQ(subj,lv);if(q.done)return null;return q;}
+function buildSession(){
+  const t=TU();const mins=t.p.minutes||20;const n=Math.max(6,Math.round(mins/2.5));
+  const due=Object.values(t.wrong).filter(w=>w.due<=todayK()).slice(0,Math.ceil(n/2));
+  const items=[];
+  due.forEach(w=>{const o=shuffle([w.c,...w.w].map((x,i)=>({t:x,ok:i===0})));items.push({q:w.q,c:w.c,w:w.w,x:w.x,subj:w.subj,o,pick:null,review:true});});
+  const ord=weakOrder();let g=0;
+  while(items.length<n&&g++<80){
+    // وزن بیشتر برای رشته‌های ضعیف‌تر
+    const i=Math.min(ord.length-1,Math.floor(Math.pow(Math.random(),1.6)*ord.length));const s=ord[i];
+    const q=tuPick(s,tuLevel(s));if(q)items.push(q);
+  }
+  const ws=ord[0];const les=ws?lessonsOf(ws).find(l=>!st.done[l.id]&&l.lv.includes(tuLevel(ws)))||lessonsOf(ws).find(l=>!st.done[l.id]):null;
+  return {items:shuffle(items),i:0,right:0,lesson:les,weak:ws,dueN:due.length};
+}
+function tutorNote(){const t=TU(),p=t.p||{};const rows=tuSubjects().map(s=>{const a=accOf(s);return `${s}: ${a==null?'هنوز سنجیده نشده':pct(a)} (سطح ${LEVELS[tuLevel(s)]})`;});
+  return `نام: ${p.name||'دانش‌آموز'}؛ هدف: ${p.goal||'—'}؛ روزهای پیاپی: ${dayStreak()}؛ وضعیت رشته‌ها: ${rows.join(' | ')}؛ سؤال‌های اشتباه در انتظار مرور: ${Object.keys(t.wrong).length}.`;}
+function vTutor(m){
+  const t=TU();
+  if(!t.p||tuView==='setup'){return tuSetup(m);}
+  if(tuView==='session'&&tuRun)return tuSession(m);
+  if(tuView==='place')return tuPlace(m);
+  if(tuView==='report')return tuReport(m);
+  const p=t.p;const due=Object.values(t.wrong).filter(w=>w.due<=todayK()).length;
+  m.appendChild(el('section','herocard',`<h2>سلام ${esc(p.name)} 👋</h2><p>معلم خصوصی تو هستم. هر روز یک جلسه‌ی کوتاه می‌گذاریم، ضعف‌هایت را پیدا می‌کنیم و محکم‌شان می‌کنیم.</p><p class="muted sm">🔥 ${toFa(dayStreak())} روز پیاپی · ⭐ ${toFa(t.xp)} امتیاز · ${toFa(due)} مرور در انتظار</p>`));
+  const go1=el('button','btn','▶ شروع جلسه‌ی امروز ('+toFa(p.minutes)+' دقیقه)');go1.onclick=()=>{tuRun=buildSession();if(!tuRun.items.length){flash('هنوز سؤالی برای رشته‌های انتخابی نیست');return;}tuView='session';render();};m.appendChild(go1);
+  const wk=el('section','block','<h3>📊 وضعیت من در هر رشته</h3>');
+  tuSubjects().forEach(s=>{const a=accOf(s);const row=el('div','tbar',`<span>${esc(s)}</span><i><b style="width:${a==null?0:Math.round(a*100)}%"></b></i><em>${a==null?'نامشخص':pct(a)}</em>`);wk.appendChild(row);});
+  if(!tuSubjects().length)wk.appendChild(el('p','muted','رشته‌ای انتخاب نشده.'));
+  m.appendChild(wk);
+  const ws=weakOrder().filter(s=>accOf(s)!=null&&accOf(s)<0.6);
+  m.appendChild(el('section','block','<h3>🎯 نقطه‌ضعف‌ها</h3>'+(ws.length?'<p>'+ws.map(esc).join('، ')+' — در جلسه‌ها بیشتر از این‌ها می‌پرسم.</p>':'<p class="muted">هنوز ضعف مشخصی نیست؛ چند جلسه یا آزمون تعیین سطح بده تا دقیق شود.</p>')));
+  const plan=el('section','block','<h3>📅 برنامه‌ی این هفته</h3>');const names=['یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه'];const ord=weakOrder();
+  for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()+i);const a=ord.length?[ord[i%ord.length],ord[(i+1)%ord.length]].filter((x,k,arr)=>arr.indexOf(x)===k):[];plan.appendChild(el('div','prow',`<b>${i===0?'امروز':names[d.getDay()]}</b><span>${a.map(esc).join(' + ')||'—'}</span>`));}
+  m.appendChild(plan);
+  const r=el('div','row');
+  const pl=el('button','btn alt','🧪 آزمون تعیین سطح');pl.onclick=()=>{tuView='place';tuRun=null;render();};
+  const ch=el('button','btn alt','💬 گفتگو با معلم خصوصی');ch.onclick=()=>{st.persona={title:'معلم خصوصی '+p.name,course:'معلم خصوصی',lv:st.level,tut:true};st.tutorNote=tutorNote();save();go('chat');};
+  r.append(pl,ch);m.appendChild(r);
+  const r2=el('div','row');const rp=el('button','btn ghost','📄 گزارش برای والدین');rp.onclick=()=>{tuView='report';render();};
+  const ed=el('button','btn ghost','✏️ ویرایش پرونده');ed.onclick=()=>{tuView='setup';render();};r2.append(rp,ed);m.appendChild(r2);
+}
+function tuSetup(m){
+  const t=TU();const p=t.p||{name:'',goal:'تقویت درسی',minutes:20,subjects:[]};
+  m.appendChild(el('h2','ph','👤 پرونده‌ی معلم خصوصی'));
+  m.appendChild(el('p','muted sm','چند چیز کوتاه می‌پرسم تا برنامه‌ی مخصوص خودت ساخته شود. اطلاعات فقط روی همین دستگاه می‌ماند.'));
+  const nm=inp(m,'نام',p.name);
+  m.appendChild(el('p','lbl','مقطع'));levelChips(m,()=>render());
+  m.appendChild(el('p','lbl','هدف'));const gs=['تقویت درسی','آمادگی آزمون / کنکور','یادگیری آزاد','پیشرفت تحصیلی (ارشد/دکترا)'];let goal=p.goal;const gw=el('div','scroller');
+  gs.forEach(g=>{const b=el('button','chip'+(g===goal?' on':''),g);b.onclick=()=>{goal=g;[...gw.children].forEach(x=>x.classList.toggle('on',x===b));};gw.appendChild(b);});m.appendChild(gw);
+  m.appendChild(el('p','lbl','زمان هر روز'));let mins=p.minutes;const mw=el('div','scroller');[10,20,30,45,60].forEach(v=>{const b=el('button','chip'+(v===mins?' on':''),toFa(v)+' دقیقه');b.onclick=()=>{mins=v;[...mw.children].forEach(x=>x.classList.toggle('on',x===b));};mw.appendChild(b);});m.appendChild(mw);
+  m.appendChild(el('p','lbl','رشته‌هایی که می‌خواهم (چند تا)'));const sel=new Set(p.subjects);const sw=el('div','chips');
+  PRACT_SUBJ().forEach(s=>{const b=el('button','chip'+(sel.has(s)?' on':''),esc(s));b.onclick=()=>{if(sel.has(s))sel.delete(s);else sel.add(s);b.classList.toggle('on');};sw.appendChild(b);});m.appendChild(sw);
+  const msg=el('p','fb','');m.appendChild(msg);
+  const sv=el('button','btn','ذخیره و شروع');sv.onclick=()=>{if(!nm.value.trim()||!sel.size){msg.className='fb bad';msg.textContent='نام و حداقل یک رشته لازم است.';return;}
+    t.p={name:nm.value.trim(),goal,minutes:mins,subjects:[...sel]};save();tuView='home';render();};m.appendChild(sv);
+}
+function tuPlace(m){
+  const t=TU();
+  if(!tuRun){
+    m.appendChild(el('h2','ph','🧪 آزمون تعیین سطح'));m.appendChild(el('p','muted sm','۸ سؤال از آسان تا سخت می‌پرسم تا بفهمم هر رشته را در چه سطحی هستی.'));
+    tuSubjects().forEach(s=>{const b=el('button','btn alt',esc(s)+(t.placed[s]!=null?' — سطح فعلی: '+LEVELS[t.placed[s]]:''));b.onclick=()=>{
+      const qs=[];[[st.level-1,2],[st.level,4],[st.level+1,2]].forEach(([lv,k])=>{lv=Math.max(0,Math.min(6,lv));for(let i=0;i<k;i++){const q=mkQ(s,lv);if(!q.done){q.plv=lv;qs.push(q);}}});
+      if(!qs.length){flash('برای این رشته سؤال کافی نیست');return;}tuRun={place:true,subj:s,items:qs,i:0,right:{},tot:{}};render();};m.appendChild(b);});
+    const bk=el('button','link','← بازگشت');bk.onclick=()=>{tuView='home';render();};m.appendChild(bk);return;
+  }
+  const r=tuRun;
+  if(r.i>=r.items.length){
+    const acc=lv=>r.tot[lv]?(r.right[lv]||0)/r.tot[lv]:null;let lvl=st.level;const up=acc(Math.min(6,st.level+1)),mid=acc(st.level);
+    if(up!=null&&up>=.6&&mid!=null&&mid>=.6)lvl=Math.min(6,st.level+1);else if(mid!=null&&mid<.5)lvl=Math.max(0,st.level-1);
+    t.placed[r.subj]=lvl;save();
+    const all=Object.values(r.right).reduce((a,b)=>a+b,0);
+    m.appendChild(el('h2','ph','نتیجه‌ی سنجش «'+r.subj+'»'));
+    m.appendChild(el('section','block examres',`<div class="big">${toFa(all)}/${toFa(r.items.length)}</div><h3>سطح تو در این رشته: ${esc(LEVELS[lvl])}</h3><p>از این به بعد سؤال‌های این رشته در همین سطح پرسیده می‌شوند.</p>`));
+    const b=el('button','btn','بازگشت به معلم خصوصی');b.onclick=()=>{tuRun=null;tuView='home';render();};m.appendChild(b);return;}
+  const q=r.items[r.i];m.appendChild(el('div','pbar',`<i style="width:${Math.round(r.i/r.items.length*100)}%"></i>`));
+  const nx=el('button','btn','');nx.hidden=true;nx.onclick=()=>{r.i++;render();};
+  const box=qBox(q,ok=>{r.tot[q.plv]=(r.tot[q.plv]||0)+1;if(ok)r.right[q.plv]=(r.right[q.plv]||0)+1;nx.textContent=r.i+1>=r.items.length?'دیدن نتیجه':'بعدی ←';nx.hidden=false;},'سنجش «'+r.subj+'» — سؤال '+toFa(r.i+1)+' از '+toFa(r.items.length));
+  box.appendChild(nx);m.appendChild(box);
+}
+function tuSession(m){
+  const t=TU(),r=tuRun;
+  if(r.i===0&&r.lesson&&!r.lessonSeen){
+    m.appendChild(el('h2','ph','جلسه‌ی امروز'));
+    m.appendChild(el('section','block',`<h3>۱) درس پیشنهادی</h3><p>ضعیف‌ترین رشته‌ات «${esc(r.weak)}» است. امروز این درس را بخوان: <b>${esc(r.lesson.t)}</b></p>`));
+    const a=el('button','btn','📘 باز کردن درس');a.onclick=()=>{r.lessonSeen=true;go('lesson',r.lesson.id);};const b=el('button','btn alt','رد شدن، برویم سراغ تمرین');b.onclick=()=>{r.lessonSeen=true;render();};
+    m.append(a,b);return;}
+  if(r.i>=r.items.length){
+    const n=r.items.length,pc=Math.round(r.right/n*100);t.xp+=r.right*10;t.hist.push({d:todayK(),n,ok:r.right,w:r.weak});t.hist=t.hist.slice(-200);touchDay();save();
+    m.appendChild(el('h2','ph','پایان جلسه'));
+    m.appendChild(el('section','block examres',`<div class="big">${toFa(pc)}٪</div><h3>${pc>=80?'🌟 عالی بود!':pc>=60?'👍 خوب بود':'💪 فردا بهتر می‌شود'}</h3><p>${toFa(r.right)} از ${toFa(n)} · امتیاز امروز: ${toFa(r.right*10)} · ${toFa(dayStreak())} روز پیاپی</p><p class="muted sm">سؤال‌هایی که اشتباه زدی، فردا و چند روز بعد دوباره (مرور فاصله‌دار) می‌پرسم تا کاملاً یاد بگیری.</p>`));
+    const b=el('button','btn','بازگشت');b.onclick=()=>{tuRun=null;tuView='home';render();};const c=el('button','btn alt','یک جلسه‌ی دیگر');c.onclick=()=>{tuRun=buildSession();render();};m.append(b,c);return;}
+  const q=r.items[r.i];m.appendChild(el('div','pbar',`<i style="width:${Math.round(r.i/r.items.length*100)}%"></i>`));
+  const nx=el('button','btn','');nx.hidden=true;nx.onclick=()=>{r.i++;render();};
+  const box=qBox(q,ok=>{if(ok)r.right++;st.stats.solved++;if(ok){st.stats.correct++;}touchDay();save();nx.textContent=r.i+1>=r.items.length?'پایان جلسه':'بعدی ←';nx.hidden=false;},(q.review?'🔁 مرور · ':'')+q.subj+' · '+toFa(r.i+1)+' از '+toFa(r.items.length));
+  box.appendChild(nx);m.appendChild(box);
+  const q2=el('button','link','✕ پایان جلسه');q2.onclick=()=>{tuRun=null;tuView='home';render();};m.appendChild(q2);
+}
+function tuReport(m){
+  const t=TU(),p=t.p;const last=t.hist.slice(-7);const nSess=t.hist.length;
+  const rows=tuSubjects().map(s=>{const a=accOf(s);return `• ${s}: ${a==null?'هنوز سنجیده نشده':pct(a)+' درست'}`;});
+  const weak=weakOrder().filter(s=>accOf(s)!=null&&accOf(s)<.6);
+  const txt=`گزارش پیشرفت ${p.name}\nتاریخ: ${new Date().toLocaleDateString('fa-IR')}\nمقطع: ${LEVELS[st.level]} · هدف: ${p.goal}\nروزهای پیاپی مطالعه: ${toFa(dayStreak())} · جلسه‌های انجام‌شده: ${toFa(nSess)} · امتیاز: ${toFa(t.xp)}\n\nوضعیت رشته‌ها:\n${rows.join('\n')}\n\n${weak.length?'نیاز به تقویت: '+weak.join('، '):'ضعف جدی دیده نشد.'}\nسؤال‌های اشتباه در انتظار مرور: ${toFa(Object.keys(t.wrong).length)}\nجلسه‌های ۷ بار اخیر: ${last.map(h=>toFa(h.ok)+'/'+toFa(h.n)).join('، ')||'—'}\n\nپیشنهاد: روزی ${toFa(p.minutes)} دقیقه مطالعه‌ی پیوسته و مرور اشتباه‌ها.\n— معلم هوشمند همه‌کاره`;
+  m.appendChild(el('h2','ph','📄 گزارش برای والدین'));
+  const pre=el('pre','report');pre.textContent=txt;m.appendChild(pre);
+  const r=el('div','row');const cp=el('button','btn','کپی متن');cp.onclick=()=>{try{navigator.clipboard.writeText(txt).then(()=>flash('کپی شد'),()=>flash('کپی نشد؛ متن را انتخاب کن'));}catch(e){flash('کپی نشد؛ متن را انتخاب کن');}};
+  const sh=el('button','btn alt','ارسال');sh.onclick=()=>{if(navigator.share)navigator.share({text:txt}).catch(()=>{});else{dl('report.txt',txt,'text/plain;charset=utf-8');}};
+  const bk=el('button','btn ghost','بازگشت');bk.onclick=()=>{tuView='home';render();};r.append(cp,sh,bk);m.appendChild(r);
+}
+
 function render(){
   applyKid();const m=$('main');m.innerHTML='';
   if(view!=='practice')ex=null;
-  ({home:vHome,teachers:vTeachers,subjects:vSubjects,subject:vSubject,lesson:vLesson,chat:vChat,practice:vPractice,me:vMe,admin:vAdmin}[view]||vHome)(m);
+  ({home:vHome,teachers:vTeachers,subjects:vSubjects,subject:vSubject,lesson:vLesson,chat:vChat,practice:vPractice,me:vMe,admin:vAdmin,tutor:vTutor}[view]||vHome)(m);
 }
 
 function levelChips(host,onChange){
@@ -1243,11 +1372,10 @@ function addMsg(role,text,actions,silent){
 }
 
 const SYS=PROMPT;
-function ctxText(){const P=(st.persona&&!st.free)?`- نقش: تو «${st.persona.title}» هستی (درس: ${st.persona.course}) در سطح «${LEVELS[st.persona.lv]}». هر جلسه: سنجش کوتاه سطح، آموزش گام‌به‌گام از مبتدی تا حرفه‌ای در همین درس، مثال، تمرین و جمع‌بندی. پایان هر پاسخ یک سؤال کوتاه بپرس. برای سطح دانشگاهی لحن استادانه و دقیق داشته باش و منبع جعل نکن.\n`:'';
+let ctxText=function(){const P=(st.persona&&!st.free)?`- نقش: تو «${st.persona.title}» هستی (درس: ${st.persona.course}) در سطح «${LEVELS[st.persona.lv]}». هر جلسه: سنجش کوتاه سطح، آموزش گام‌به‌گام از مبتدی تا حرفه‌ای در همین درس، مثال، تمرین و جمع‌بندی. پایان هر پاسخ یک سؤال کوتاه بپرس. برای سطح دانشگاهی لحن استادانه و دقیق داشته باش و منبع جعل نکن.\n`:'';
  const K=isKid()?'- کاربر کودک (حدود ۶ تا ۱۲ سال) است: جمله‌های خیلی کوتاه و ساده، کلمه‌های آسان، مثال از زندگی روزمره، کمی ایموجی، تشویق زیاد، مهربان و صبور باش. هر بار فقط یک مفهوم کوچک بگو و در پایان یک سؤال ساده بپرس. اطلاعات شخصی (نام کامل، آدرس، تلفن) نخواه.\n':'';
  const V=(st.voice&&st.deep===false)?'- کاربر صوتی گفتگو می‌کند و پاسخ تو خوانده می‌شود: کوتاه، گفتاری و روان بنویس (حداکثر چند جمله)، بدون جدول، فهرست بلند و کد.\n':'';
- return `\n\n## انتخاب‌های کاربر در اپ\n- سطح: ${LEVELS[st.level]}\n- رشته: ${st.subject||'مشخص نشده'}\n${P}${K}${V}- مسیر: کاربر می‌خواهد از مبتدی تا حرفه‌ای پیش برود؛ پاسخ را متناسب با سطح او و با گام بعدی روشن بده.\n${st.deep===false?'- پاسخ را کوتاه، خوانا و مناسب موبایل بنویس.\n':'- حالت «پاسخ کامل» روشن است: این قاعده بر هر توصیه‌ی دیگرِ «کوتاه بنویس» برتری دارد. پاسخ را کامل، دقیق و مفصل مثل کتاب درسی بنویس: تعریف، توضیح گام‌به‌گام، چند مثال حل‌شده، نکته‌ها و اشتباهات رایج، جمع‌بندی و تمرین. هیچ بخشی را خلاصه نکن و نیمه‌کاره رها نکن؛ اگر موضوع بزرگ است همه‌اش را در چند بخش بنویس. تکرار بی‌دلیل نکن و پایان را کامل کن.\n'}${st.free?'- حالت «دستیار آزاد» روشن است: به هر پرسشی در هر موضوعی (درسی یا غیردرسی) مثل یک هوش مصنوعی عمومی، کامل و صادقانه پاسخ بده؛ لازم نیست در قالب معلم بمانی.\n':''}`;}
-
+ return `\n\n## انتخاب‌های کاربر در اپ\n- سطح: ${LEVELS[st.level]}\n- رشته: ${st.subject||'مشخص نشده'}\n${P}${K}${V}- مسیر: کاربر می‌خواهد از مبتدی تا حرفه‌ای پیش برود؛ پاسخ را متناسب با سطح او و با گام بعدی روشن بده.\n${st.deep===false?'- پاسخ را کوتاه، خوانا و مناسب موبایل بنویس.\n':'- حالت «پاسخ کامل» روشن است: این قاعده بر هر توصیه‌ی دیگرِ «کوتاه بنویس» برتری دارد. پاسخ را کامل، دقیق و مفصل مثل کتاب درسی بنویس: تعریف، توضیح گام‌به‌گام، چند مثال حل‌شده، نکته‌ها و اشتباهات رایج، جمع‌بندی و تمرین. هیچ بخشی را خلاصه نکن و نیمه‌کاره رها نکن؛ اگر موضوع بزرگ است همه‌اش را در چند بخش بنویس. تکرار بی‌دلیل نکن و پایان را کامل کن.\n'}${st.free?'- حالت «دستیار آزاد» روشن است: به هر پرسشی در هر موضوعی (درسی یا غیردرسی) مثل یک هوش مصنوعی عمومی، کامل و صادقانه پاسخ بده؛ لازم نیست در قالب معلم بمانی.\n':''}`;};
 function offlineAnswer(t){
   const raw=t.trim();
   if(/^(سلام|درود|hi|hello)\b/i.test(raw)&&raw.length<20)return {text:'سلام! 👋 بگو چه رشته یا مبحثی را می‌خواهی یاد بگیری. در حالت آفلاین می‌توانم **معادله و محاسبه** حل کنم، **درس‌های آفلاین** را نشان بدهم و **تمرین** بدهم.'};
@@ -1355,8 +1483,8 @@ function bankFor(subj,lv,wide){
 const hasGen=(s,lv)=>!!QG[s]&&genOK(s,lv)&&(s!=='ریاضی'||true);
 const countBank=(s,lv)=>bankFor(s,lv,0).length;
 const PRACT_SUBJ=()=>{const n=new Set([...Object.keys(QG),...QB.map(q=>q.s),...LS().filter(l=>l.quiz).map(l=>l.s)]);return [...n].filter(s=>hasGen(s,st.level)||bankFor(s,st.level,1).length>=1);};
-function mkQ(subj){
-  const lv=st.level;const seen=seenSet('p:'+subj+':'+lv);
+function mkQ(subj,lvO){
+  const lv=lvO==null?st.level:lvO;const seen=seenSet('p:'+subj+':'+lv);
   let bank=bankFor(subj,lv,0);if(bank.length<15)bank=bankFor(subj,lv,1);
   bank=bank.filter(q=>!seen.has(hsh(q.q)));
   const gens=hasGen(subj,lv)?QG[subj]:[];
@@ -1403,7 +1531,7 @@ function qBox(q,onPick,showSubj){
     if(q.pick)return;q.pick=o;b.classList.add(o.ok?'good':'bad');
     if(!o.ok)[...box.querySelectorAll('.opt')].forEach((x,j)=>{if(q.o[j].ok)x.classList.add('good');});
     fb.className='fb '+(o.ok?'good':'bad');fb.innerHTML=(o.ok?'درست است ✔':'نادرست ✘ — جواب درست سبز شد.')+(q.x?'<br><span class="muted sm">'+md(String(q.x))+'</span>':'');
-    onPick(o.ok);};box.appendChild(b);});
+    tutorRecord(q,o.ok);onPick(o.ok);};box.appendChild(b);});
   box.appendChild(fb);return box;
 }
 function vExam(m){
@@ -1647,6 +1775,8 @@ $('stop').onclick=()=>{if(ctl)ctl.abort();stopSpeak();};
 $('mic').onclick=async()=>{if(listening&&dictation){try{await dictation.stop();}catch(e){}}else listen();};
 function esc2(s){return s;}
 go(st.subject&&false?'subject':'home');
+const ctxText0=ctxText;
+ctxText=function(){return ctxText0()+((st.persona&&st.persona.tut&&st.tutorNote)?'\n- پرونده‌ی دانش‌آموز: '+st.tutorNote+'\n- رفتار معلم خصوصی: اول وضعیتش را مرور کن، نقطه‌ضعف‌ها را هدف بگیر، گام‌به‌گام و کامل آموزش بده، بعد تمرین بده و پاسخ را تصحیح کن؛ تشویق کن و برنامه‌ی فردا را بگو. به پرسش‌های خارج از درس هم مهربان و کامل پاسخ بده.\n':'');};
 })();
 
 </script>

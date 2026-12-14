@@ -1,0 +1,30 @@
+const server=require('./server.js');const assert=require('assert');
+process.env.OWNER_PASSWORD='x';
+server.listen(0,async()=>{const P=server.address().port;const B='http://localhost:'+P;
+ const j=async(m,p,b,t)=>{const r=await fetch(B+p,{method:m,headers:{'content-type':'application/json',...(t?{authorization:'Bearer '+t}:{})},body:b?JSON.stringify(b):undefined});return {s:r.status,d:await r.json().catch(()=>null)};};
+ const pw=process.env.OWNER_PASSWORD;
+ let r=await j('POST','/api/login',{name:'owner',password:'bad'});assert.equal(r.s,401);
+ r=await j('GET','/api/me');assert.equal(r.s,401);
+ r=await j('POST','/api/login',{name:'owner',password:pw});assert.equal(r.s,200);const O=r.d.token;
+ const mk=async(n,role)=>(await j('POST','/api/users',{name:n,password:'123456',role},O)).d.id;
+ const st=await mk('ali','student'),pa=await mk('baba','parent'),st2=await mk('sara','student'),te=await mk('teach','teacher');
+ const tok=async n=>(await j('POST','/api/login',{name:n,password:'123456'})).d.token;
+ const S=await tok('ali'),Pa=await tok('baba'),S2=await tok('sara'),T=await tok('teach');
+ assert.equal((await j('POST','/api/users',{name:'z',password:'123456',role:'student'},S)).s,403);
+ assert.equal((await j('POST','/api/users',{name:'o2',password:'123456',role:'owner'},O)).s,403);
+ assert.equal((await j('PUT','/api/state',{state:{done:{a:1}}},S)).s,200);
+ assert.equal((await j('GET','/api/state?uid='+st,null,S2)).s,403);   // هم‌کلاسی نمی‌تواند ببیند
+ assert.equal((await j('GET','/api/state?uid='+st,null,Pa)).s,403);   // والد بدون پیوند نه
+ await j('POST','/api/links',{parent:pa,child:st},O);
+ r=await j('GET','/api/state?uid='+st,null,Pa);assert.equal(r.s,200);assert.equal(r.d.state.done.a,1);
+ assert.equal((await j('GET','/api/state?uid='+st,null,T)).s,403);
+ assert.equal((await j('PUT','/api/content',{content:{x:1}},T)).s,403);
+ assert.equal((await j('PUT','/api/content',{content:{x:1}},O)).s,200);
+ assert.equal((await j('GET','/api/content',null,S)).d.content.x,1);
+ await j('POST','/api/attempt',{subj:'ریاضی',ok:true},S);await j('POST','/api/attempt',{subj:'ریاضی',ok:false},S);
+ r=await j('GET','/api/report?uid='+st,null,Pa);assert.equal(r.d[0].n,2);assert.equal(r.d[0].ok,1);
+ assert.equal((await j('GET','/api/audit',null,S)).s,403);assert.ok((await j('GET','/api/audit',null,O)).d.length>3);
+ await j('POST','/api/users/active',{id:st,active:false},O);assert.equal((await j('GET','/api/me',null,S)).s,401);
+ for(let i=0;i<6;i++)await j('POST','/api/login',{name:'teach',password:'no'});assert.equal((await j('POST','/api/login',{name:'teach',password:'123456'})).s,429);
+ r=await fetch(B+'/');assert.equal(r.status,200);
+ console.log('server tests OK');server.close();process.exit(0);});

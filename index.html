@@ -370,6 +370,7 @@ main{padding-bottom:28px}
 .daily{background:var(--surface);border-radius:24px;padding:14px;box-shadow:var(--shadow);margin:12px 0}.daily.full{background:linear-gradient(135deg,#d1fae5,#fef3c7);color:#2a2150}
 .daily .dh{display:flex;flex-direction:column;margin-bottom:8px;line-height:1.6}.daily .dh b{font-family:var(--fontH);font-weight:400;font-size:20px}.daily .dh small{color:var(--muted)}.daily.full .dh small{color:#2a2150}
 .dg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dg>div{background:var(--soft);border-radius:18px;padding:10px;display:flex;flex-direction:column;align-items:center;text-align:center;font-weight:700;font-size:14px;line-height:1.5;color:var(--ink)}.dg>div.ok{background:#bbf7d0;color:#14532d}.dg span{font-size:26px}.dg small{font-weight:400;color:inherit;opacity:.8}
+.srvchip{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:10px;z-index:6;border:0;border-radius:99px;background:var(--soft);color:var(--brand);font-size:12px;padding:3px 10px}
 </style>
 <style>[hidden]{display:none!important}body{margin:0}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 <script id="cfg">window.APP_CONFIG={"API_KEY":"","MODEL":"claude-sonnet-5-5","DAILY_LIMIT":40,"PROXY_URL":""};</script>
@@ -779,7 +780,7 @@ const lessonsOf=n=>LS().filter(l=>zk(l.s)===zk(n)).sort((a,b)=>stageOf(a)-stageO
 const KEY='smart-teacher-v2'+(()=>{try{const x=localStorage.getItem('st-active');return x&&x!=='main'?':'+x:'';}catch(e){return '';}})();
 let st={level:2,mode:'online',days:[],persona:null,voice:false,subject:'',done:{},stats:{solved:0,correct:0,streak:0,best:0},chat:[],last:null};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');Object.assign(st,o);}catch(e){}
-const save=()=>{try{const {owner,...rest}=st;localStorage.setItem(KEY,JSON.stringify({...rest,chat:st.chat.slice(-40)}));}catch(e){}};
+const save=()=>{try{const {owner,...rest}=st;localStorage.setItem(KEY,JSON.stringify({...rest,chat:st.chat.slice(-40)}));}catch(e){}try{window.__onSave&&window.__onSave();}catch(e){}};
 
 let sample=null,downloads=null,dictation=null,aiOK=false,aiReason='',netOn=true,netFail=false;
 let view='home',viewArg=null,busy=false,ctl=null,pq=null,curQuiz=null;
@@ -1988,6 +1989,31 @@ function esc2(s){return s;}
 go(st.subject&&false?'subject':'home');
 const ctxText0=ctxText;
 ctxText=function(){return ctxText0()+((st.persona&&st.persona.tut&&st.tutorNote)?'\n- پرونده‌ی دانش‌آموز: '+st.tutorNote+'\n- رفتار معلم خصوصی: اول وضعیتش را مرور کن، نقطه‌ضعف‌ها را هدف بگیر، گام‌به‌گام و کامل آموزش بده، بعد تمرین بده و پاسخ را تصحیح کن؛ تشویق کن و برنامه‌ی فردا را بگو. به پرسش‌های خارج از درس هم مهربان و کامل پاسخ بده.\n':'');};
+
+/* ===== اتصال به سرور (فقط وقتی برنامه از روی سرور واقعی باز شده باشد) ===== */
+(function(){
+  const TK='st-srv-token',UK='st-srv-upd',CK='st-srv-cupd';let tok='';try{tok=localStorage.getItem(TK)||'';}catch(e){}
+  const H=()=>({'content-type':'application/json',...(tok?{authorization:'Bearer '+tok}:{})});
+  const api=async(m,p,b)=>{const r=await fetch(p,{method:m,headers:H(),body:b?JSON.stringify(b):undefined});let d=null;try{d=await r.json();}catch(e){}return {s:r.status,d,j:(r.headers.get('content-type')||'').includes('json')};};
+  let timer=0,me=null;
+  async function pull(){
+    const c=await api('GET','/api/content');
+    if(c.s===200&&c.d&&c.d.upd&&String(c.d.upd)!==localStorage.getItem(CK)&&c.d.content){localStorage.setItem('st-content',JSON.stringify(c.d.content));localStorage.setItem(CK,String(c.d.upd));return true;}
+    const r=await api('GET','/api/state');
+    if(r.s===200&&r.d&&r.d.state&&String(r.d.upd)!==localStorage.getItem(UK)){localStorage.setItem(KEY,JSON.stringify(r.d.state));localStorage.setItem(UK,String(r.d.upd));return true;}
+    return false;}
+  async function push(){try{const raw=localStorage.getItem(KEY);if(!raw||!tok)return;const r=await api('PUT','/api/state',{state:JSON.parse(raw),base:+localStorage.getItem(UK)||undefined});if(r.s===200)localStorage.setItem(UK,String(r.d.upd));else if(r.s===409)localStorage.setItem(UK,String(r.d.upd));}catch(e){}}
+  window.__onSave=()=>{if(!tok)return;clearTimeout(timer);timer=setTimeout(push,1500);};
+  function chip(){const b=document.createElement('button');b.className='srvchip';b.textContent='👤 '+me.name+' · خروج';b.onclick=async()=>{await api('POST','/api/logout');try{localStorage.removeItem(TK);}catch(e){}location.reload();};document.body.appendChild(b);}
+  function login(){
+    const w=document.createElement('div');w.className='sheetwrap';w.innerHTML='<div class="scrim"></div><div class="sheet" role="dialog" aria-label="ورود"><div class="grab"></div><div class="shead"><b>🔐 ورود به حساب</b></div><label class="lbl">نام کاربری</label><input id="lgN" class="ans" autocomplete="username"><label class="lbl">رمز</label><input id="lgP" class="ans" type="password" autocomplete="current-password"><p id="lgE" class="warn sm" hidden></p><div class="row" style="margin-top:10px"><button id="lgGo" class="btn" type="button">ورود</button><button id="lgSkip" class="btn ghost" type="button">ادامه بدون ورود</button></div><p class="sh-note">بدون ورود، پیشرفت فقط روی همین دستگاه می‌ماند.</p></div>';
+    document.body.appendChild(w);const E=w.querySelector('#lgE');
+    w.querySelector('#lgSkip').onclick=()=>w.remove();
+    const go=async()=>{const r=await api('POST','/api/login',{name:w.querySelector('#lgN').value.trim(),password:w.querySelector('#lgP').value});if(r.s!==200){E.hidden=false;E.textContent=(r.d&&r.d.error)||'ورود ناموفق';return;}tok=r.d.token;try{localStorage.setItem(TK,tok);}catch(e){}if(await pull())return location.reload();w.remove();me=r.d.user;chip();push();};
+    w.querySelector('#lgGo').onclick=go;w.querySelector('#lgP').onkeydown=e=>{if(e.key==='Enter')go();};}
+  (async()=>{try{if(location.protocol==='file:')return;const r=await api('GET','/api/me');if(!r.j)return; // سرور واقعی نیست
+    if(r.s===200){me=r.d;if(await pull())return location.reload();chip();push();}else{try{localStorage.removeItem(TK);}catch(e){}tok='';login();}}catch(e){}})();
+})();
 })();
 
 </script>

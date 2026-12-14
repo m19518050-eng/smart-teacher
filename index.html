@@ -943,7 +943,7 @@ function loadCP(){let o=null;try{o=JSON.parse(localStorage.getItem(CP_KEY)||'nul
   const base=(typeof window!=='undefined'&&window.APP_CONFIG&&window.APP_CONFIG.CONTENT)||null;
   return Object.assign(emptyCP(),base||{},o||{});}
 let CP=loadCP();
-const cpSave=(reload)=>{try{audit('تغییر محتوا');localStorage.setItem(CP_KEY,JSON.stringify(CP));}catch(e){alert('ذخیره نشد: حافظه‌ی مرورگر پر یا بسته است.');return;}if(reload)location.reload();};
+const cpSave=(reload)=>{try{audit('تغییر محتوا');localStorage.setItem(CP_KEY,JSON.stringify(CP));try{window.__pushContent&&window.__pushContent();}catch(e){}}catch(e){alert('ذخیره نشد: حافظه‌ی مرورگر پر یا بسته است.');return;}if(reload)location.reload();};
 const LS=()=>LESSONS.filter(l=>!l.hid);
 const builtinN=LESSONS.length;
 function applyCP(){
@@ -2004,7 +2004,34 @@ ctxText=function(){return ctxText0()+((st.persona&&st.persona.tut&&st.tutorNote)
     return false;}
   async function push(){try{const raw=localStorage.getItem(KEY);if(!raw||!tok)return;const r=await api('PUT','/api/state',{state:JSON.parse(raw),base:+localStorage.getItem(UK)||undefined});if(r.s===200)localStorage.setItem(UK,String(r.d.upd));else if(r.s===409)localStorage.setItem(UK,String(r.d.upd));}catch(e){}}
   window.__onSave=()=>{if(!tok)return;clearTimeout(timer);timer=setTimeout(push,1500);};
-  function chip(){const b=document.createElement('button');b.className='srvchip';b.textContent='👤 '+me.name+' · خروج';b.onclick=async()=>{await api('POST','/api/logout');try{localStorage.removeItem(TK);}catch(e){}location.reload();};document.body.appendChild(b);}
+
+  const RL={owner:'مالک',manager:'مدیر',teacher:'معلم',parent:'والد',student:'دانش‌آموز'};
+  function sheet(title,fill){const w=document.createElement('div');w.className='sheetwrap';w.innerHTML='<div class="scrim"></div><div class="sheet" role="dialog" style="max-height:88vh;overflow:auto"><div class="grab"></div><div class="shead"><b></b><button type="button" class="round sec" aria-label="بستن">✕</button></div><div class="sbody"></div></div>';w.querySelector('b').textContent=title;w.querySelector('.scrim').onclick=w.querySelector('.round').onclick=()=>w.remove();document.body.appendChild(w);fill(w.querySelector('.sbody'),w);return w;}
+  const T=(t,tag='p',cls='')=>{const e=document.createElement(tag);e.className=cls;e.textContent=t;return e;};
+  const opt=(sel,v,t)=>{const o=document.createElement('option');o.value=v;o.textContent=t;sel.appendChild(o);};
+  function usersPanel(){sheet('👥 مدیریت کاربران',async(B)=>{
+    const load=async()=>{B.innerHTML='';const r=await api('GET','/api/users');if(r.s!==200){B.appendChild(T('اجازه نداری یا ارتباط قطع است','p','warn'));return;}const us=r.d;
+      const f=document.createElement('div');f.className='qrow';f.appendChild(T('کاربر تازه','h3'));
+      const n=document.createElement('input');n.className='ans';n.placeholder='نام کاربری';const pw=document.createElement('input');pw.className='ans';pw.placeholder='رمز (حداقل ۶ نویسه)';pw.type='password';
+      const ro=document.createElement('select');ro.className='sel';(me.role==='owner'?['manager','teacher','parent','student']:['teacher','parent','student']).forEach(k=>opt(ro,k,RL[k]));ro.value='student';
+      const er=T('','p','warn sm');er.hidden=true;const ad=document.createElement('button');ad.className='btn';ad.type='button';ad.textContent='ساختن کاربر';
+      ad.onclick=async()=>{const x=await api('POST','/api/users',{name:n.value.trim(),password:pw.value,role:ro.value});if(x.s!==200){er.hidden=false;er.textContent=(x.d&&x.d.error)||'ناموفق';return;}flash('کاربر ساخته شد');load();};
+      f.append(n,pw,ro,er,ad);B.appendChild(f);
+      B.appendChild(T('همه‌ی کاربران','h3'));
+      us.forEach(u=>{const row=document.createElement('div');row.className='arow'+(u.active?'':' off');const b=document.createElement('b');b.textContent=u.name+' · '+RL[u.role]+(u.active?'':' (غیرفعال)');row.appendChild(b);
+        if(u.role!=='owner'&&u.id!==me.id){const t=document.createElement('button');t.className='mini';t.type='button';t.textContent=u.active?'غیرفعال کن':'فعال کن';t.onclick=async()=>{await api('POST','/api/users/active',{id:u.id,active:!u.active});load();};row.appendChild(t);}
+        if(u.role==='student'||u.role==='parent'){const r2=document.createElement('button');r2.className='mini';r2.type='button';r2.textContent='📊 گزارش';r2.onclick=()=>report(u);if(u.role==='student')row.appendChild(r2);}
+        B.appendChild(row);});
+      const ps=us.filter(u=>u.role==='parent'&&u.active),ss=us.filter(u=>u.role==='student'&&u.active);
+      if(ps.length&&ss.length){const l=document.createElement('div');l.className='qrow';l.appendChild(T('پیوند والد به دانش‌آموز','h3'));const a=document.createElement('select'),c=document.createElement('select');a.className=c.className='sel';ps.forEach(u=>opt(a,u.id,u.name));ss.forEach(u=>opt(c,u.id,u.name));const g=document.createElement('button');g.className='btn alt';g.type='button';g.textContent='وصل کن';g.onclick=async()=>{const x=await api('POST','/api/links',{parent:+a.value,child:+c.value});flash(x.s===200?'وصل شد':'ناموفق');};const rw=document.createElement('div');rw.className='row';rw.append(a,c);l.append(rw,g);B.appendChild(l);}
+      const lg=document.createElement('button');lg.className='btn ghost';lg.type='button';lg.textContent='📜 گزارش عملیات';lg.onclick=async()=>{const x=await api('GET','/api/audit');sheet('گزارش عملیات',(b2)=>{(x.d||[]).forEach(a=>{const p=T(new Date(a.ts).toLocaleString('fa-IR')+' · '+(a.name||'—')+' · '+a.act+(a.info?' · '+a.info:''),'p','sm muted');b2.appendChild(p);});});};B.appendChild(lg);};
+    await load();});}
+  async function report(u){const r=await api('GET','/api/report?uid='+u.id);sheet('📊 گزارش '+u.name,(B)=>{const rows=r.d||[];if(!rows.length)B.appendChild(T('هنوز تمرینی ثبت نشده است.'));rows.forEach(x=>{const pc=Math.round(x.ok/x.n*100);const d=document.createElement('div');d.className='tbar';d.innerHTML='<span></span><i><b></b></i><em></em>';d.querySelector('span').textContent=x.subj||'—';d.querySelector('b').style.width=pc+'%';d.querySelector('em').textContent=toFa(x.ok)+'/'+toFa(x.n);B.appendChild(d);});});}
+  async function kidsPanel(){const r=await api('GET','/api/children');sheet('👨‍👩‍👧 فرزندان من',(B)=>{const k=r.d||[];if(!k.length)B.appendChild(T('هنوز دانش‌آموزی به حساب تو وصل نشده است؛ از مدیر بخواه وصل کند.'));k.forEach(u=>{const b=document.createElement('button');b.className='row-item';b.type='button';b.textContent='📊 '+u.name;b.onclick=()=>report(u);B.appendChild(b);});});}
+  function menu(){const arr=[];if(me.role==='owner'||me.role==='manager')arr.push(['👥 کاربران',usersPanel]);if(me.role==='parent')arr.push(['👨‍👩‍👧 فرزندان',kidsPanel]);arr.forEach(([t,f],i)=>{const b=document.createElement('button');b.className='srvchip';b.style.top='calc('+(36+i*28)+'px + env(safe-area-inset-top,0px))';b.textContent=t;b.onclick=f;document.body.appendChild(b);});}
+  // ثبت نکات: مالک بسته‌ی محتوا را بعد از ذخیره به سرور می‌فرستد
+  window.__pushContent=async()=>{if(!me||me.role!=='owner')return;try{const c=JSON.parse(localStorage.getItem('st-content')||'null');if(c)fetch('/api/content',{method:'PUT',keepalive:true,headers:H(),body:JSON.stringify({content:c})}).then(r=>r.json()).then(d=>{});}catch(e){}};
+  function chip(){const b=document.createElement('button');b.className='srvchip';b.textContent='👤 '+me.name+' · خروج';setTimeout(menu,0);b.onclick=async()=>{await api('POST','/api/logout');try{localStorage.removeItem(TK);}catch(e){}location.reload();};document.body.appendChild(b);}
   function login(){
     const w=document.createElement('div');w.className='sheetwrap';w.innerHTML='<div class="scrim"></div><div class="sheet" role="dialog" aria-label="ورود"><div class="grab"></div><div class="shead"><b>🔐 ورود به حساب</b></div><label class="lbl">نام کاربری</label><input id="lgN" class="ans" autocomplete="username"><label class="lbl">رمز</label><input id="lgP" class="ans" type="password" autocomplete="current-password"><p id="lgE" class="warn sm" hidden></p><div class="row" style="margin-top:10px"><button id="lgGo" class="btn" type="button">ورود</button><button id="lgSkip" class="btn ghost" type="button">ادامه بدون ورود</button></div><p class="sh-note">بدون ورود، پیشرفت فقط روی همین دستگاه می‌ماند.</p></div>';
     document.body.appendChild(w);const E=w.querySelector('#lgE');

@@ -366,7 +366,7 @@ main{padding-bottom:28px}
 .mei{min-width:0;flex:1}.mei h1{font-size:27px;margin:0;color:#fff}.mei p{margin:2px 0 8px;font-size:14px;opacity:.95}.mei small{opacity:.92}
 .xpb{height:10px;border-radius:9px;background:rgba(255,255,255,.28);overflow:hidden;margin:2px 0 4px}.xpb i{display:block;height:100%;background:#fff;border-radius:9px}
 .medals{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 12px}.medals div{background:var(--surface);border-radius:20px;padding:10px 4px;text-align:center;box-shadow:var(--shadow);opacity:.45;filter:grayscale(1);display:flex;flex-direction:column;line-height:1.5}.medals div.got{opacity:1;filter:none;background:linear-gradient(135deg,#fff3c4,#ffd6e8);color:#2a2150}.medals span{font-size:30px}.medals small{font-size:12.5px;font-weight:700}
-.row-item.sub .mb{display:block;height:6px;border-radius:9px;background:var(--soft);margin-top:4px;overflow:hidden}.mb b{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#14b8a6);border-radius:9px}
+.row-item.sub .mb{display:block;height:6px;border-radius:9px;background:var(--soft);margin-top:4px;overflow:hidden}.mb u{text-decoration:none;display:block;height:100%;background:linear-gradient(90deg,#22c55e,#14b8a6);border-radius:9px}
 .daily{background:var(--surface);border-radius:24px;padding:14px;box-shadow:var(--shadow);margin:12px 0}.daily.full{background:linear-gradient(135deg,#d1fae5,#fef3c7);color:#2a2150}
 .daily .dh{display:flex;flex-direction:column;margin-bottom:8px;line-height:1.6}.daily .dh b{font-family:var(--fontH);font-weight:400;font-size:20px}.daily .dh small{color:var(--muted)}.daily.full .dh small{color:#2a2150}
 .dg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dg>div{background:var(--soft);border-radius:18px;padding:10px;display:flex;flex-direction:column;align-items:center;text-align:center;font-weight:700;font-size:14px;line-height:1.5;color:var(--ink)}.dg>div.ok{background:#bbf7d0;color:#14532d}.dg span{font-size:26px}.dg small{font-weight:400;color:inherit;opacity:.8}
@@ -1836,7 +1836,7 @@ function vMe(m){
   { const kb=el('div','kidrow');kb.appendChild(kidToggle());m.appendChild(kb); }
   const names=[...new Set(LS().map(l=>l.s))];
   const sec=el('section','block');sec.appendChild(el('h3','','هر رشته'));
-  names.forEach(n=>{const p=progressOf(n);const b=el('button','row-item sub',`<span class="grow">${esc(n)}<i class="mb"><b style="width:${Math.round(p.d/Math.max(1,p.n)*100)}%"></b></i></span><span class="muted sm">${toFa(p.d)}/${toFa(p.n)}</span>`);b.onclick=()=>{st.subject=n;save();go('subject',n);};sec.appendChild(b);});
+  names.forEach(n=>{const p=progressOf(n);const b=el('button','row-item sub',`<span class="grow">${esc(n)}<i class="mb"><u style="width:${Math.round(p.d/Math.max(1,p.n)*100)}%"></u></i></span><span class="muted sm">${toFa(p.d)}/${toFa(p.n)}</span>`);b.onclick=()=>{st.subject=n;save();go('subject',n);};sec.appendChild(b);});
   m.appendChild(sec);
   const s=el('div','stats');const t=st.stats;s.innerHTML=`<div><b>${toFa(t.solved)}</b><span>تمرین حل‌شده</span></div><div><b>${toFa(t.correct)}</b><span>درست</span></div><div><b>${toFa(t.best)}</b><span>بهترین پیاپی</span></div>`;m.appendChild(s);
   { const lk=el('section','block');lk.appendChild(el('h3','','بخش‌های بیشتر'));[['📚 کتابخانه‌ی منابع','library'],['🔑 پنل‌ها و کلیدها (مدیر، خانواده، معلم)','panels']].forEach(([n,v])=>{const b=el('button','row-item',`<span class="grow">${n}</span>`);b.onclick=()=>go(v);lk.appendChild(b);});m.appendChild(lk);}

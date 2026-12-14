@@ -361,6 +361,12 @@ main{padding-bottom:28px}
 .scroller{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%)}
 .acts{gap:8px}.acts .mini{padding:6px 14px;min-height:34px}
 .empty h2{font-size:23px}.chatbar{margin-bottom:6px}
+.mehero{display:flex;gap:16px;align-items:center;background:var(--hero);color:#fff;border-radius:28px;padding:18px;box-shadow:0 14px 30px rgba(236,72,153,.3);margin:6px 0 12px}
+.ring{position:relative;width:104px;height:104px;flex:none}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:9}.ring .rb{stroke:rgba(255,255,255,.28)}.ring .rf{stroke:#fff;stroke-linecap:round}.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:22px}
+.mei{min-width:0;flex:1}.mei h1{font-size:27px;margin:0;color:#fff}.mei p{margin:2px 0 8px;font-size:14px;opacity:.95}.mei small{opacity:.92}
+.xpb{height:10px;border-radius:9px;background:rgba(255,255,255,.28);overflow:hidden;margin:2px 0 4px}.xpb i{display:block;height:100%;background:#fff;border-radius:9px}
+.medals{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 12px}.medals div{background:var(--surface);border-radius:20px;padding:10px 4px;text-align:center;box-shadow:var(--shadow);opacity:.45;filter:grayscale(1);display:flex;flex-direction:column;line-height:1.5}.medals div.got{opacity:1;filter:none;background:linear-gradient(135deg,#fff3c4,#ffd6e8);color:#2a2150}.medals span{font-size:30px}.medals small{font-size:12.5px;font-weight:700}
+.row-item.sub .mb{display:block;height:6px;border-radius:9px;background:var(--soft);margin-top:4px;overflow:hidden}.mb b{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#14b8a6);border-radius:9px}
 </style>
 <style>[hidden]{display:none!important}body{margin:0}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 <script id="cfg">window.APP_CONFIG={"API_KEY":"","MODEL":"claude-sonnet-5-5","DAILY_LIMIT":40,"PROXY_URL":""};</script>
@@ -1814,12 +1820,16 @@ function upStats(){const s=$('stats');if(!s)return;const t=st.stats;s.innerHTML=
 /* ---------- من ---------- */
 function vMe(m){
   m.appendChild(el('h2','ph','پیشرفت من'));
-  { const kb=el('div','kidrow');kb.appendChild(kidToggle());m.appendChild(kb); }
   const total=LS().length,d=totalDone();
-  m.appendChild(el('div','prog',`<div class="bar"><i style="width:${Math.round(d/total*100)}%"></i></div><small class="muted">${toFa(d)} از ${toFa(total)} درس تمام شده</small>`));
+  { const t0=st.stats||{solved:0,correct:0,best:0},pts=d*10+t0.correct*2,lv=Math.floor(Math.sqrt(pts/20))+1,cur=20*(lv-1)*(lv-1),nxt=20*lv*lv,pc=Math.round(d/Math.max(1,total)*100),R=44,C=2*Math.PI*R;
+    const titles=['نوآموز','کنجکاو','کوشا','تیزهوش','ماهر','استاد','نابغه'];const ttl=titles[Math.min(titles.length-1,lv-1)];
+    const hc=el('div','mehero',`<div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="${R}" class="rb"/><circle cx="50" cy="50" r="${R}" class="rf" stroke-dasharray="${(C*pc/100).toFixed(1)} ${C.toFixed(1)}"/></svg><b>${toFa(pc)}٪</b></div><div class="mei"><small>سطح ${toFa(lv)}</small><h1>${ttl} 🌟</h1><p>${toFa(d)} از ${toFa(total)} درس · ${toFa(pts)} امتیاز</p><div class="xpb"><i style="width:${Math.min(100,Math.round((pts-cur)/(nxt-cur)*100))}%"></i></div><small>${toFa(Math.max(0,nxt-pts))} امتیاز تا سطح بعد</small></div>`);m.appendChild(hc);
+    const md=[['🌱','اولین درس',d>=1],['📚','۱۰ درس',d>=10],['🏅','۵۰ درس',d>=50],['✏️','۵۰ تمرین',t0.solved>=50],['🎯','۱۰ درست پیاپی',t0.best>=10],['🔥','۱۰۰ درست',t0.correct>=100]];
+    const mb=el('div','medals',md.map(x=>`<div class="${x[2]?'got':''}"><span>${x[0]}</span><small>${x[1]}</small></div>`).join(''));m.appendChild(mb); }
+  { const kb=el('div','kidrow');kb.appendChild(kidToggle());m.appendChild(kb); }
   const names=[...new Set(LS().map(l=>l.s))];
   const sec=el('section','block');sec.appendChild(el('h3','','هر رشته'));
-  names.forEach(n=>{const p=progressOf(n);const b=el('button','row-item',`<span class="grow">${esc(n)}</span><span class="muted sm">${toFa(p.d)}/${toFa(p.n)}</span>`);b.onclick=()=>{st.subject=n;save();go('subject',n);};sec.appendChild(b);});
+  names.forEach(n=>{const p=progressOf(n);const b=el('button','row-item sub',`<span class="grow">${esc(n)}<i class="mb"><b style="width:${Math.round(p.d/Math.max(1,p.n)*100)}%"></b></i></span><span class="muted sm">${toFa(p.d)}/${toFa(p.n)}</span>`);b.onclick=()=>{st.subject=n;save();go('subject',n);};sec.appendChild(b);});
   m.appendChild(sec);
   const s=el('div','stats');const t=st.stats;s.innerHTML=`<div><b>${toFa(t.solved)}</b><span>تمرین حل‌شده</span></div><div><b>${toFa(t.correct)}</b><span>درست</span></div><div><b>${toFa(t.best)}</b><span>بهترین پیاپی</span></div>`;m.appendChild(s);
   { const lk=el('section','block');lk.appendChild(el('h3','','بخش‌های بیشتر'));[['📚 کتابخانه‌ی منابع','library'],['🔑 پنل‌ها و کلیدها (مدیر، خانواده، معلم)','panels']].forEach(([n,v])=>{const b=el('button','row-item',`<span class="grow">${n}</span>`);b.onclick=()=>go(v);lk.appendChild(b);});m.appendChild(lk);}

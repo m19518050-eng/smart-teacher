@@ -768,6 +768,10 @@ function gradeSubs(){const g=curGrade(),b=curBranch(g);let r=g.subs.concat(b?g.b
   }catch(e){}
   return r;}
 function gradeSubjSet(){const s=new Set();gradeSubs().forEach(x=>x.s.forEach(n=>s.add(zk(n))));return s;}
+const GSHORT={kg:'',pre:'',g1:'اول',g2:'دوم',g3:'سوم',g4:'چهارم',g5:'پنجم',g6:'ششم',g7:'هفتم',g8:'هشتم',g9:'نهم',g10:'دهم',g11:'یازدهم',g12:'دوازدهم',konkur:'کنکور',bsc:'کارشناسی',msc:'ارشد',phd:'دکترا',fog:'فوق‌تخصص',free:''};
+function bookTitle(x){const g=curGrade(),sh=GSHORT[g.k];return sh?x.n+' '+sh:x.n;}
+function bookSub(){const g=curGrade();return g.grp==='kg'?'کتاب مهد کودک':g.grp==='p'?'کتاب دبستان':g.grp==='m1'?'کتاب متوسطه اول':g.grp==='m2'?'کتاب متوسطه دوم':g.grp==='ex'?'کتاب آمادگی':g.grp==='uni'?'منبع دانشگاهی':'آموزش آزاد';}
+function subjLabel(n){const xs=gradeSubs().filter(b=>b.s.some(t=>zk(t)===zk(n)));if(xs.length!==1)return n;const x=xs[0];return x.s.length>1?x.n+' · '+n:(zk(x.n)===zk(n)?n:x.n);}
 function gradeName(){const g=curGrade(),b=curBranch(g);return g.n+(b?' · '+g.br[b].n:'');}
 const SHORT=['اول تا سوم','چهارم تا ششم','هفتم تا نهم','دهم تا دوازدهم','آزمون','کارشناسی','ارشد و دکترا'];
 const STAGES=[{k:'مبتدی',c:'s0'},{k:'پایه',c:'s1'},{k:'متوسط',c:'s2'},{k:'پیشرفته',c:'s3'},{k:'حرفه‌ای',c:'s4'}];
@@ -1440,7 +1444,7 @@ function pnManager(m){
 function render(){
   applyKid();const m=$('main');m.innerHTML='';
   if(view!=='practice')ex=null;if(view!=='panels')panelRole='';
-  ({home:vHome,teachers:vTeachers,subjects:vSubjects,subject:vSubject,lesson:vLesson,chat:vChat,practice:vPractice,me:vMe,admin:vAdmin,tutor:vTutor,library:vLibrary,search:vSearch,panels:vPanels}[view]||vHome)(m);
+  ({home:vHome,teachers:vTeachers,subjects:vSubjects,subject:vSubject,book:vBook,lesson:vLesson,chat:vChat,practice:vPractice,me:vMe,admin:vAdmin,tutor:vTutor,library:vLibrary,search:vSearch,panels:vPanels}[view]||vHome)(m);
 }
 
 function levelChips(host,onChange){
@@ -1474,11 +1478,11 @@ function vHome(m){
     c.onclick=()=>go('lesson',l.id);m.appendChild(c);
   }
 
-  const q=el('section','block');q.innerHTML='<div class="sec-h"><h2>درس‌های '+esc(gradeName())+'</h2></div>';
+  const q=el('section','block');q.innerHTML='<div class="sec-h"><h2>کتاب‌های '+esc(gradeName())+'</h2></div>';
   const g=el('div','grid g3');
   gradeSubs().forEach((x,k)=>{
-    const b=el('button','card tile',`${chipIco(x.ic,HUES[k%8])}<span class="sm">${esc(x.n)}</span>`);
-    b.onclick=()=>{if(x.s.length===1){st.subject=x.s[0];save();go('subject',x.s[0]);}else startTeacher(st.level,{n:x.n,ic:x.ic,subj:x.s[0]||''});};g.appendChild(b);
+    const b=el('button','card tile',`${chipIco(x.ic,HUES[k%8])}<strong class="sm">${esc(bookTitle(x))}</strong><small class="muted">${esc(bookSub())}</small>`);
+    b.onclick=()=>go('book',x.n);g.appendChild(b);
   });
   q.appendChild(g);m.appendChild(q);
 
@@ -1500,7 +1504,7 @@ function vTeachers(m){
   const lv=el('section','block');levelChips(lv,()=>render());m.appendChild(lv);
   const g=el('div','grid');
   gradeSubs().forEach((x,ci)=>{const c={n:x.n,ic:x.ic,subj:x.s[0]||''};
-    const b=el('button','card tile',`${chipIco(c.ic,HUES[ci%8])}<strong>${esc(teacherTitle(st.level,c))}</strong><small class="muted">${x.s.length?'درس و تمرین دارد':'معلم گفتگویی'}</small>`);
+    const b=el('button','card tile',`${chipIco(c.ic,HUES[ci%8])}<strong>${esc(teacherTitle(st.level,c)+(GSHORT[curGrade().k]?' '+GSHORT[curGrade().k]:''))}</strong><small class="muted">${x.s.length?'درس و تمرین دارد':'معلم گفتگویی'}</small>`);
     b.onclick=()=>startTeacher(st.level,c);g.appendChild(b);
   });
   m.appendChild(g);
@@ -1523,17 +1527,33 @@ function startTeacher(lv,c){
 }
 
 function vSubjects(m){
-  m.appendChild(el('h2','ph','درس‌های '+gradeName()));
+  m.appendChild(el('h2','ph','کتاب‌های '+gradeName()));
   const lv=el('section','block');levelChips(lv,()=>render());m.appendChild(lv);
-  m.appendChild(el('p','muted sm','فقط درس‌های همین پایه. هر درس مسیر خودش را از مبتدی تا حرفه‌ای دارد.'));
+  m.appendChild(el('p','muted sm','فقط کتاب‌های همین پایه. هر کتاب درس‌ها، تمرین و معلم خودش را دارد.'));
   gradeSubs().forEach((x,ci)=>{
-    const names=x.s.filter(n=>subjByName(n)||lessonsOf(n).length);
-    const tot=x.s.reduce((a,n)=>{const p=progressOf(n);return {d:a.d+p.d,n:a.n+p.n};},{d:0,n:0});
-    const b=el('button','row-item',`${chipIco(x.ic,HUES[ci%8],1)}<span class="grow">${esc(x.n)}</span><span class="muted sm">${tot.n?`${toFa(tot.d)}/${toFa(tot.n)} درس`:'معلم گفتگویی'}</span>`);
-    b.onclick=()=>{if(x.s.length===1&&names.length){st.subject=x.s[0];save();go('subject',x.s[0]);}else if(x.s.length>1){st.subject=x.s[0];save();go('teachers');}else startTeacher(st.level,{n:x.n,ic:x.ic,subj:''});};
-    m.appendChild(b);
+    const tot=x.s.reduce((a,n)=>{const p=bookLessons(n).reduce((q,l)=>({d:q.d+(st.done[l.id]?1:0),n:q.n+1}),{d:0,n:0});return {d:a.d+p.d,n:a.n+p.n};},{d:0,n:0});
+    const b=el('button','row-item',`${chipIco(x.ic,HUES[ci%8],1)}<span class="grow">${esc(bookTitle(x))}</span><span class="muted sm">${tot.n?`${toFa(tot.d)}/${toFa(tot.n)} درس`:'معلم گفتگویی'}</span>`);
+    b.onclick=()=>go('book',x.n);m.appendChild(b);
   });
-  m.appendChild(el('p','note','درس‌هایی که «معلم گفتگویی» دارند هنوز درس و سؤال آماده‌ی آفلاین ندارند؛ معلم هوشمند (آنلاین) آن‌ها را آموزش می‌دهد.'));
+  m.appendChild(el('p','note','کتاب‌هایی که «معلم گفتگویی» دارند هنوز درس و سؤال آماده‌ی آفلاین ندارند؛ معلم هوشمند (آنلاین) آن‌ها را آموزش می‌دهد. نام کتاب‌ها از فهرست درس‌های معمول هر پایه است و با چاپ سال جاری تطبیق داده نشده است.'));
+}
+const bookLessons=n=>lessonsOf(n).filter(l=>l.lv.includes(st.level));
+function vBook(m){
+  const x=gradeSubs().find(b=>zk(b.n)===zk(viewArg));if(!x){go('subjects');return;}
+  const back=el('button','link','→ همه‌ی کتاب‌ها');back.onclick=()=>go('subjects');m.appendChild(back);
+  m.appendChild(el('h2','ph',`${chipIco(x.ic,HUES[0],1)} ${esc(bookTitle(x))}`));
+  m.appendChild(el('p','muted sm',esc(bookSub()+' · '+gradeName())));
+  const act=el('div','row');
+  const tb=el('button','btn','👩‍🏫 معلم این کتاب');tb.onclick=()=>startTeacher(st.level,{n:x.n,ic:x.ic,subj:x.s[0]||''});act.appendChild(tb);
+  const gs=new Set(x.s.map(zk));const pr=PRACT_SUBJ().filter(n=>gs.has(zk(n)));
+  if(pr.length){const pb=el('button','btn alt','📝 تمرین و آزمون این کتاب');pb.onclick=()=>{psub=pr[0];mq=null;pq=null;go('practice');};act.appendChild(pb);}
+  m.appendChild(act);
+  let any=false;
+  x.s.forEach(n=>{const L=bookLessons(n);if(!L.length)return;any=true;
+    const sec=el('section','block');if(x.s.length>1)sec.appendChild(el('h3','',esc(n)));
+    L.forEach((l,i)=>{const b=el('button','step'+(st.done[l.id]?' done':''),`<span class="mark">${st.done[l.id]?'✔':toFa(i+1)}</span><span class="grow">${esc(l.t)}</span><span class="muted sm">${l.quiz?'آزمونک':''}</span>`);b.onclick=()=>go('lesson',l.id);sec.appendChild(b);});
+    m.appendChild(sec);});
+  if(!any)m.appendChild(el('section','block warn2','<p>درس آفلاین برای این کتاب در این پایه هنوز نوشته نشده است. معلم هوشمند (آنلاین) آن را از صفحه‌ی اول کتاب تا آخر با تو کار می‌کند.</p>'));
 }
 
 function vSubject(m){
@@ -1541,7 +1561,7 @@ function vSubject(m){
   if(!sub){go('subjects');return;}
   const back=el('button','link','→ همه‌ی رشته‌ها');back.onclick=()=>go('subjects');m.appendChild(back);
   m.appendChild(el('h2','ph',`${chipIco(sub.icon,HUES[Math.max(0,CATS.findIndex(c=>c.items.includes(sub)))%8],1)} ${sub.name}`));
-  const L=lessonsOf(name);const p=progressOf(name);
+  const L=lessonsOf(name).filter(l=>l.lv.includes(st.level));const p=L.reduce((q,l)=>({d:q.d+(st.done[l.id]?1:0),n:q.n+1}),{d:0,n:0});
   const prog=el('div','prog',`<div class="bar"><i style="width:${p.n?Math.round(p.d/p.n*100):0}%"></i></div><small class="muted">${p.n?`${toFa(p.d)} از ${toFa(p.n)} درس تمام شد`:'درس آفلاین برای این رشته هنوز نیست؛ با معلم آنلاین یاد بگیر.'}</small>`);
   m.appendChild(prog);
 
@@ -1839,7 +1859,7 @@ function vPractice(m){
   m.appendChild(el('h2','ph','تمرین نامحدود'));
   const ps=el('section','block');ps.innerHTML='<h3>رشته‌ی تمرین</h3>';
   const sc=el('div','chips');
-  subs.forEach(x=>{const nb=countBank(x,st.level)||bankFor(x,st.level,1).length;const lab=hasGen(x,st.level)?esc(x)+' ∞':esc(x)+' ('+toFa(nb)+')';const b=el('button','chip'+(x===psub?' on':''),lab);b.onclick=()=>{psub=x;mq=null;pq=null;render();};sc.appendChild(b);});
+  subs.forEach(x=>{const nb=countBank(x,st.level)||bankFor(x,st.level,1).length;const lab=hasGen(x,st.level)?esc(subjLabel(x))+' ∞':esc(subjLabel(x))+' ('+toFa(nb)+')';const b=el('button','chip'+(x===psub?' on':''),lab);b.onclick=()=>{psub=x;mq=null;pq=null;render();};sc.appendChild(b);});
   ps.appendChild(sc);m.appendChild(ps);
   if(psub!=='ریاضی'){vMcq(m);return;}
   const lv=el('section','block');lv.innerHTML='<h3>سطح تمرین</h3>';levelChips(lv,()=>{pq=null;render();});m.appendChild(lv);

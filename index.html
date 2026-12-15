@@ -1738,7 +1738,7 @@ function qBox(q,onPick,showSubj){
     if(q.pick)return;q.pick=o;b.classList.add(o.ok?'good':'bad');
     if(!o.ok)[...box.querySelectorAll('.opt')].forEach((x,j)=>{if(q.o[j].ok)x.classList.add('good');});
     fb.className='fb '+(o.ok?'good':'bad');fb.innerHTML=(o.ok?'درست است ✔':'نادرست ✘ — جواب درست سبز شد.')+(q.x?'<br><span class="muted sm">'+md(String(q.x))+'</span>':'');
-    tutorRecord(q,o.ok);onPick(o.ok);};box.appendChild(b);});
+    tutorRecord(q,o.ok);try{window.__attempt&&window.__attempt(q.subj||showSubj||'',o.ok);}catch(e){}onPick(o.ok);};box.appendChild(b);});
   box.appendChild(fb);return box;
 }
 function vExam(m){
@@ -2029,8 +2029,14 @@ ctxText=function(){return ctxText0()+((st.persona&&st.persona.tut&&st.tutorNote)
     await load();});}
   async function report(u){const r=await api('GET','/api/report?uid='+u.id);sheet('📊 گزارش '+u.name,(B)=>{const rows=r.d||[];if(!rows.length)B.appendChild(T('هنوز تمرینی ثبت نشده است.'));rows.forEach(x=>{const pc=Math.round(x.ok/x.n*100);const d=document.createElement('div');d.className='tbar';d.innerHTML='<span></span><i><b></b></i><em></em>';d.querySelector('span').textContent=x.subj||'—';d.querySelector('b').style.width=pc+'%';d.querySelector('em').textContent=toFa(x.ok)+'/'+toFa(x.n);B.appendChild(d);});});}
   async function kidsPanel(){const r=await api('GET','/api/children');sheet('👨‍👩‍👧 فرزندان من',(B)=>{const k=r.d||[];if(!k.length)B.appendChild(T('هنوز دانش‌آموزی به حساب تو وصل نشده است؛ از مدیر بخواه وصل کند.'));k.forEach(u=>{const b=document.createElement('button');b.className='row-item';b.type='button';b.textContent='📊 '+u.name;b.onclick=()=>report(u);B.appendChild(b);});});}
-  function menu(){const arr=[];if(me.role==='owner'||me.role==='manager')arr.push(['👥 کاربران',usersPanel]);if(me.role==='parent')arr.push(['👨‍👩‍👧 فرزندان',kidsPanel]);arr.forEach(([t,f],i)=>{const b=document.createElement('button');b.className='srvchip';b.style.top='calc('+(36+i*28)+'px + env(safe-area-inset-top,0px))';b.textContent=t;b.onclick=f;document.body.appendChild(b);});}
+  function menu(){const arr=[];if(me.role==='owner'||me.role==='manager')arr.push(['👥 کاربران',usersPanel]);if(me.role==='owner'||me.role==='manager'||me.role==='teacher')arr.push(['📈 کلاس',classPanel]);if(me.role==='parent')arr.push(['👨‍👩‍👧 فرزندان',kidsPanel]);arr.forEach(([t,f],i)=>{const b=document.createElement('button');b.className='srvchip';b.style.top='calc('+(36+i*28)+'px + env(safe-area-inset-top,0px))';b.textContent=t;b.onclick=f;document.body.appendChild(b);});}
   // ثبت نکات: مالک بسته‌ی محتوا را بعد از ذخیره به سرور می‌فرستد
+  window.__attempt=(subj,ok)=>{if(!tok)return;fetch('/api/attempt',{method:'POST',keepalive:true,headers:H(),body:JSON.stringify({subj:String(subj).replace(/ ·.*$/,'').slice(0,60),ok:!!ok})}).catch(()=>{});};
+  async function classPanel(){const r=await api('GET','/api/overview');sheet('📈 وضعیت کلاس',(B)=>{const rows=r.d||[];if(!rows.length){B.appendChild(T('هنوز دانش‌آموزی تمرین نکرده است.'));return;}
+    const tot=rows.reduce((a,x)=>a+x.n,0),oks=rows.reduce((a,x)=>a+x.ok,0);B.appendChild(T('کل پاسخ‌ها: '+toFa(tot)+' · دقت کلاس: '+toFa(tot?Math.round(oks/tot*100):0)+'٪','p','muted'));
+    rows.forEach(x=>{const pc=x.n?Math.round(x.ok/x.n*100):0;const d=document.createElement('div');d.className='arow';const b=document.createElement('b');b.textContent=x.name+' · '+toFa(x.n)+' پاسخ · '+toFa(pc)+'٪ درست';d.appendChild(b);const bar=document.createElement('div');bar.className='tbar';bar.style.width='100%';bar.innerHTML='<i><b></b></i>';bar.querySelector('b').style.width=pc+'%';d.appendChild(bar);
+      if(x.weak){d.appendChild(T('ضعیف‌ترین: '+x.weak,'small','muted'));}
+      d.appendChild(T('آخرین فعالیت: '+new Date(x.last).toLocaleDateString('fa-IR'),'small','muted'));B.appendChild(d);});});}
   window.__pushAssign=()=>{if(!me||!(me.role==='owner'||me.role==='manager'||me.role==='teacher'))return;try{const l=JSON.parse(localStorage.getItem('st-assign')||'[]');fetch('/api/assign',{method:'PUT',keepalive:true,headers:H(),body:JSON.stringify({list:l})}).then(r=>r.json()).then(d=>{if(d&&d.upd)localStorage.setItem('st-srv-aupd',String(d.upd));});}catch(e){}};
   window.__pushContent=async()=>{if(!me||me.role!=='owner')return;try{const c=JSON.parse(localStorage.getItem('st-content')||'null');if(c)fetch('/api/content',{method:'PUT',keepalive:true,headers:H(),body:JSON.stringify({content:c})}).then(r=>r.json()).then(d=>{});}catch(e){}};
   function chip(){const b=document.createElement('button');b.className='srvchip';b.textContent='👤 '+me.name+' · خروج';setTimeout(menu,0);b.onclick=async()=>{await api('POST','/api/logout');try{localStorage.removeItem(TK);}catch(e){}location.reload();};document.body.appendChild(b);}

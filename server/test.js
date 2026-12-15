@@ -24,6 +24,7 @@ server.listen(0,async()=>{const P=server.address().port;const B='http://localhos
  assert.equal((await j('PUT','/api/assign',{list:[{id:'a'}]},S2)).s,403);assert.equal((await j('PUT','/api/assign',{list:[{id:'a'}]},T)).s,200);assert.equal((await j('GET','/api/assign',null,S2)).d.list[0].id,'a');
  await j('POST','/api/attempt',{subj:'ریاضی',ok:true},S);await j('POST','/api/attempt',{subj:'ریاضی',ok:false},S);
  r=await j('GET','/api/report?uid='+st,null,Pa);assert.equal(r.d[0].n,2);assert.equal(r.d[0].ok,1);
+ assert.equal((await j('GET','/api/overview',null,S2)).s,403);r=await j('GET','/api/overview',null,T);assert.equal(r.d[0].n,2);
  assert.equal((await j('GET','/api/audit',null,S)).s,403);assert.ok((await j('GET','/api/audit',null,O)).d.length>3);
  await j('POST','/api/users/active',{id:st,active:false},O);assert.equal((await j('GET','/api/me',null,S)).s,401);
  for(let i=0;i<6;i++)await j('POST','/api/login',{name:'teach',password:'no'});assert.equal((await j('POST','/api/login',{name:'teach',password:'123456'})).s,429);

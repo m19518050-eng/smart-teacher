@@ -56,6 +56,12 @@ const routes={
  'PUT /api/content':async(req,res,u)=>{if(!can(u,'owner'))return send(res,403,{error:'فقط مالک'});const b=await body(req);if(typeof b.content!=='object')return send(res,400,{error:'نامعتبر'});db.prepare("INSERT INTO kv VALUES('content',?,?) ON CONFLICT(k) DO UPDATE SET json=excluded.json,upd=excluded.upd").run(JSON.stringify(b.content),now());log(u.id,'content_update');send(res,200,{ok:1});},
  'GET /api/assign':async(req,res,u)=>{const r=db.prepare("SELECT json,upd FROM kv WHERE k='assign'").get();send(res,200,r?{list:JSON.parse(r.json),upd:r.upd}:{list:null,upd:0});},
  'PUT /api/assign':async(req,res,u)=>{if(!can(u,'owner','manager','teacher'))return send(res,403,{error:'فقط معلم، مدیر یا مالک'});const b=await body(req);if(!Array.isArray(b.list)||b.list.length>500)return send(res,400,{error:'نامعتبر'});const t=now();db.prepare("INSERT INTO kv VALUES('assign',?,?) ON CONFLICT(k) DO UPDATE SET json=excluded.json,upd=excluded.upd").run(JSON.stringify(b.list),t);log(u.id,'assign_update',b.list.length);send(res,200,{upd:t});},
+ 'GET /api/overview':async(req,res,u)=>{if(!can(u,'owner','manager','teacher'))return send(res,403,{error:'اجازه نداری'});
+  const us=db.prepare("SELECT id,name FROM users WHERE role='student' AND active=1").all();const out=[];
+  for(const s of us){const a=db.prepare('SELECT COUNT(*) n,COALESCE(SUM(ok),0) ok,COALESCE(MAX(ts),0) last FROM attempts WHERE uid=?').get(s.id);if(!a.n)continue;
+   const w=db.prepare('SELECT subj,COUNT(*) n,SUM(ok)*1.0/COUNT(*) r FROM attempts WHERE uid=? GROUP BY subj HAVING n>=3 ORDER BY r ASC LIMIT 1').get(s.id);
+   out.push({id:s.id,name:s.name,n:a.n,ok:a.ok,last:a.last,weak:w?w.subj:null});}
+  out.sort((x,y)=>y.last-x.last);send(res,200,out);},
  'GET /api/audit':async(req,res,u)=>{if(!can(u,...MANAGE))return send(res,403,{error:'اجازه نداری'});send(res,200,db.prepare('SELECT a.ts,a.act,a.info,u.name FROM audit a LEFT JOIN users u ON u.id=a.uid ORDER BY a.id DESC LIMIT 200').all());},
 };
 const OPEN=new Set(['POST /api/login']);

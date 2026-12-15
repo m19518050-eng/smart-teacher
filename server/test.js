@@ -21,6 +21,7 @@ server.listen(0,async()=>{const P=server.address().port;const B='http://localhos
  assert.equal((await j('PUT','/api/content',{content:{x:1}},T)).s,403);
  assert.equal((await j('PUT','/api/content',{content:{x:1}},O)).s,200);
  assert.equal((await j('GET','/api/content',null,S)).d.content.x,1);
+ assert.equal((await j('PUT','/api/assign',{list:[{id:'a'}]},S2)).s,403);assert.equal((await j('PUT','/api/assign',{list:[{id:'a'}]},T)).s,200);assert.equal((await j('GET','/api/assign',null,S2)).d.list[0].id,'a');
  await j('POST','/api/attempt',{subj:'ریاضی',ok:true},S);await j('POST','/api/attempt',{subj:'ریاضی',ok:false},S);
  r=await j('GET','/api/report?uid='+st,null,Pa);assert.equal(r.d[0].n,2);assert.equal(r.d[0].ok,1);
  assert.equal((await j('GET','/api/audit',null,S)).s,403);assert.ok((await j('GET','/api/audit',null,O)).d.length>3);

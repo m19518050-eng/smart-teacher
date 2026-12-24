@@ -1463,7 +1463,7 @@ function pnManager(m){
 function render(){
   applyKid();const m=$('main');m.innerHTML='';
   if(view!=='practice')ex=null;if(view!=='panels')panelRole='';
-  ({home:vHome,teachers:vTeachers,subjects:vSubjects,subject:vSubject,book:vBook,lesson:vLesson,chat:vChat,practice:vPractice,me:vMe,admin:vAdmin,tutor:vTutor,library:vLibrary,search:vSearch,panels:vPanels}[view]||vHome)(m);
+  ({home:vHome,teachers:vTeachers,subjects:vSubjects,subject:vSubject,book:vBook,lesson:vLesson,chat:vChat,practice:vPractice,me:vMe,admin:vAdmin,tutor:vTutor,library:vLibrary,search:vSearch,panels:vPanels,notes:vNotes}[view]||vHome)(m);
 }
 
 function levelChips(host,onChange){
@@ -1486,7 +1486,7 @@ function vHome(m){
     const dm=el('section','daily'+(all?' full':''),`<div class="dh"><b>🎯 هدف امروز</b><small>${all?'آفرین! امروز را تمام کردی 🎉':'دو قدم کوچک تا امروز تمام شود'}</small></div><div class="dg"><div class="${gl>=1?'ok':''}"><span>${gl>=1?'✅':'📘'}</span>یک درس تمام کن<small>${toFa(gl)} از ۱</small></div><div class="${gc>=10?'ok':''}"><span>${gc>=10?'✅':'✏️'}</span>۱۰ جواب درست<small>${toFa(Math.max(0,gc))} از ۱۰</small></div></div>`);m.appendChild(dm); }
   { const kb=el('div','kidrow');kb.appendChild(kidToggle());m.appendChild(kb); }
   { const sb=el('div','sbox');const si=document.createElement('input');si.className='ans';si.placeholder='🔎 جست‌وجو: درس، رشته، منبع، سؤال…';const sg=()=>{searchQ=si.value;go('search');};si.onkeydown=e=>{if(e.key==='Enter')sg();};const sbt=el('button','btn','برو');sbt.onclick=sg;sb.append(si,sbt);m.appendChild(sb);
-    const qg=el('div','qgrid');[['🧑‍🏫','معلم خصوصی','tutor'],['📚','کتابخانه‌ی منابع','library'],['📝','آزمون و تمرین','practice'],['🔑','پنل‌ها و کلیدها','panels']].forEach(([ic,n,v])=>{const b=el('button','qbtn',`<span>${ic}</span>${n}`);b.onclick=()=>go(v);qg.appendChild(b);});m.appendChild(qg);}
+    const qg=el('div','qgrid');[['🧑‍🏫','معلم خصوصی','tutor'],['📝','جزوه‌نویس','notes'],['📚','کتابخانه‌ی منابع','library'],['📝','آزمون و تمرین','practice'],['🔑','پنل‌ها و کلیدها','panels']].forEach(([ic,n,v])=>{const b=el('button','qbtn',`<span>${ic}</span>${n}`);b.onclick=()=>go(v);qg.appendChild(b);});m.appendChild(qg);}
 
   const lv=el('section','block');lv.innerHTML=`<div class="sec-h"><h2>پایه‌ی تو</h2><small class="muted">${esc(gradeName())}</small></div>`;
   levelChips(lv,()=>render());m.appendChild(lv);
@@ -1563,7 +1563,7 @@ function vBook(m){
   m.appendChild(el('h2','ph',`${chipIco(x.ic,HUES[0],1)} ${esc(bookTitle(x))}`));
   m.appendChild(el('p','muted sm',esc(bookSub()+' · '+gradeName())));
   const act=el('div','row');
-  const tb=el('button','btn','👩‍🏫 معلم این کتاب');tb.onclick=()=>startTeacher(st.level,{n:x.n,ic:x.ic,subj:x.s[0]||'',subs:x.s});act.appendChild(tb);
+  const tb=el('button','btn','👩‍🏫 معلم این کتاب');tb.onclick=()=>startTeacher(st.level,{n:x.n,ic:x.ic,subj:x.s[0]||'',subs:x.s});act.appendChild(tb);const nb=el('button','btn alt','📝 جزوه‌ی این کتاب');nb.onclick=()=>go('notes',{book:x.n});act.appendChild(nb);
   const gs=new Set(x.s.map(zk));const pr=PRACT_SUBJ().filter(n=>gs.has(zk(n)));
   if(pr.length){const pb=el('button','btn alt','📝 تمرین و آزمون این کتاب');pb.onclick=()=>{psub=pr[0];mq=null;pq=null;go('practice');};act.appendChild(pb);}
   m.appendChild(act);
@@ -1603,6 +1603,165 @@ function vSubject(m){
   t.appendChild(g);m.appendChild(t);
 }
 
+  /* ---------- جزوه‌نویس: جزوه‌ی کامل از درس‌ها یا با هوش مصنوعی، خروجی PDF / Word / HTML / متن ---------- */
+  let notesDoc=null;const nst={mode:'off',book:null,topic:'',qa:true,toc:true,detail:'full',busy:false,more:false};
+  const NK='st-notes';
+  const nLoad=()=>{try{return JSON.parse(localStorage.getItem(NK)||'[]');}catch(e){return [];}};
+  const nSaveAll=a=>{try{localStorage.setItem(NK,JSON.stringify(a.slice(0,6)));}catch(e){}};
+  function setNote(d){notesDoc=d;try{const a=nLoad().filter(x=>x.title!==d.title);a.unshift({title:d.title,sub:d.sub,body:d.body,t:Date.now()});nSaveAll(a);}catch(e){}}
+  const stripImg=t=>String(t).replace(/^\s*\{\{img:[^}]*\}\}\s*$/gm,'');
+  const fileSafe=s=>String(s).replace(/[\\/:*?"<>|]+/g,' ').trim().replace(/\s+/g,'-').slice(0,60)||'jozve';
+  const NOTE_FOOT='\n---\n\n*این جزوه آموزشی است؛ برای تصمیم‌های مهم (پزشکی، حقوقی، مالی) با متخصص راستی‌آزمایی کنید.*\n';
+  function qaText(L){let k=0,t='## سؤال‌های خودآزمایی با پاسخ\n\n';L.forEach(l=>(l.qs||[l.quiz]).forEach(q=>{if(!q)return;k++;t+=k+'. '+q.q+'\n   - **پاسخ:** '+q.o[q.a]+'\n';}));return k?t+'\n':'';}
+  function buildNoteOffline(book,withQ,withToc){
+    const x=gradeSubs().find(b=>zk(b.n)===zk(book));if(!x)return null;
+    const L=x.s.flatMap(n=>bookLessons(n));if(!L.length)return null;
+    let t='';
+    if(withToc)t+='## فهرست مطالب\n\n'+L.map((l,i)=>(i+1)+'. '+l.t).join('\n')+'\n\n';
+    L.forEach((l,i)=>{t+='## '+(i+1)+'. '+l.t+'\n\n'+l.b+'\n\n';});
+    if(withQ)t+=qaText(L);
+    return {title:'جزوه‌ی '+bookTitle(x),sub:gradeName()+' · '+toFa(L.length)+' درس · تهیه‌شده با معلم هوشمند همه‌کاره',body:t+NOTE_FOOT};
+  }
+  function buildNoteLesson(id){
+    const l=LESSONS[id];if(!l)return null;
+    let t='## '+l.t+'\n\n'+l.b+'\n\n';t+=qaText([l]);
+    return {title:'جزوه‌ی درس: '+l.t,sub:l.s+' · تهیه‌شده با معلم هوشمند همه‌کاره',body:t+NOTE_FOOT};
+  }
+  const NOTE_CSS='h3{color:#6d28d9;font-size:20px;margin:18px 0 6px;border-bottom:2px solid #eee;padding-bottom:2px}h4{color:#be185d;font-size:17px;margin:12px 0 4px}p{margin:.45em 0}ul,ol{margin:.4em 0;padding-inline-start:1.5em}li{margin:.15em 0}blockquote{margin:.5em 0;padding:2px 12px;border-inline-start:3px solid #7c3aed;color:#555}table{border-collapse:collapse;font-size:14px;margin:6px 0}th,td{border:1px solid #bbb;padding:3px 8px;text-align:right}th{background:#f4ecff}pre{background:#0d1b18;color:#d6f5ef;padding:8px;direction:ltr;text-align:left;font-size:13px;white-space:pre-wrap}code{direction:ltr;unicode-bidi:isolate;background:#f4ecff;padding:0 4px;border-radius:4px;font-size:.92em}hr{border:0;border-top:1px solid #ddd;margin:14px 0}.dt{font-size:30px;color:#6d28d9;margin:0 0 4px;line-height:1.5}.ds{color:#666;margin:0 0 14px;font-size:14px}.fig{text-align:center;margin:8px 0}.fig svg{max-width:300px;height:auto}.tw{overflow:visible}';
+  const NOTE_FONT='Tahoma,"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Vazirmatn,system-ui,sans-serif';
+  const noteInner=d=>'<h1 class="dt">'+esc(d.title)+'</h1><p class="ds">'+esc(d.sub||'')+'</p>'+md(d.body);
+  function noteHTML(d,word){
+    const head=word?'<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40" lang="fa" dir="rtl">':'<!doctype html><html lang="fa" dir="rtl">';
+    return head+'<head><meta charset="utf-8"><title>'+esc(d.title)+'</title><style>body{font-family:'+NOTE_FONT+';direction:rtl;line-height:2;color:#1b1b2f;max-width:780px;margin:auto;padding:24px}'+NOTE_CSS+'@media print{body{padding:0;max-width:none}}</style></head><body>'+noteInner(d)+'</body></html>';
+  }
+  const noteMD=d=>'# '+d.title+'\n\n*'+(d.sub||'')+'*\n\n'+stripImg(d.body);
+  async function saveOut(name,data,mime){
+    const isStr=typeof data==='string';
+    if(downloads){
+      for(const v of (isStr?[data]:[data,new Blob([data],{type:mime})])){try{await downloads.save({filename:name,data:v});return true;}catch(e){if(e&&(e.code==='declined'||e.code==='cancelled'))return true;}}
+    }
+    try{const b=new Blob([data],{type:mime});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);flash('فایل ذخیره شد');return true;}catch(e){}
+    flash('ذخیره‌ی فایل در این نمایش ممکن نیست؛ برنامه را در Chrome باز کن یا «کپی» را بزن');return false;
+  }
+  function pdfAssemble(pages,W,H){
+    const enc=new TextEncoder(),parts=[];let off=0;const offs=[];
+    const push=u=>{parts.push(u);off+=u.length;};const str=s=>push(enc.encode(s));
+    const obj=(n,fn)=>{offs[n]=off;str(n+' 0 obj\n');fn();str('\nendobj\n');};
+    str('%PDF-1.4\n');push(new Uint8Array([37,226,227,207,211,10]));
+    const n=pages.length,kids=pages.map((_,i)=>(5+3*i)+' 0 R').join(' ');
+    obj(1,()=>str('<</Type/Catalog/Pages 2 0 R>>'));
+    obj(2,()=>str('<</Type/Pages/Kids['+kids+']/Count '+n+'>>'));
+    pages.forEach((p,i)=>{
+      obj(3+3*i,()=>{str('<</Type/XObject/Subtype/Image/Width '+p.w+'/Height '+p.h+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+p.bytes.length+'>>\nstream\n');push(p.bytes);str('\nendstream');});
+      const cs='q 595 0 0 842 0 0 cm /Im0 Do Q';
+      obj(4+3*i,()=>str('<</Length '+cs.length+'>>\nstream\n'+cs+'\nendstream'));
+      obj(5+3*i,()=>str('<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</Im0 '+(3+3*i)+' 0 R>>>>/Contents '+(4+3*i)+' 0 R>>'));
+    });
+    const total=3+3*n,xr=off;
+    str('xref\n0 '+total+'\n0000000000 65535 f \n');
+    for(let k=1;k<total;k++)str(String(offs[k]).padStart(10,'0')+' 00000 n \n');
+    str('trailer\n<</Size '+total+'/Root 1 0 R>>\nstartxref\n'+xr+'\n%%EOF');
+    const out=new Uint8Array(off);let q=0;parts.forEach(u=>{out.set(u,q);q+=u.length;});return out;
+  }
+  async function makePDF(d){
+    const W=700,H=990,PADX=40,PADY=44,CW=W-2*PADX,PH=H-2*PADY-24;
+    const host=document.createElement('div');
+    host.style.cssText='position:fixed;left:-99999px;top:0;width:'+CW+'px;direction:rtl;font:16px/1.95 '+NOTE_FONT+';color:#1b1b2f;background:#fff';
+    host.innerHTML='<style>'+NOTE_CSS+'</style>'+noteInner(d);document.body.appendChild(host);
+    try{
+      let blocks=[...host.children].filter(e=>e.tagName!=='STYLE');
+      const out=[];
+      blocks.forEach(b=>{
+        if((b.tagName==='UL'||b.tagName==='OL')&&b.offsetHeight>PH*0.5){[...b.children].forEach((li,i)=>{const w=document.createElement(b.tagName);if(b.tagName==='OL')w.setAttribute('start',String(i+1));w.appendChild(li.cloneNode(true));host.insertBefore(w,b);out.push(w);});b.remove();}
+        else out.push(b);
+      });
+      const pages=[];let cur=[],h=0;
+      out.forEach(b=>{const cs=getComputedStyle(b);const bh=b.offsetHeight+(parseFloat(cs.marginTop)||0)+(parseFloat(cs.marginBottom)||0);
+        if(h+bh>PH&&cur.length){pages.push(cur);cur=[];h=0;}cur.push(b);h+=bh;});
+      if(cur.length)pages.push(cur);
+      const ser=new XMLSerializer(),imgs=[];
+      for(let i=0;i<pages.length;i++){
+        const inner=pages[i].map(b=>ser.serializeToString(b)).join('');
+        const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'"><foreignObject x="0" y="0" width="'+W+'" height="'+H+'"><div xmlns="http://www.w3.org/1999/xhtml" style="width:'+W+'px;height:'+H+'px;box-sizing:border-box;padding:'+PADY+'px '+PADX+'px;direction:rtl;font:16px/1.95 '+NOTE_FONT.replace(/"/g,"'")+';color:#1b1b2f;background:#fff;overflow:hidden"><style>'+NOTE_CSS+'</style>'+inner+'</div></foreignObject></svg>';
+        const img=new Image();await new Promise((ok,bad)=>{img.onload=ok;img.onerror=()=>bad(new Error('render'));img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);});
+        const cv=document.createElement('canvas');cv.width=W*2;cv.height=H*2;const cx=cv.getContext('2d');
+        cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(img,0,0,cv.width,cv.height);
+        cx.fillStyle='#8a86a6';cx.font='26px '+NOTE_FONT.replace(/"/g,'');cx.textAlign='center';cx.direction='rtl';cx.fillText(toFa(i+1)+' از '+toFa(pages.length),cv.width/2,cv.height-34);
+        const blob=await new Promise((ok,bad)=>{try{cv.toBlob(b=>b?ok(b):bad(new Error('blob')),'image/jpeg',0.88);}catch(e){bad(e);}});
+        imgs.push({bytes:new Uint8Array(await blob.arrayBuffer()),w:cv.width,h:cv.height});
+      }
+      return pdfAssemble(imgs,W,H);
+    }finally{host.remove();}
+  }
+  async function exportNote(kind){
+    const d=notesDoc;if(!d||nst.busy)return;const base=fileSafe(d.title);
+    if(kind==='copy'){try{await navigator.clipboard.writeText(noteMD(d));flash('جزوه کپی شد');}catch(e){flash('کپی در این نمایش ممکن نیست');}return;}
+    if(kind==='md'){await saveOut(base+'.md',noteMD(d),'text/markdown;charset=utf-8');return;}
+    if(kind==='html'){await saveOut(base+'.html',noteHTML(d,false),'text/html;charset=utf-8');return;}
+    if(kind==='doc'){await saveOut(base+'.doc','\ufeff'+noteHTML(d,true),'application/msword');return;}
+    if(kind==='pdf'){nst.busy=true;flash('در حال ساختن PDF…');
+      try{const bytes=await makePDF(d);await saveOut(base+'.pdf',bytes,'application/pdf');}
+      catch(e){flash('ساخت PDF در این مرورگر ممکن نشد؛ «صفحه‌ی HTML» یا «Word» را بزن');}
+      nst.busy=false;}
+  }
+  const NOTE_DETAIL={short:'خلاصه‌ی منظم (حدود یک تا دو صفحه)',full:'جزوه‌ی کامل (مفهوم، مثال و تمرین)',deep:'بسیار کامل (با مثال‌های زیاد و نکته‌های امتحانی)'};
+  async function genNoteAI(more){
+    if(!(sample&&isOn())){flash('برای نوشتن با هوش مصنوعی باید آنلاین باشی');return;}
+    const topic=(nst.topic||nst.book||'').trim();if(!topic){flash('اول یک موضوع انتخاب کن');return;}
+    if(nst.busy)return;nst.busy=true;nst.more=false;
+    const ctx=more&&notesDoc?'\n\nمتن تا اینجا نوشته شده (پایانش):\n'+notesDoc.body.slice(-1500)+'\n\nدقیقاً از همان‌جا ادامه بده و چیزی را تکرار نکن.':'';
+    const req='یک «جزوه‌ی آموزشی» به زبان فارسی بنویس. موضوع: «'+topic+'»'+(nst.book&&nst.book!==topic?' (از کتاب «'+nst.book+'»)':'')+'. پایه/سطح: '+gradeName()+'. حجم: '+NOTE_DETAIL[nst.detail]+'.\nساختار با تیترهای ## : هدف‌های یادگیری، مفاهیم و تعریف‌ها، توضیح گام‌به‌گام، مثال‌های حل‌شده، نکته‌ها و اشتباه‌های رایج، خلاصه‌ی مرور سریع، ۱۰ سؤال خودآزمایی با پاسخ.\nقواعد: فقط واقعیت‌های مطمئن؛ منبع، آمار یا عدد نساز؛ اگر دقیق نمی‌دانی بنویس «نیاز به راستی‌آزمایی». عنوان اصلی را ننویس و مستقیم از تیترها شروع کن.'+ctx;
+    const base=more&&notesDoc?notesDoc.body+'\n\n':'';
+    if(!more)notesDoc={title:'جزوه‌ی '+topic,sub:gradeName()+' · نوشته‌شده با هوش مصنوعی',body:''};
+    render();let ctl2=new AbortController(),trunc=false;
+    try{
+      const r=await sample([{role:'user',content:SYS+ctxText()+'\n\n'+req}],{cache:false,signal:ctl2.signal,onText:({text})=>{notesDoc.body=base+text;const p=document.getElementById('npv');if(p)p.innerHTML=md(notesDoc.body);}});
+      notesDoc.body=base+r.text;trunc=!!r.truncated;
+      if(!/راستی‌آزمایی کنید/.test(notesDoc.body))notesDoc.body+=NOTE_FOOT;
+      nst.more=trunc;setNote(notesDoc);
+    }catch(e){flash('نوشتن جزوه کامل نشد؛ دوباره امتحان کن');}
+    nst.busy=false;render();
+  }
+  function vNotes(m){
+    const a=viewArg;
+    if(a&&typeof a==='object'&&!a.done){viewArg=Object.assign({},a,{done:1});
+      if(a.book){nst.book=a.book;nst.mode='off';const d=buildNoteOffline(a.book,nst.qa,nst.toc);if(d)setNote(d);else flash('این کتاب هنوز درس آفلاین ندارد');}
+      else if(a.lesson!=null){const d=buildNoteLesson(a.lesson);if(d)setNote(d);}
+    }
+    m.appendChild(el('h2','ph','📝 جزوه‌نویس'));
+    m.appendChild(el('p','muted sm','جزوه‌ی کامل برای هر کتاب و درس. خروجی: PDF، Word، صفحه‌ی HTML و متن. حالت اول از روی درس‌های برنامه است و آفلاین کار می‌کند؛ حالت دوم با هوش مصنوعی برای هر موضوع دلخواه می‌نویسد و آنلاین می‌خواهد.'));
+    const seg=el('div','chips');[['off','📚 از درس‌های برنامه'],['ai','🤖 با هوش مصنوعی']].forEach(([k,t])=>{const b=el('button','chip'+(nst.mode===k?' on':''),t);b.type='button';b.onclick=()=>{nst.mode=k;render();};seg.appendChild(b);});m.appendChild(seg);
+    const books=gradeSubs();
+    const bw=el('section','block');bw.appendChild(el('h3','','کتاب را انتخاب کن · '+esc(gradeName())));
+    const bc=el('div','chips');
+    books.forEach(x=>{const n=x.s.reduce((q,s)=>q+bookLessons(s).length,0);const b=el('button','chip'+(nst.book===x.n?' on':''),esc(bookTitle(x))+' ('+toFa(n)+')');b.type='button';
+      b.onclick=()=>{nst.book=x.n;nst.topic='';if(nst.mode==='off'){const d=buildNoteOffline(x.n,nst.qa,nst.toc);if(d)setNote(d);else flash('این کتاب هنوز درس آفلاین ندارد');}render();};bc.appendChild(b);});
+    bw.appendChild(bc);m.appendChild(bw);
+    if(nst.mode==='off'){
+      const ow=el('div','chips');[['qa','سؤال و پاسخ خودآزمایی'],['toc','فهرست مطالب']].forEach(([k,t])=>{const b=el('button','chip'+(nst[k]?' on':''),(nst[k]?'✔ ':'')+t);b.type='button';b.onclick=()=>{nst[k]=!nst[k];if(nst.book){const d=buildNoteOffline(nst.book,nst.qa,nst.toc);if(d)setNote(d);}render();};ow.appendChild(b);});m.appendChild(ow);
+    }else{
+      const x=nst.book&&books.find(b=>zk(b.n)===zk(nst.book));
+      if(x){const L=x.s.flatMap(n=>bookLessons(n));if(L.length){const tw=el('section','block');tw.appendChild(el('h3','','موضوع (یکی را لمس کن یا پایین بنویس)'));const tc=el('div','chips');
+        L.slice(0,40).forEach(l=>{const b=el('button','chip'+(nst.topic===l.t?' on':''),esc(l.t));b.type='button';b.onclick=()=>{nst.topic=l.t;render();};tc.appendChild(b);});tw.appendChild(tc);m.appendChild(tw);}}
+      const ti=document.createElement('input');ti.className='ans';ti.placeholder='موضوع دلخواه (اختیاری)';ti.value=nst.topic;ti.oninput=()=>{nst.topic=ti.value;};m.appendChild(ti);
+      const dc=el('div','chips');Object.keys(NOTE_DETAIL).forEach(k=>{const b=el('button','chip'+(nst.detail===k?' on':''),k==='short'?'خلاصه':k==='full'?'کامل':'بسیار کامل');b.type='button';b.onclick=()=>{nst.detail=k;render();};dc.appendChild(b);});m.appendChild(dc);
+      const gb=el('button','btn',nst.busy?'در حال نوشتن…':'✍️ جزوه بنویس');gb.disabled=nst.busy;gb.onclick=()=>genNoteAI(false);m.appendChild(gb);
+      if(!(sample&&isOn()))m.appendChild(el('p','warn2 sm','این حالت فقط آنلاین کار می‌کند. حالت «از درس‌های برنامه» بدون اینترنت هم جزوه می‌سازد.'));
+    }
+    if(notesDoc){
+      const rs=el('section','block');rs.appendChild(el('h3','','پیش‌نمایش: '+esc(notesDoc.title)));
+      const pv=el('article','prose');pv.id='npv';pv.innerHTML=md(notesDoc.body);rs.appendChild(pv);
+      if(nst.more){const mb=el('button','btn alt','⏩ ادامه‌ی جزوه');mb.onclick=()=>genNoteAI(true);rs.appendChild(mb);}
+      rs.appendChild(el('h3','','دریافت جزوه'));
+      const g=el('div','qgrid');[['📄','PDF','pdf'],['📘','Word','doc'],['🌐','صفحه‌ی HTML','html'],['📝','متن Markdown','md'],['📋','کپی','copy']].forEach(([ic,n,k])=>{const b=el('button','qbtn',`<span>${ic}</span>${n}`);b.type='button';b.onclick=()=>exportNote(k);g.appendChild(b);});rs.appendChild(g);
+      rs.appendChild(el('p','muted sm','فایل PDF به‌صورت صفحه‌های تصویری ساخته می‌شود و متن آن قابل انتخاب نیست. اگر متن قابل‌انتخاب می‌خواهی، «صفحه‌ی HTML» را باز کن و از مرورگر «چاپ ← ذخیره به‌عنوان PDF» را بزن.'));
+      m.appendChild(rs);
+    }
+    const old=nLoad();
+    if(old.length){const ow2=el('section','block');ow2.appendChild(el('h3','','جزوه‌های قبلی من'));const oc=el('div','chips');
+      old.forEach(o=>{const b=el('button','chip',esc(o.title.slice(0,40)));b.type='button';b.onclick=()=>{notesDoc={title:o.title,sub:o.sub,body:o.body};render();};oc.appendChild(b);});ow2.appendChild(oc);m.appendChild(ow2);}
+  }
+
 function vLesson(m){
   const l=LESSONS[viewArg];if(!l){go('subjects');return;}
   st.last=l.id;save();
@@ -1623,7 +1782,7 @@ function vLesson(m){
   }
   const row=el('section','block row');
   const ask1=el('button','btn alt','درباره‌ی این درس بپرس');ask1.onclick=()=>{st.subject=l.s;go('chat');ask(`درباره‌ی درس «${l.t}» (${l.s}) بیشتر برایم توضیح بده، یک مثال تازه و دو تمرین بده.`);};
-  row.appendChild(ask1);
+  row.appendChild(ask1);const nb1=el('button','btn alt','📝 جزوه‌ی این درس');nb1.onclick=()=>go('notes',{lesson:l.id});row.appendChild(nb1);
   const list=lessonsOf(l.s);const idx=list.findIndex(x=>x.id===l.id);
   if(list[idx+1]){const n=el('button','btn','درس بعد ←');n.onclick=()=>go('lesson',list[idx+1].id);row.appendChild(n);}
   m.appendChild(row);
